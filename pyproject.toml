@@ -1,0 +1,28 @@
+[project]
+name = "trialmatch"
+version = "0.1.0"
+description = "TrialMatch: screens a patient profile against recruiting clinical trials, criterion by criterion, and asks the follow-up questions that matter"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+
+# Runtime: what Cloud Run installs.
+dependencies = [
+    "fastapi>=0.162",
+    "uvicorn>=0.54",
+    "openai-agents[litellm]>=0.24", # agent framework; LiteLLM routes calls to Gemini on Vertex AI
+    "google-cloud-aiplatform>=2.7", # Vertex AI auth (gcloud credentials locally, service account on Cloud Run)
+    "httpx>=0.28",                  # ClinicalTrials.gov API v2
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+# Prefer uv's own Python locally. Not "only-managed": the Cloud Run buildpack installs its own Python.
+python-preference = "managed"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
