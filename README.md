@@ -74,14 +74,7 @@ a saved run of task 1 and makes no model calls.
 
 ## How it works
 
-```
-profile ─► redact identifiers ─► Intake agent (behind an advice guardrail)
-        ─► ClinicalTrials.gov API (recruiting, within 50 miles) ─► age and sex check in code
-        ─► Matcher agent per trial, in parallel ─► evidence check in code ─► one quote repair
-        ─► Checker agent on every failed criterion ─► verdicts in code
-        ─► Question writer ─► page
-answers ─► re-check only the trials the answered questions touch
-```
+![TrialMatch architecture: redaction, Intake agent, ClinicalTrials.gov search, age and sex check, parallel Matcher, evidence check, quote repair and Checker per trial, Question writer, and the re-check loop](docs/architecture.svg)
 
 - **Code decides the flow; agents make judgment calls.** Each agent returns structured output through a
   submit tool, and code turns the labels into verdicts with fixed rules: any failed inclusion or exclusion
