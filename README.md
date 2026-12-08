@@ -126,7 +126,7 @@ Results over three repeats (run 4 in `evals/LOG.md`):
 
 - The follow-up round caught more excluded trials than the short note in every paired run I did (9 of 9).
 - Its overall gain is small and noisy. It is capped by how little the TREC notes contain: the simulated patient
-  could answer only about 30% of the questions from the record.
+  could answer only about a quarter of the questions from the record (98 of 374 over 9 runs).
 - Most remaining errors on full notes are cases where the Matcher follows the criterion text and the TREC label
   is lenient (a 45 degree spinal curve against a "10 to 40 degrees" requirement, for example).
 - The final configuration scored 0.88 on full notes in a single run (run 9), consistent with the earlier runs
@@ -134,6 +134,26 @@ Results over three repeats (run 4 in `evals/LOG.md`):
 
 `evals/LOG.md` has every run: what I changed, the numbers, and what didn't work. The first version of dynamic
 reasoning effort, for example, cost accuracy and saved nothing, and I replaced it.
+
+## What I tried and what happened
+
+Not everything worked. These are the bets I made, and what the numbers said. Each one has a full entry in
+`evals/LOG.md`.
+
+| What I tried | What happened |
+|---|---|
+| **Asking instead of guessing.** Turn open criteria into a few questions, then re-check. | It works when the answer exists. Overall it closed 23% of the gap between a short note and the full note. For patients where the record could answer at least one question, it closed 37%. The facts that mattered were one-line answers: a lab value, a cancer's receptor status, "candidate for surgery", "baby is breastfed". |
+| **Dynamic reasoning effort, first version.** Low, medium or high effort per trial. | Failed. Accuracy dropped and it saved no tokens. Forcing "high" made the Matcher assert more things the note doesn't say. |
+| **Dynamic effort, second version.** Low effort only for short, simple trials, the model's default for the rest. | Output tokens on those trials fell 56% with no measurable accuracy cost. Live trials have longer criteria lists, so the saving per real screening is only about 4%. |
+| **A Checker agent that can only overturn fails.** | The first version was too lenient: about half its overturns were wrong. I made it name a reason that code checks against the criterion. After that it overturned 0 of 54 fails on full notes. The Matcher's fails were already right, so the Checker is now a safety net, not an accuracy gain. |
+| **Trusting the Matcher's quotes.** | Some correct labels came with quotes that weren't in the note, so the evidence check threw them out. One repair round saved 8 of those labels in the final run. |
+| **Searching ClinicalTrials.gov by city name.** | Broken: 5 trials for New York instead of 883. I switched to searching by coordinates within 50 miles. |
+
+The surprise in the eval was the gold labels. Every time asking made a verdict worse, it was one of the same two
+pairs. In both, the answer revealed a fact that fails a stated criterion (a 45 degree curve against "10 to 40
+degrees"), and TREC still labels the patient eligible. The answers were right; the labels are lenient.
+`evals/analyze_followup.py` re-reads the saved results and prints every verdict that changed, with the answer
+that changed it. It makes no model calls.
 
 ## Cost
 

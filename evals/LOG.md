@@ -303,3 +303,38 @@ was reachable from Cloud Run, so the snapshot fallback was not needed.
 One Checker error surfaced: it overturned a fail on ">5 years after prior radiotherapy" as "timing cannot be
 checked", although the Matcher's quote gave the date ("radiation finished in March 2026"). Code now refuses a
 timing overturn when the quote itself contains a date (`aggregate.overturn_problem`, test added).
+
+## Follow-up analysis: where asking helps (2026-12-08, no new runs)
+
+Script: `evals/analyze_followup.py` (reads the saved results of runs 4, 5 and 6, makes no model calls).
+That is 9 paired B/C runs, 540 pairs, 135 patient-runs.
+
+| Pairs | A full note | B short note | C short + follow-up | Share of the A-B gap that C closes |
+|---|---|---|---|---|
+| All 540 | 0.824 | 0.680 | 0.713 | 23% |
+| 288 where at least one question was answerable | 0.840 | 0.670 | 0.733 | 37% |
+
+- The bottleneck is the record, not the questions. Only 98 of 374 questions (26%) could be answered from the
+  full TREC note, and 63 of 135 patient-runs got no answer at all. Those patients cannot improve, so the
+  all-pairs number is diluted. Where an answer existed, C closed 37% of the gap, and 37 of the 72 patient-runs
+  with an answer changed at least one verdict.
+- 55 verdicts changed from B to C. 36 moved toward the gold label (possible -> ineligible on excluded trials),
+  1 more moved to likely eligible on an eligible trial, and 18 moved away. All 18 are the same two
+  lenient-label pairs, 9 of 9 runs each: Cobb angle 45 vs "10-40 degrees" (trec-202144 / NCT04846296) and
+  "on anti-depressants for the past 6 months" vs "antidepressant-free" (trec-202170 / NCT01832805). No answer
+  ever broke a pair through a Matcher mistake.
+- The same answer often did both jobs. "Cobb angle 45, candidate for surgery" correctly excluded trec-202144
+  from a trial that excludes planned surgery (8 of 9 runs) and failed the 10-40 degree trial that TREC labels
+  eligible. The answer is right; the label is lenient.
+- The 8 excluded trials that asking recovered, by the kind of fact that decided them:
+  - 4 measured values cut from the short note: IGF-1 4.5 ULN, PSA 3.5 ng/mL, Hoehn-Yahr stage I,
+    HER2-positive / ER-PR-negative.
+  - 3 status facts: candidate for surgery, irregular menstrual cycle, baby is breastfed.
+  - 1 current medication: antidepressants for 6 months.
+  These are the facts a patient or coordinator can answer in one line. Questions about facts the note never
+  mentions (prior pituitary radiation, for example) went unanswered.
+
+What this means for the product: the question loop works when the person answering has the facts. A coordinator
+with chart access should answer far more than 26% of questions, so the simulated patient is a lower bound.
+Asking which questions are answerable before writing them (measured values and current status first) is the
+next thing to try; it was not built.
