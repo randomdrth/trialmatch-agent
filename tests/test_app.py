@@ -46,3 +46,10 @@ def test_refine_accepts_the_state_it_sent(monkeypatch):
 
 def test_oversized_profile_rejected():
     assert client.post("/match", json={"profile": "x" * 20_000}).status_code == 422
+
+
+def test_sample_is_a_valid_screening():
+    r = client.get("/sample")
+    assert r.status_code == 200
+    s = Screening.model_validate(r.json())
+    assert s.results and s.questions and r.json()["sample"]["saved_at"]

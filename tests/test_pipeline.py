@@ -105,6 +105,7 @@ def test_round_one(team):
     s = run(match(PROFILE, team=team, on_event=events.append))
     assert "555-0199" not in s.profile_text and s.removed == ["phone number"]
     assert s.filtered_out == ["NCT09999993: Maximum age is 12"]           # ruled out in code, no model call
+    assert s.found == 3
     status = {r.trial.nct_id: r.status for r in s.results}
     assert status == {"NCT09999991": "possible", "NCT09999992": "ineligible"}
     assert s.results[0].trial.nct_id == "NCT09999991"                       # possible ranks above ineligible

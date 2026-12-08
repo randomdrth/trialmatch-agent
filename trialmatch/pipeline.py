@@ -82,6 +82,7 @@ class Screening(BaseModel):
     removed: list[str] = []                 # kinds of identifiers redacted
     profile: PatientProfile | None = None
     search_note: str = ""                   # set when results came from the saved snapshot
+    found: int = 0                          # recruiting trials the search returned
     filtered_out: list[str] = []            # trials ruled out by age/sex in code, "NCT...: reason"
     results: list[TrialResult] = []
     questions: list[FollowUpQuestion] = []
@@ -361,6 +362,7 @@ async def match(text: str, team: dict[str, Agent] | None = None,
                                                       timeout=min(SEARCH_MAX_S, clock.left()))
     except asyncio.TimeoutError:
         found, s.search_note = ctgov.search_snapshot(terms), "Live search timed out; showing saved trials."
+    s.found = len(found)
     trials = []
     for t in found:
         why = demographic_mismatch(t, s.profile.age, s.profile.sex)

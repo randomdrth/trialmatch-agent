@@ -44,6 +44,13 @@ def index():
     return FileResponse(HERE / "index.html")
 
 
+@app.get("/sample")
+def sample():
+    """A saved screening of the synthetic diabetes example, for the page's "See a sample screening"
+    button: shows the full experience without any model calls (and is the demo's backup)."""
+    return FileResponse(HERE / "data" / "sample_screening.json", media_type="application/json")
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
