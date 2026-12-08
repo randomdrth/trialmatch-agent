@@ -61,6 +61,8 @@ textarea { width: 100%; min-height: 168px; resize: vertical; font: inherit; colo
 @keyframes pulse { 50% { opacity: .25; } }
 .tally { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 14px; font-size: .95rem; }
 .tally b { font-variant-numeric: tabular-nums; }
+.tally .copy { margin-left: auto; background: var(--sheet); color: var(--form); border: 1px solid var(--form); border-radius: 6px; padding: 4px 12px; font-weight: 700; font-size: .9rem; }
+.tally .copied { color: var(--met); font-size: .9rem; align-self: center; }
 .empty { padding: 40px 28px; color: var(--ink-soft); }
 .empty h2 { color: var(--ink); }
 .empty ol { padding-left: 1.2em; }
@@ -261,8 +263,11 @@ function render() {
 
   const counts = {};
   s.results.forEach((r) => (counts[r.status] = (counts[r.status] || 0) + 1));
+  const shortlisted = s.results.filter((r) => r.status === "likely eligible" || r.status === "possible").length;
   $("tally").innerHTML = s.results.length ? ["likely eligible", "possible", "ineligible", "not checked"]
-    .filter((k) => counts[k]).map((k) => `<span><b>${counts[k]}</b> ${STATUS[k][1].toLowerCase()}</span>`).join("") : "";
+    .filter((k) => counts[k]).map((k) => `<span><b>${counts[k]}</b> ${STATUS[k][1].toLowerCase()}</span>`).join("")
+    + (shortlisted ? `<button type="button" class="copy" id="copy-btn">Copy shortlist</button><span class="copied" id="copied" role="status"></span>` : "") : "";
+  if (shortlisted) $("copy-btn").addEventListener("click", copyShortlist);
   const final = s.results.length
     ? `Screened ${s.results.length} trial${s.results.length === 1 ? "" : "s"} in ${Math.round(s.meta.seconds)} s.${s.changes.length ? ` ${s.changes.length} changed after your answers.` : ""}`
     : "";
@@ -321,6 +326,39 @@ function card(r) {
     </div>
     ${r.criteria.length ? `<details class="criteria" ${change ? "open" : ""}><summary>Show all ${r.criteria.length} criteria</summary><table>${rows}</table></details>` : ""}
   </article>`;
+}
+
+// The shortlist a coordinator pastes into an email or a note: trials still in play, what is open,
+// where and whom to contact. No patient details: the profile and answers are left out on purpose.
+function shortlistText(s) {
+  const keep = s.results.filter((r) => r.status === "likely eligible" || r.status === "possible");
+  const lines = [`Trial shortlist from TrialMatch (${new Date().toLocaleDateString()})`,
+    `${keep.length} of ${s.results.length} screened trials are still in play.`, ""];
+  keep.forEach((r, i) => {
+    const t = r.trial;
+    lines.push(`${i + 1}. ${t.title}`);
+    lines.push(`   ${t.nct_id}: ${t.url || "https://clinicaltrials.gov/study/" + t.nct_id}`);
+    lines.push(`   Status: ${STATUS[r.status][1]}${r.open_count ? `, ${r.open_count} criteria still open` : ""}`);
+    const open = r.criteria.filter((c) => c.label === "not enough information").map((c) => c.missing_info || c.text);
+    if (open.length) lines.push(`   To confirm: ${[...new Set(open)].slice(0, 6).join("; ")}${open.length > 6 ? "; and more" : ""}`);
+    if (t.locations.length) lines.push(`   Sites: ${t.locations.join("; ")}${t.nearest_miles != null ? ` (nearest about ${Math.max(1, Math.round(t.nearest_miles))} miles)` : ""}`);
+    if (t.contact) lines.push(`   Contact: ${t.contact}`);
+    lines.push("");
+  });
+  lines.push(s.disclaimer || "Screening aid only. Eligibility is decided by each trial's study team.");
+  return lines.join("\n");
+}
+
+async function copyShortlist() {
+  const text = shortlistText(screening);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });   // fallback for older browsers
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  const n = screening.results.filter((r) => r.status === "likely eligible" || r.status === "possible").length;
+  $("copied").textContent = `Copied ${n} trial${n === 1 ? "" : "s"}`;
 }
 
 function renderQuestions() {
