@@ -1,29 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Atkinson Hyperlegible, Helvetica, Arial, sans-serif" font-size="14">
-  <rect width="900" height="560" fill="#EFF0F6"/>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#565B7D"/></marker></defs>
-  <style>.box{fill:#fff;stroke:#D5D7E6;stroke-width:1.5}.agent{fill:#E3E5F7;stroke:#3C46B8;stroke-width:1.5}.code{fill:#fff;stroke:#565B7D;stroke-width:1.5;stroke-dasharray:5 3}.ext{fill:#E0F1EA;stroke:#1C7C5A;stroke-width:1.5}.t{fill:#22264A}.s{fill:#565B7D;font-size:12px}.ln{stroke:#565B7D;stroke-width:1.5;fill:none;marker-end:url(#a)}</style>
-  <rect class="box" x="30" y="30" width="170" height="56" rx="8"/><text class="t" x="115" y="55" text-anchor="middle" font-weight="700">Patient profile</text><text class="s" x="115" y="73" text-anchor="middle">typed on the page</text>
-  <rect class="code" x="240" y="30" width="170" height="56" rx="8"/><text class="t" x="325" y="55" text-anchor="middle" font-weight="700">Redact identifiers</text><text class="s" x="325" y="73" text-anchor="middle">code</text>
-  <rect class="agent" x="450" y="30" width="190" height="56" rx="8"/><text class="t" x="545" y="55" text-anchor="middle" font-weight="700">Intake agent</text><text class="s" x="545" y="73" text-anchor="middle">advice guardrail first</text>
-  <rect class="ext" x="680" y="30" width="190" height="56" rx="8"/><text class="t" x="775" y="55" text-anchor="middle" font-weight="700">ClinicalTrials.gov</text><text class="s" x="775" y="73" text-anchor="middle">recruiting, 50 miles</text>
-  <path class="ln" d="M200 58H236"/><path class="ln" d="M410 58H446"/><path class="ln" d="M640 58H676"/>
-  <rect class="code" x="680" y="120" width="190" height="50" rx="8"/><text class="t" x="775" y="142" text-anchor="middle" font-weight="700">Age and sex check</text><text class="s" x="775" y="159" text-anchor="middle">code, no model</text>
-  <path class="ln" d="M775 86V116"/>
-  <rect class="box" x="30" y="205" width="840" height="170" rx="10" fill="#fff"/>
-  <text class="s" x="45" y="226">For each trial, in parallel (up to 6)</text>
-  <rect class="agent" x="50" y="245" width="170" height="60" rx="8"/><text class="t" x="135" y="270" text-anchor="middle" font-weight="700">Matcher agent</text><text class="s" x="135" y="288" text-anchor="middle">effort set per trial</text>
-  <rect class="code" x="255" y="245" width="170" height="60" rx="8"/><text class="t" x="340" y="270" text-anchor="middle" font-weight="700">Evidence check</text><text class="s" x="340" y="288" text-anchor="middle">quote must be in profile</text>
-  <rect class="agent" x="460" y="245" width="170" height="60" rx="8"/><text class="t" x="545" y="270" text-anchor="middle" font-weight="700">Quote repair</text><text class="s" x="545" y="288" text-anchor="middle">one retry</text>
-  <rect class="agent" x="665" y="245" width="185" height="60" rx="8"/><text class="t" x="757" y="270" text-anchor="middle" font-weight="700">Checker agent</text><text class="s" x="757" y="288" text-anchor="middle">can only remove fails</text>
-  <path class="ln" d="M220 275H251"/><path class="ln" d="M425 275H456"/><path class="ln" d="M630 275H661"/>
-  <text class="s" x="45" y="350">Code turns labels into verdicts: any fail = ineligible, any open = possible, else likely eligible</text>
-  <path class="ln" d="M775 170V201"/>
-  <rect class="agent" x="560" y="410" width="190" height="56" rx="8"/><text class="t" x="655" y="435" text-anchor="middle" font-weight="700">Question writer</text><text class="s" x="655" y="453" text-anchor="middle">top 3 open facts</text>
-  <rect class="box" x="300" y="410" width="210" height="56" rx="8"/><text class="t" x="405" y="435" text-anchor="middle" font-weight="700">Page</text><text class="s" x="405" y="453" text-anchor="middle">verdicts, quotes, questions</text>
-  <rect class="box" x="30" y="410" width="220" height="56" rx="8"/><text class="t" x="140" y="435" text-anchor="middle" font-weight="700">User answers</text><text class="s" x="140" y="453" text-anchor="middle">human in the loop</text>
-  <path class="ln" d="M655 375V406"/><path class="ln" d="M560 438H514"/><path class="ln" d="M300 438H254"/>
-  <path class="ln" d="M140 466V520H20V275H46"/>
-  <text class="s" x="160" y="510">re-check only the trials the answers touch</text>
-  <rect class="agent" x="620" y="500" width="16" height="16" rx="3"/><text class="s" x="642" y="513">agent (Gemini)</text>
-  <rect class="code" x="740" y="500" width="16" height="16" rx="3"/><text class="s" x="762" y="513">code</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1010" font-family="Atkinson Hyperlegible, Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="760" height="1010" fill="#EFF0F6"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#565B7D"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3C46B8"/></marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#D5D7E6;stroke-width:1.5}
+    .agent{fill:#E3E5F7;stroke:#3C46B8;stroke-width:1.5}
+    .code{fill:#fff;stroke:#565B7D;stroke-width:1.5;stroke-dasharray:5 3}
+    .ext{fill:#E0F1EA;stroke:#1C7C5A;stroke-width:1.5}
+    .stop{fill:#F8E4E4;stroke:#BC3B3B;stroke-width:1.5}
+    .t{fill:#22264A;font-weight:700}.s{fill:#565B7D;font-size:12px}.cond{fill:#86600A;font-size:12px;font-style:italic}
+    .ln{stroke:#565B7D;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    .loop{stroke:#3C46B8;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#r)}
+  </style>
+
+  <!-- 1 input -->
+  <rect class="box" x="250" y="20" width="260" height="50" rx="8"/><text class="t" x="380" y="42" text-anchor="middle">1. Patient profile</text><text class="s" x="380" y="60" text-anchor="middle">typed on the page</text>
+  <path class="ln" d="M380 70V92"/>
+  <!-- 2 redact -->
+  <rect class="code" x="250" y="96" width="260" height="50" rx="8"/><text class="t" x="380" y="118" text-anchor="middle">2. Remove identifiers</text><text class="s" x="380" y="136" text-anchor="middle">names, phones, birth dates, IDs</text>
+  <path class="ln" d="M380 146V168"/>
+  <!-- 3 intake + guardrail exit -->
+  <rect class="agent" x="250" y="172" width="260" height="50" rx="8"/><text class="t" x="380" y="194" text-anchor="middle">3. Intake agent</text><text class="s" x="380" y="212" text-anchor="middle">structured profile, search terms</text>
+  <path class="ln" d="M510 197H566"/><text class="cond" x="538" y="189" text-anchor="middle">advice?</text>
+  <rect class="stop" x="570" y="172" width="170" height="50" rx="8"/><text class="t" x="655" y="194" text-anchor="middle">Refuse, stop</text><text class="s" x="655" y="212" text-anchor="middle">guardrail, no model call</text>
+  <path class="ln" d="M380 222V244"/>
+  <!-- 4 search -->
+  <rect class="code" x="250" y="248" width="260" height="50" rx="8"/><text class="t" x="380" y="270" text-anchor="middle">4. Search trials</text><text class="s" x="380" y="288" text-anchor="middle">recruiting, within 50 miles</text>
+  <path class="ln" d="M566 273H514"/>
+  <rect class="ext" x="570" y="248" width="170" height="50" rx="8"/><text class="t" x="655" y="270" text-anchor="middle">ClinicalTrials.gov</text><text class="s" x="655" y="288" text-anchor="middle">live API (data source)</text>
+  <path class="ln" d="M380 298V320"/>
+  <!-- 5 age sex -->
+  <rect class="code" x="250" y="324" width="260" height="50" rx="8"/><text class="t" x="380" y="346" text-anchor="middle">5. Age and sex check</text><text class="s" x="380" y="364" text-anchor="middle">no model call; keep up to 6</text>
+  <path class="ln" d="M380 374V404"/>
+
+  <!-- per-trial panel -->
+  <rect x="200" y="408" width="360" height="370" rx="12" fill="#fff" stroke="#3C46B8" stroke-width="1.5"/>
+  <text class="s" x="216" y="430" style="fill:#3C46B8;font-weight:700">For each trial, in parallel</text>
+  <rect class="agent" x="250" y="442" width="260" height="50" rx="8"/><text class="t" x="380" y="464" text-anchor="middle">6. Matcher agent</text><text class="s" x="380" y="482" text-anchor="middle">labels every criterion, with a quote</text>
+  <path class="ln" d="M380 492V514"/>
+  <rect class="code" x="250" y="518" width="260" height="50" rx="8"/><text class="t" x="380" y="540" text-anchor="middle">7. Evidence check</text><text class="s" x="380" y="558" text-anchor="middle">quote not in profile = open</text>
+  <path class="ln" d="M380 568V590"/>
+  <rect class="agent" x="250" y="594" width="260" height="50" rx="8"/><text class="t" x="380" y="616" text-anchor="middle">8. Quote repair (Matcher)</text><text class="cond" x="380" y="634" text-anchor="middle">only if a quote was rejected</text>
+  <path class="ln" d="M380 644V666"/>
+  <rect class="agent" x="250" y="670" width="260" height="50" rx="8"/><text class="t" x="380" y="692" text-anchor="middle">9. Checker agent</text><text class="cond" x="380" y="710" text-anchor="middle">only if a criterion failed</text>
+  <path class="ln" d="M380 720V742"/>
+  <rect class="code" x="250" y="746" width="260" height="24" rx="6"/><text class="s" x="380" y="763" text-anchor="middle" style="fill:#22264A">10. Verdict in code: ineligible / possible / likely</text>
+  <path class="ln" d="M380 778V808"/>
+
+  <!-- 11 questions, 12 page -->
+  <rect class="agent" x="250" y="812" width="260" height="50" rx="8"/><text class="t" x="380" y="834" text-anchor="middle">11. Question writer</text><text class="s" x="380" y="852" text-anchor="middle">up to 3 open facts, across trials</text>
+  <path class="ln" d="M380 862V884"/>
+  <rect class="box" x="250" y="888" width="260" height="50" rx="8"/><text class="t" x="380" y="910" text-anchor="middle">12. Page</text><text class="s" x="380" y="928" text-anchor="middle">verdicts, quotes, questions</text>
+
+  <!-- refine loop: answers back to the Matcher, only touched trials -->
+  <path class="loop" d="M250 913H120V467H246"/>
+  <rect x="40" y="640" width="150" height="70" rx="8" fill="#EFF0F6" stroke="none"/>
+  <text x="115" y="660" text-anchor="middle" style="fill:#3C46B8;font-size:13px;font-weight:700">User answers</text>
+  <text x="115" y="678" text-anchor="middle" class="s">re-check only the</text>
+  <text x="115" y="694" text-anchor="middle" class="s">trials they touch</text>
+
+  <!-- legend -->
+  <rect class="agent" x="560" y="960" width="16" height="16" rx="3"/><text class="s" x="582" y="973">agent (Gemini)</text>
+  <rect class="code" x="672" y="960" width="16" height="16" rx="3"/><text class="s" x="694" y="973">code</text>
 </svg>
