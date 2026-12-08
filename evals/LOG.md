@@ -153,3 +153,81 @@ What this settles:
   repeats before it counts as an improvement.
 
 Cost: Matcher calls average 1.5k input / 3.0k output tokens (415 calls); Question writer 1.7k / 2.5k.
+
+## Runs 5 and 6: dynamic reasoning effort and the Checker (2026-12-07, 15 patients, 60 pairs x 3 each)
+
+Files: run 6 `eval-20261207-214427.json` (dynamic effort, Checker off), run 5 `eval-20261207-215112.json`
+(dynamic effort, Checker on). Baseline is run 4 (model-default effort, Checker off). Both ran at the same
+time, so wall-clock times are inflated by shared rate limits.
+
+Mean over 3 runs (accuracy, eligible right of 30, excluded right of 30):
+
+| Condition | Run 4 default, no Checker | Run 6 dynamic, no Checker | Run 5 dynamic + Checker |
+|---|---|---|---|
+| A full note | 0.844 / 23.7 / 27.0 | 0.806 / 22.3 / 26.0 | 0.822 / 25.7 / 23.7 |
+| B short note | 0.656 / 23.7 / 15.7 | 0.683 / 25.3 / 15.7 | 0.700 / 27.0 / 15.0 |
+| C short + follow-up | 0.689 / 21.7 / 19.7 | 0.722 / 23.3 / 20.0 | 0.728 / 25.0 / 18.7 |
+
+Tokens: Matcher output 1,251k (run 4) vs 1,346k (run 6): dynamic effort did not save tokens (+8%).
+The Checker added 147 calls, 122k input / 186k output tokens (+13% total output).
+
+Dynamic effort, as first designed (low / medium / high by criteria), did not work:
+- No token saving, and A accuracy fell 0.038 with more spread between runs (sd 0.039 vs 0.016).
+- Accuracy on full notes by effort bucket (pairs x runs): high-effort trials 0.90 at model default vs
+  0.81 at explicit "high"; low-effort trials 0.88 vs 0.81 (0.85 in run 5); medium 0.75 vs 0.79.
+- The evidence check explains part of it: on high-effort trials, ungrounded decisive labels doubled
+  (64 of 1,296 criterion labels at model default vs 141 and 156 at explicit "high"). Forcing "high"
+  made the Matcher assert more things the note does not say. Low-effort trials stayed clean (2-6 of 474).
+- The setting itself is applied (verified: LiteLLM sends thinkingLevel low/medium/high to Gemini).
+Change for run 7: two levels only. Short, simple trials run at "low"; everything else at the model's
+own default, which was more accurate than forcing "high". Per-trial token usage is now recorded so the
+saving can be measured directly rather than inferred from totals.
+
+The Checker (run 5 vs run 6) does what it was built for, at a price:
+- Fewer eligible patients ruled out: eligible right +3.4 (A), +1.7 (B), +1.7 (C).
+- Some true exclusions lost: excluded right -2.3 (A), -0.7 (B), -1.3 (C).
+- Net accuracy +0.016, +0.017, +0.006: within noise. It shifts errors from "wrongly ruled out" to
+  "left as possible". For screening that is the safer error: a wrong exclusion costs the patient a trial,
+  a wrong "possible" costs a coordinator a look at the trial.
+- Overturns read one by one: about half moved a pair toward the gold label (eligible pairs that were
+  ruled out on a time window or a permissive line) and about half away (excluded pairs whose fail was
+  right). One trial (trec-20211 / NCT03843814, 20 criteria) had all 8 fails overturned in two runs:
+  the Checker can be too lenient on long exclusion lists.
+
+The follow-up round holds in every configuration: C recovers excluded trials over B in all 9 paired runs
+(runs 4, 5, 6 x 3): +4.0, +4.3 and +3.7 on average.
+
+## Runs 7 and 8: dynamic effort v2 vs model default, both with the Checker (2026-12-07, A only, 60 pairs x 3)
+
+Files: run 7 `eval-20261207-221855.json` (dynamic v2: "low" for short simple trials, model default for the
+rest), run 8 `eval-20261207-221816.json` (model default for every trial). Run side by side.
+
+Infrastructure note first: the third repeat of both runs lost 10 to 11 trials to failed model calls
+("not checked"), while both evals ran at once. The pipeline degraded as designed (no crash, trial marked
+not checked), but it means accuracy below is computed on checked pairs only. The printed summary showed
+not_checked=0 because it reports the first repeat.
+
+Accuracy on checked pairs (all 3 repeats):
+
+| Trials | Dynamic v2 | Model default |
+|---|---|---|
+| Short, simple (25 trials; "low" in v2) | 0.845 (71 pairs) | 0.884 (69 pairs) |
+| Everything else (35 trials; model default in both) | 0.837 (98 pairs) | 0.772 (101 pairs) |
+| All | 0.840 | 0.818 |
+
+The second row is the same setting in both runs, and it still differs by 0.065: that is the noise floor
+for a bucket this size. The 0.039 gap on the short trials is inside it.
+
+Tokens per Matcher call on the short, simple trials:
+
+| | Input | Output | of which reasoning |
+|---|---|---|---|
+| Model default | 1,360 | 2,156 | 1,857 |
+| Low effort | 1,353 | 944 | 646 |
+
+Low effort cut output by 56% and reasoning by 65% on those trials, with 0 ungrounded labels caught by the
+evidence check (6 at model default). Over the whole run, Matcher output fell 17% (594k to 490k) and total
+output 19% (674k to 546k).
+
+Verdict: v2 keeps accuracy within noise and cuts a fifth of output tokens. It stays on. What v1 to v2
+taught: the cost lever is lowering effort where the task is simple, not raising it where the task is hard.

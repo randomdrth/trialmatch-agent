@@ -6,7 +6,8 @@ as the final output. That is the structured output path.
 
 Models come from environment variables, so any agent can be swapped without code changes:
   TRIALMATCH_MODEL                 default for all agents (vertex_ai/gemini-3.5-flash)
-  TRIALMATCH_MODEL_INTAKE, _MATCHER, _QUESTIONS   per-agent overrides
+  TRIALMATCH_MODEL_INTAKE, _MATCHER, _QUESTIONS, _CHECKER   per-agent overrides
+Reasoning effort: the Matcher's is chosen per trial (effort.py); the others are fixed there.
 """
 
 import asyncio
@@ -15,13 +16,15 @@ from collections.abc import Callable
 
 import litellm
 from agents import Agent, ModelSettings, function_tool, set_tracing_disabled
+from openai.types.shared import Reasoning
 from agents.extensions.models.litellm_model import LitellmModel
 from agents.models.interface import Model
 from agents.retry import ModelRetryBackoffSettings, ModelRetrySettings, retry_policies
 
 from trialmatch import prompts
 from trialmatch.guardrails import advice_guardrail
-from trialmatch.schemas import PatientProfile, QuestionSet, TrialAssessment
+from trialmatch.effort import fixed_effort
+from trialmatch.schemas import PatientProfile, QuestionSet, Review, TrialAssessment
 
 set_tracing_disabled(True)          # traces default to OpenAI's backend; we're on Vertex
 litellm.suppress_debug_info = True
@@ -74,13 +77,18 @@ def litellm_model(role: str) -> Model:
     return ConcurrencyLimitedModel(LitellmModel(model=model_name(role), api_key="unused"))
 
 
-def _settings() -> ModelSettings:
-    return ModelSettings(
+def with_effort(settings: ModelSettings, effort: str | None) -> ModelSettings:
+    """The same settings with a reasoning effort (LiteLLM maps it to Gemini's thinkingLevel)."""
+    return settings if effort is None else settings.resolve(ModelSettings(reasoning=Reasoning(effort=effort)))
+
+
+def _settings(role: str | None = None) -> ModelSettings:
+    return with_effort(ModelSettings(
         tool_choice="required",
         retry=retry_settings(),
         extra_args={"vertex_location": os.environ.get("VERTEX_LOCATION", "global"), "num_retries": 0,
                     "timeout": MODEL_CALL_TIMEOUT_S},
-    )
+    ), fixed_effort(role) if role else None)
 
 
 # ---------------------------------------------------------------------------
@@ -105,13 +113,20 @@ def submit_questions(questions: QuestionSet) -> str:
     return questions.model_dump_json()
 
 
-SUBMIT_TOOL = {"intake": "submit_profile", "matcher": "submit_assessment", "questions": "submit_questions"}
+@function_tool
+def submit_review(review: Review) -> str:
+    """Submit one review per failing criterion. Call exactly once."""
+    return review.model_dump_json()
+
+
+SUBMIT_TOOL = {"intake": "submit_profile", "matcher": "submit_assessment", "questions": "submit_questions",
+               "checker": "submit_review"}
 
 
 def build_agents(model_for: Callable[[str], Model] = litellm_model) -> dict[str, Agent]:
     """Tests pass a fake model_for; production uses LiteLLM -> Gemini on Vertex."""
     def agent(role: str, name: str, instructions: str, tool, **extra) -> Agent:
-        return Agent(name=name, instructions=instructions, model=model_for(role), model_settings=_settings(),
+        return Agent(name=name, instructions=instructions, model=model_for(role), model_settings=_settings(role),
                      tools=[tool], tool_use_behavior={"stop_at_tool_names": [SUBMIT_TOOL[role]]},
                      reset_tool_choice=False, **extra)
 
@@ -119,4 +134,5 @@ def build_agents(model_for: Callable[[str], Model] = litellm_model) -> dict[str,
         "intake": agent("intake", "Intake", prompts.INTAKE, submit_profile, input_guardrails=[advice_guardrail]),
         "matcher": agent("matcher", "Matcher", prompts.MATCHER, submit_assessment),
         "questions": agent("questions", "Question writer", prompts.QUESTION_WRITER, submit_questions),
+        "checker": agent("checker", "Checker", prompts.CHECKER, submit_review),
     }

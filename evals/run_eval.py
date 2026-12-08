@@ -11,6 +11,7 @@ possible; gold "excluded" is correct if the verdict is ineligible. "not checked"
     uv run python evals/run_eval.py                       # all 15 patients, A B C
     uv run python evals/run_eval.py --patients 5 --conditions A
     uv run python evals/run_eval.py --conditions A --repeats 3     # pass^3 on A
+    TRIALMATCH_EFFORT=default TRIALMATCH_CHECKER=off uv run python evals/run_eval.py   # ablation
 
 Needs Vertex (run on your Mac). Writes evals/results/eval-<time>.json and prints a summary.
 """
@@ -19,6 +20,7 @@ import argparse
 import asyncio
 import datetime as dt
 import json
+import os
 import re
 import sys
 import time
@@ -60,7 +62,9 @@ def pair_rows(p: dict, results, extra: dict | None = None) -> list[dict]:
         r = by_id[t["nct_id"]]
         rows.append({"patient_id": p["patient_id"], "nct_id": t["nct_id"], "gold": t["gold"], "status": r.status,
                      "correct": correct(t["gold"], r.status), "criteria": len(r.criteria), "open": r.open_count,
-                     "downgraded": sum(bool(c.note) for c in r.criteria),
+                     "downgraded": sum(bool(c.note) and not c.note.startswith("Checker") for c in r.criteria),
+                     "effort": r.effort, "reviewed": r.reviewed, "overturned": r.overturned,
+                     "tokens": r.tokens,
                      # why it was marked ineligible: the failing criteria with the quoted evidence
                      "fails": [f"{c.criterion_id}: {c.text[:140]} | evidence: {c.evidence[:100]}"
                                for c in r.criteria if c.label in aggregate.NEGATIVE],
@@ -114,7 +118,14 @@ def summarize(rows: list[dict]) -> dict:
          "excluded_precision": round(tp / len(pred_exc), 3) if pred_exc else None,
          "open_rate": round(sum(r["open"] for r in rows) / crit, 3),
          "downgraded_by_evidence_check": sum(r["downgraded"] for r in rows),
-         "not_checked": sum(r["status"] == "not checked" for r in rows)}
+         "not_checked": sum(r["status"] == "not checked" for r in rows),
+         "checker_overturned": f"{sum(r.get('overturned', 0) for r in rows)}/{sum(r.get('reviewed', 0) for r in rows)}",
+         "effort": dict(sorted(__import__("collections").Counter(r.get("effort", "") for r in rows).items())),
+         # mean Matcher tokens per trial by effort level: what dynamic effort saves (or doesn't)
+         "matcher_tokens_by_effort": {
+             e: {k: round(sum(r["tokens"].get(k, 0) for r in rs) / len(rs)) for k in ("input", "output", "reasoning")}
+             for e in sorted({r.get("effort", "") for r in rows})
+             if (rs := [r for r in rows if r.get("effort", "") == e and r.get("tokens")])}}
     if rows and "questions" in rows[0]:
         per_patient = {r["patient_id"]: (r["questions"], r["answered"]) for r in rows}
         s["questions_asked"] = sum(q for q, _ in per_patient.values())
@@ -151,6 +162,8 @@ async def main() -> None:
         runs.append({c: [row for res in per_patient for row in res.get(c, [])] for c in conditions})
 
     report = {"when": dt.datetime.now().isoformat(timespec="seconds"), "patients": len(patients),
+              "config": {"effort": os.environ.get("TRIALMATCH_EFFORT", "dynamic"),
+                         "checker": "on" if pipeline.CHECKER_ON else "off"},
               "repeats": args.repeats, "seconds": round(time.monotonic() - t0), "tokens": rec.token_summary(),
               "summary": {}, "rows": runs}
     for c in conditions:
@@ -165,12 +178,14 @@ async def main() -> None:
             accs = [summarize(run[c])["accuracy"] for run in runs]
             report["summary"][c]["accuracy_per_run"] = accs
             report["summary"][c]["excluded_correct_per_run"] = [summarize(run[c])["excluded_correct"] for run in runs]
+            report["summary"][c]["not_checked_per_run"] = [summarize(run[c])["not_checked"] for run in runs]
 
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"eval-{dt.datetime.now():%Y%m%d-%H%M%S}.json"
     path.write_text(json.dumps(report, indent=1))
     names = {"A": "A full note", "B": "B short note", "C": "C short + follow-up"}
-    print(f"\n{len(patients)} patients, {report['seconds']} s, tokens {report['tokens']['input']:,} in / "
+    print(f"\nConfig: {report['config']}")
+    print(f"{len(patients)} patients, {report['seconds']} s, tokens {report['tokens']['input']:,} in / "
           f"{report['tokens']['output']:,} out")
     for c, s in report["summary"].items():
         print(f"{names[c]:22} " + "  ".join(f"{k}={v}" for k, v in s.items()))

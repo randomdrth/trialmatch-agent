@@ -24,6 +24,11 @@ def summarize(name: str, args: dict) -> str:
     if name == "submit_questions":
         n = len((args.get("questions") or {}).get("questions") or [])
         return f"Wrote {n} follow-up question{'s' if n != 1 else ''}"
+    if name == "submit_review":
+        r = args.get("review") or {}
+        reviews = r.get("reviews") or []
+        overturned = sum(not x.get("keep", True) for x in reviews)
+        return f"Reviewed {len(reviews)} failed criteria for {r.get('nct_id', 'a trial')}; overturned {overturned}"
     return name
 
 

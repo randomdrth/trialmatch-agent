@@ -17,8 +17,8 @@ from collections import defaultdict
 from pydantic import BaseModel
 
 from trialmatch.guardrails import evidence_found
-from trialmatch.schemas import (EXCLUSION_LABELS, INCLUSION_LABELS, CriterionVerdict, FollowUpQuestion, Trial,
-                                TrialAssessment)
+from trialmatch.schemas import (EXCLUSION_LABELS, INCLUSION_LABELS, CriterionVerdict, FollowUpQuestion, Review,
+                                Trial, TrialAssessment)
 
 UNKNOWN = "not enough information"
 NEGATIVE = {"not included", "excluded"}
@@ -45,6 +45,11 @@ class TrialResult(BaseModel):
     criteria: list[CriterionResult] = []
     open_count: int = 0
     reasons: list[str] = []   # the criteria that made it ineligible, short
+    effort: str = ""          # reasoning effort the Matcher ran at, and why
+    effort_reason: str = ""
+    tokens: dict = {}         # this trial's Matcher usage: input, output, reasoning
+    reviewed: int = 0         # failed criteria the Checker reviewed
+    overturned: int = 0       # ... and overturned
 
 
 def check_assessment(trial: Trial, assessment: TrialAssessment | None, profile_text: str) -> list[CriterionResult]:
@@ -80,14 +85,43 @@ def verdict(criteria: list[CriterionResult]) -> tuple[str, int, list[str]]:
     return ("possible" if open_count else "likely eligible"), open_count, []
 
 
-def trial_result(trial: Trial, assessment: TrialAssessment | None, profile_text: str) -> TrialResult:
+def failed(criteria: list[CriterionResult]) -> list[CriterionResult]:
+    return [c for c in criteria if c.label in NEGATIVE]
+
+
+def apply_review(criteria: list[CriterionResult], review: Review | None) -> tuple[int, int]:
+    """Let the Checker overturn failed criteria, and nothing else: it can turn a fail into
+    "not enough information" or "not applicable", never create a fail or a pass.
+    Returns (reviewed, overturned)."""
+    if review is None:
+        return 0, 0
+    fails = {c.criterion_id: c for c in failed(criteria)}
+    reviewed = overturned = 0
+    for r in review.reviews:
+        c = fails.get(r.criterion_id.strip().upper())
+        if c is None:
+            continue
+        reviewed += 1
+        if not r.keep:
+            new = r.new_label if r.new_label in (UNKNOWN, "not applicable") else UNKNOWN
+            c.note = f"Checker overturned '{c.label}': {r.reason}".strip()
+            c.label = new
+            if new == UNKNOWN and not c.missing_info:
+                c.missing_info = c.text[:120]
+            overturned += 1
+    return reviewed, overturned
+
+
+def trial_result(trial: Trial, assessment: TrialAssessment | None, profile_text: str,
+                 review: Review | None = None, criteria: list[CriterionResult] | None = None) -> TrialResult:
     if assessment is None:
         return TrialResult(trial=trial, status="not checked",
                            summary="This trial could not be checked in time.")
-    criteria = check_assessment(trial, assessment, profile_text)
+    criteria = criteria if criteria is not None else check_assessment(trial, assessment, profile_text)
+    reviewed, overturned = apply_review(criteria, review)
     status, open_count, reasons = verdict(criteria)
     return TrialResult(trial=trial, status=status, summary=assessment.summary, criteria=criteria,
-                       open_count=open_count, reasons=reasons)
+                       open_count=open_count, reasons=reasons, reviewed=reviewed, overturned=overturned)
 
 
 def rank(results: list[TrialResult]) -> list[TrialResult]:

@@ -20,18 +20,20 @@ Step = list[tuple[str, dict]] | str | tuple[str, list[tuple[str, dict]]]
 Script = Callable[[int, object], Step]
 
 ROLE_MARKERS = {"intake": "Your role: Intake", "matcher": "Your role: Matcher",
-                "questions": "Your role: Question writer"}
+                "questions": "Your role: Question writer", "checker": "Your role: Checker"}
 
 
 class FakeModel(Model):
     def __init__(self, role: str, script: Script, delay_s: float = 0.0):
         self.role, self.script, self.delay_s = role, script, delay_s
         self.calls = 0
+        self.efforts: list[str | None] = []   # reasoning effort of each call, from its model settings
 
     async def get_response(self, system_instructions, input, model_settings, tools, output_schema, handoffs,
                            tracing, *, previous_response_id=None, conversation_id=None, prompt=None):
         assert ROLE_MARKERS[self.role] in (system_instructions or ""), "agent got the wrong instructions"
         self.calls += 1
+        self.efforts.append(model_settings.reasoning.effort if model_settings.reasoning else None)
         if self.delay_s:
             await asyncio.sleep(self.delay_s)
         turn = sum(1 for i in input if isinstance(i, dict) and i.get("type") == "function_call_output") \

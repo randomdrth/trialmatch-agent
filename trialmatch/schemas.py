@@ -97,3 +97,18 @@ class FollowUpQuestion(BaseModel):
 
 class QuestionSet(BaseModel):
     questions: list[FollowUpQuestion] = Field(description="At most 3, most impactful first.")
+
+
+class CriterionReview(BaseModel):
+    criterion_id: str = Field(description="The id of a failing criterion you were given.")
+    keep: bool = Field(description="true if the quoted evidence clearly shows the patient fails this "
+                                   "criterion; false to overturn.")
+    new_label: Literal["not enough information", "not applicable", ""] = Field(
+        description="When keep is false: 'not enough information' if the profile does not settle it, "
+                    "'not applicable' if the criterion cannot apply. '' when keep is true.")
+    reason: str = Field(description="One short sentence.")
+
+
+class Review(BaseModel):
+    nct_id: str
+    reviews: list[CriterionReview] = Field(description="One per failing criterion you were given.")

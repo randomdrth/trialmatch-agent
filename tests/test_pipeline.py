@@ -64,7 +64,15 @@ def questions_script(turn, inp):
     return [("submit_questions", {"questions": {"questions": qs}})]
 
 
-SCRIPTS = {"intake": intake_script, "matcher": matcher_script, "questions": questions_script}
+def checker_keeps_all(turn, inp):
+    ids = re.findall(r"^(\w\d+) \(", input_text(inp).replace("\\n", "\n"), re.M)
+    nct = re.search(r"Trial (NCT\d+)", input_text(inp)).group(1)
+    return [("submit_review", {"review": {"nct_id": nct, "reviews": [
+        {"criterion_id": i, "keep": True, "new_label": "", "reason": "quote shows it"} for i in ids]}})]
+
+
+SCRIPTS = {"intake": intake_script, "matcher": matcher_script, "questions": questions_script,
+           "checker": checker_keeps_all}
 
 
 @pytest.fixture
@@ -103,8 +111,11 @@ def test_round_one(team):
     assert [q.question for q in s.questions] == [Q_INSULIN, Q_KIDNEY]       # invented ref dropped
     assert s.questions[0].why == "Decides 1 open criterion across 1 trial"
     assert team["_models"]["matcher"].calls == 2
+    assert team["_models"]["checker"].calls == 1                            # only trial B had a fail
+    b = next(r for r in s.results if r.trial.nct_id == "NCT09999992")
+    assert (b.reviewed, b.overturned) == (1, 0)
     assert {e["type"] for e in events} >= {"stage", "trial", "tool", "redacted"}
-    assert s.meta["tokens"]["requests"] == 4
+    assert s.meta["tokens"]["requests"] == 5
 
 
 def test_refine_rechecks_only_touched_trials(team):
@@ -194,3 +205,64 @@ def _only(*trials):
     async def search(terms, location="", origin=None):
         return list(trials), ""
     return search
+
+
+def test_checker_overturns_a_fail(team, monkeypatch):
+    def overturn(turn, inp):
+        return [("submit_review", {"review": {"nct_id": "NCT09999992", "reviews": [
+            {"criterion_id": "I1", "keep": False, "new_label": "not enough information",
+             "reason": "type 2 is stated, but the quote does not rule out a type 1 diagnosis"}]}})]
+    team["checker"] = team["checker"].clone(model=FakeModel("checker", overturn))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
+    r = run(match(PROFILE, team=team)).results[0]
+    assert r.status == "possible" and (r.reviewed, r.overturned) == (1, 1)
+    i1 = r.criteria[0]
+    assert i1.label == "not enough information" and i1.note.startswith("Checker overturned 'not included'")
+
+
+def test_checker_cannot_touch_criteria_that_did_not_fail(team, monkeypatch):
+    def meddle(turn, inp):
+        return [("submit_review", {"review": {"nct_id": "NCT09999991", "reviews": [
+            {"criterion_id": "I1", "keep": False, "new_label": "not applicable", "reason": "x"},
+            {"criterion_id": "E2", "keep": False, "new_label": "", "reason": "x"}]}})]
+    def kidney_fail(turn, inp):
+        return [("submit_assessment", {"assessment": {"nct_id": "NCT09999991", "summary": "", "verdicts": [
+            v("I1", "included", "58-year-old man"), v("E2", "excluded", "HbA1c 8.1%")]}})]
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", kidney_fail))
+    team["checker"] = team["checker"].clone(model=FakeModel("checker", meddle))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_A))
+    r = run(match(PROFILE, team=team)).results[0]
+    labels = {c.criterion_id: c.label for c in r.criteria}
+    assert labels["I1"] == "included"                         # was not a fail: untouched
+    assert labels["E2"] == "not enough information"           # fail overturned; blank label -> open
+    assert r.overturned == 1
+
+
+def test_checker_off(team, monkeypatch):
+    monkeypatch.setattr(pipeline, "CHECKER_ON", False)
+    s = run(match(PROFILE, team=team))
+    assert team["_models"]["checker"].calls == 0
+    assert next(r for r in s.results if r.trial.nct_id == "NCT09999992").status == "ineligible"
+
+
+def test_matcher_effort_follows_the_trial(team, monkeypatch):
+    monkeypatch.delenv("TRIALMATCH_EFFORT", raising=False)
+    s = run(match(PROFILE, team=team))
+    assert sorted(team["_models"]["matcher"].efforts, key=str) == [None, "low"]
+    assert team["_models"]["intake"].efforts == ["low"] and team["_models"]["checker"].efforts == ["medium"]
+    by_id = {r.trial.nct_id: r for r in s.results}
+    assert by_id["NCT09999991"].effort == "default"  # 7 criteria, 6 with numbers or time windows
+    assert by_id["NCT09999991"].tokens == {"input": 100, "output": 20, "reasoning": 0}
+    assert by_id["NCT09999992"].effort == "low"      # 2 plain criteria
+
+
+def test_effort_default_sends_nothing(monkeypatch):
+    monkeypatch.setenv("TRIALMATCH_EFFORT", "default")
+    models = {}
+    def model_for(role):
+        models[role] = FakeModel(role, SCRIPTS[role])
+        return models[role]
+    team = build_agents(model_for)            # built after the env var: fixed efforts are read at build time
+    s = run(match(PROFILE, team=team))
+    assert set(models["matcher"].efforts) == {None} and models["intake"].efforts == [None]
+    assert {r.effort for r in s.results} == {"default"}

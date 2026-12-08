@@ -22,18 +22,21 @@ from agents import Agent, InputGuardrailTripwireTriggered, Runner
 from pydantic import BaseModel, ValidationError
 
 from trialmatch import aggregate, ctgov
-from trialmatch.agents import build_agents
+from trialmatch.agents import build_agents, with_effort
+from trialmatch.effort import effort_for
 from trialmatch.aggregate import TrialResult
 from trialmatch.guardrails import ADVICE_REPLY, asks_for_advice, redact
 from trialmatch.prefilter import demographic_mismatch
 from trialmatch.recorder import Recorder
-from trialmatch.schemas import FollowUpQuestion, PatientProfile, QuestionSet, Trial, TrialAssessment
+from trialmatch.schemas import FollowUpQuestion, PatientProfile, QuestionSet, Review, Trial, TrialAssessment
 
 DEADLINE_S = float(os.environ.get("TRIALMATCH_DEADLINE_S", 150))
 INTAKE_MAX_S = 30
 SEARCH_MAX_S = 30
 QUESTIONS_MAX_S = 25
 QUESTIONS_RESERVE_S = 20
+CHECKER_MAX_S = 30
+CHECKER_ON = os.environ.get("TRIALMATCH_CHECKER", "on").lower() != "off"
 MAX_TRIALS = int(os.environ.get("TRIALMATCH_MAX_TRIALS", 6))
 MAX_PROFILE_CHARS = 4_000
 MAX_ANSWER_CHARS = 300
@@ -109,6 +112,15 @@ def matcher_input(profile_text: str, trial: Trial) -> str:
             f"Label every id above ({len(lines)} in total), then call submit_assessment with nct_id {trial.nct_id}.")
 
 
+def checker_input(profile_text: str, trial: Trial, fails) -> str:
+    lines = [f"{c.criterion_id} ({c.kind}, labeled '{c.label}'): {c.text}\n   quote: \"{c.evidence}\""
+             for c in fails]
+    conditions = ", ".join(trial.conditions) or "not listed"
+    return (f"Patient profile:\n\"\"\"\n{profile_text}\n\"\"\"\n\n"
+            f"Trial {trial.nct_id}: {trial.title}\nConditions studied: {conditions}\n\n"
+            f"Failed criteria to review:\n" + "\n".join(lines) + f"\n\nCall submit_review with nct_id {trial.nct_id}.")
+
+
 def questions_input(profile_text: str, candidates: list[dict], asked: list[str]) -> str:
     lines = [f"- {c['ref']}: missing {c['missing_info']}  (criterion: {c['criterion']})" for c in candidates]
     trials = len({c["ref"].split(":")[0] for c in candidates})
@@ -129,15 +141,39 @@ class _Clock:
 # Steps
 # ---------------------------------------------------------------------------
 
+async def _review(team, trial: Trial, profile_text: str, fails, rec: Recorder) -> Review | None:
+    """Generator/critic: the Checker re-reads every failed criterion before it can rule the patient out."""
+    agent = team["checker"].clone(name=f"Checker {trial.nct_id}")
+    try:
+        r = await asyncio.wait_for(Runner.run(agent, checker_input(profile_text, trial, fails),
+                                              max_turns=AGENT_TURNS, hooks=rec), timeout=CHECKER_MAX_S)
+        return _parse(Review, r.final_output)
+    except Exception as e:  # noqa: BLE001 -- a failed review keeps the Matcher's labels
+        rec.note(agent.name, f"Review did not finish ({type(e).__name__}); kept the Matcher's labels.")
+        return None
+
+
 async def _match_one(team, trial: Trial, profile_text: str, rec: Recorder) -> TrialResult:
-    agent = team["matcher"].clone(name=f"Matcher {trial.nct_id}")
+    effort, why = effort_for(trial)
+    matcher = team["matcher"]
+    agent = matcher.clone(name=f"Matcher {trial.nct_id}", model_settings=with_effort(matcher.model_settings, effort))
     result = await Runner.run(agent, matcher_input(profile_text, trial), max_turns=AGENT_TURNS, hooks=rec)
     assessment = _parse(TrialAssessment, result.final_output)
     if assessment is None:
         rec.note(agent.name, "Ended without a usable assessment.")
-    tr = aggregate.trial_result(trial, assessment, profile_text)
+        tr = aggregate.trial_result(trial, None, profile_text)
+    else:
+        criteria = aggregate.check_assessment(trial, assessment, profile_text)
+        fails = aggregate.failed(criteria)
+        review = await _review(team, trial, profile_text, fails, rec) if fails and CHECKER_ON else None
+        tr = aggregate.trial_result(trial, assessment, profile_text, review=review, criteria=criteria)
+    tr.effort, tr.effort_reason = effort or "default", why
+    u = result.context_wrapper.usage
+    details = getattr(u, "output_tokens_details", None)
+    tr.tokens = {"input": u.input_tokens, "output": u.output_tokens,
+                 "reasoning": getattr(details, "reasoning_tokens", 0) or 0}
     rec.emit({"type": "trial", "nct_id": trial.nct_id, "title": trial.title, "status": tr.status,
-              "open": tr.open_count})
+              "open": tr.open_count, "effort": tr.effort, "overturned": tr.overturned})
     return tr
 
 
