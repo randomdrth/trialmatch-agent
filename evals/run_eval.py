@@ -162,6 +162,9 @@ async def main() -> None:
                                                    / (len(keys) * len(ok)), 3)
             report["summary"][c][f"pass^{args.repeats}"] = round(sum(all(o[key] for o in ok) for key in keys)
                                                                  / len(keys), 3)
+            accs = [summarize(run[c])["accuracy"] for run in runs]
+            report["summary"][c]["accuracy_per_run"] = accs
+            report["summary"][c]["excluded_correct_per_run"] = [summarize(run[c])["excluded_correct"] for run in runs]
 
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"eval-{dt.datetime.now():%Y%m%d-%H%M%S}.json"

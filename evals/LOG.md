@@ -98,3 +98,58 @@ the tokens of C's re-checks.
 
 Cost signal: the Matcher averages about 1.4k input and 3.0k output tokens per trial (output is mostly
 model reasoning). A live round-1 screening is about 11k input / 21k output tokens.
+
+## Run 3: Matcher rules for the studied condition and permissive lines (2026-12-07, 15 patients, 60 pairs)
+
+File: `eval-20261207-192849.json`. 532 s, 244k input / 467k output tokens (now including C's re-checks).
+
+| Condition | Accuracy | Eligible right | Excluded right | Excluded precision | Open rate |
+|---|---|---|---|---|---|
+| A full note | 0.850 | 24/30 | 27/30 | 0.82 | 0.508 |
+| B short note | 0.633 | 23/30 | 15/30 | 0.68 | 0.663 |
+| C short + follow-up | 0.683 | 21/30 | 20/30 | 0.69 | 0.631 |
+
+The targeted errors: the appendicitis "acute disease" pair is no longer ineligible on the full note, and
+the "may be enrolled" line no longer fails anyone. But the headline moved within noise, and B and C went
+down: comparing run 2 and run 3 pair by pair, 7 of 60 A verdicts changed status (3 got better, 3 worse),
+5 in B and 7 in C. Most flips are on pairs whose prompts did not change in a relevant way.
+
+Lesson: one run per condition cannot tell a prompt change apart from run-to-run variance at 60 pairs.
+Differences of 0.05 between runs are within what the same code produces twice. Next step is to measure
+the variance directly (repeats, pass@1 and pass^k) before more prompt edits.
+
+Still the same story across runs 2 and 3: the follow-up round recovers part of the excluded trials the
+short note misses (16 -> 22 and 15 -> 20), bounded by how few answers the record holds (14/45 and 9/42).
+
+## Run 4: three repeats of every condition, same code as run 3 (2026-12-07, 15 patients, 60 pairs x 3)
+
+File: `eval-20261207-200200.json`. 1,474 s, 739k input / 1,415k output tokens.
+
+| Condition | Accuracy per run | Mean (pass@1) | pass^3 | Excluded right per run |
+|---|---|---|---|---|
+| A full note | 0.833, 0.867, 0.833 | 0.844 | 0.800 | 27, 28, 26 of 30 |
+| B short note | 0.633, 0.667, 0.667 | 0.656 | 0.600 | 15, 16, 16 of 30 |
+| C short + follow-up | 0.700, 0.700, 0.667 | 0.689 | 0.617 | 21, 20, 18 of 30 |
+
+pass^3 = share of pairs judged correctly in all three runs.
+
+Consistency: on the full note, 48 of 60 pairs are right in every run, 7 are wrong in every run, and
+5 (8%) flip between runs. Short notes are a little less stable (7 flaky in B, 8 in C).
+
+The follow-up round, paired within each run (C re-checks that run's B):
+- Excluded trials recovered: 6, 4 and 2 (12 over 3 runs). C beat B on excluded trials in every run.
+- Pairs broken: 2 in every run, and they are the same two pairs every time: Cobb angle 45 degrees
+  vs a 10-40 requirement (trec-202144 / NCT04846296), and "on anti-depressants for the past 6 months"
+  vs "antidepressant-free" (trec-202170 / NCT01832805). In both, the answer revealed a fact that fails
+  a stated criterion and the TREC label says eligible. No pair was broken by a Matcher mistake.
+- Net accuracy: +0.067, +0.033, 0.000 (mean +0.033). With those two lenient-label pairs set aside,
+  the follow-up round never made a verdict worse in any run.
+
+What this settles:
+- The full-note Matcher is about 0.84 accurate and stable (pass^3 0.80).
+- The follow-up round reliably recovers missed exclusions; the size of the gain varies run to run
+  (2 to 6 of the 14-15 missed), bounded by how many answers the record holds (12 of 42 in run 1).
+- Single runs differ by up to 0.034 in accuracy with identical code, so any future change needs
+  repeats before it counts as an improvement.
+
+Cost: Matcher calls average 1.5k input / 3.0k output tokens (415 calls); Question writer 1.7k / 2.5k.
