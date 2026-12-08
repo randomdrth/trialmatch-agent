@@ -1,8 +1,348 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TrialMatch</title></head>
-<body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem;">
-<h1>TrialMatch</h1>
-<p>Screens a patient profile against recruiting clinical trials. Coming soon.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrialMatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F6F7; --sheet: #FFFFFF; --ink: #1D2B36; --ink-soft: #52616C; --rule: #CBD6DC;
+  --form: #2B5C8A; --form-soft: #E3ECF4;
+  --met: #2F7D5B; --met-soft: #E2F1EA; --fail: #B3412F; --fail-soft: #F7E4E0;
+  --open: #A8740B; --open-soft: #FBF0D6; --na: #8A979F;
+  --radius-sheet: 10px; --radius-mark: 4px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-size: 16px; color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); line-height: 1.5; }
+a { color: var(--form); }
+:focus-visible { outline: 3px solid var(--form); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+
+header.top { max-width: 1240px; margin: 0 auto; padding: 28px 24px 12px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+header.top h1 { margin: 0; font-size: 1.75rem; letter-spacing: -.01em; }
+header.top h1 span { display: inline-block; width: .9em; height: .9em; margin-right: .35em; border: 2.5px solid var(--form); border-radius: 3px; vertical-align: -.08em; position: relative; }
+header.top h1 span::after { content: ""; position: absolute; left: .18em; top: .02em; width: .28em; height: .5em; border: solid var(--met); border-width: 0 3px 3px 0; transform: rotate(40deg); }
+header.top p { margin: 0; color: var(--ink-soft); }
+.disclaimer { max-width: 1240px; margin: 0 auto 18px; padding: 0 24px; color: var(--ink-soft); font-size: .9rem; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } .patient { position: static !important; } }
+
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius-sheet); }
+.patient { position: sticky; top: 16px; padding: 20px; }
+.patient h2, .trials h2 { font-size: 1.1rem; margin: 0 0 10px; }
+label.field { display: block; font-weight: 700; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 168px; resize: vertical; font: inherit; color: var(--ink); padding: 12px; border: 1px solid var(--rule); border-radius: 6px; background: #FBFCFC; line-height: 1.45; }
+.hint { color: var(--ink-soft); font-size: .88rem; margin: 6px 0 12px; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.examples button { background: var(--form-soft); color: var(--form); border: 0; border-radius: 999px; padding: 5px 12px; font-size: .9rem; }
+.primary { background: var(--form); color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-weight: 700; }
+.notice { border-left: 3px solid var(--form); background: var(--form-soft); padding: 8px 12px; margin: 14px 0 0; font-size: .92rem; border-radius: 0 4px 4px 0; }
+.notice.warn { border-color: var(--open); background: var(--open-soft); }
+.notice.stop { border-color: var(--fail); background: var(--fail-soft); }
+
+.questions { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--rule); }
+.questions h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.questions .why { color: var(--ink-soft); font-size: .85rem; margin: 2px 0 6px; }
+.q { margin: 14px 0; }
+.q label { font-weight: 700; display: block; }
+.q input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; border-left: 4px solid var(--open); }
+.answered { margin-top: 16px; font-size: .9rem; color: var(--ink-soft); }
+.answered p { margin: 4px 0; }
+
+.trials { min-width: 0; }
+.status-line { color: var(--ink-soft); min-height: 1.5em; margin: 0 0 12px; }
+.status-line.busy::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--form); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.tally { display: flex; gap: 18px; flex-wrap: wrap; margin: 0 0 14px; font-size: .95rem; }
+.tally b { font-variant-numeric: tabular-nums; }
+.empty { padding: 40px 28px; color: var(--ink-soft); }
+.empty h2 { color: var(--ink); }
+.empty ol { padding-left: 1.2em; }
+
+.trial { padding: 18px 20px; margin-bottom: 14px; }
+.trial.changed { box-shadow: 0 0 0 2px var(--form); }
+.trial-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+.verdict { min-width: 128px; text-align: center; font-weight: 700; font-size: .92rem; padding: 6px 10px; border-radius: var(--radius-mark); border: 2px solid; }
+.v-likely { color: var(--met); border-color: var(--met); background: var(--met-soft); }
+.v-possible { color: var(--open); border-color: var(--open); background: var(--open-soft); }
+.v-ineligible { color: var(--fail); border-color: var(--fail); background: var(--fail-soft); }
+.v-unchecked, .v-pending { color: var(--na); border-color: var(--rule); background: #F6F8F9; }
+.v-pending { animation: pulse 1.2s ease-in-out infinite; }
+.trial h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.trial .sub { color: var(--ink-soft); font-size: .9rem; margin-top: 2px; }
+.trial .summary { margin: 10px 0 0; }
+.changenote { margin: 10px 0 0; font-weight: 700; color: var(--form); }
+.reasons { margin: 10px 0 0; padding: 8px 12px; background: var(--fail-soft); border-radius: 4px; font-size: .93rem; }
+.reasons p { margin: 2px 0; }
+.bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 14px 0 6px; background: #EEF2F4; }
+.bar i { display: block; }
+.bar .m { background: var(--met); } .bar .f { background: var(--fail); } .bar .o { background: var(--open); } .bar .n { background: #D5DDE1; }
+.barkey { font-size: .85rem; color: var(--ink-soft); display: flex; gap: 14px; flex-wrap: wrap; }
+.meta { font-size: .88rem; color: var(--ink-soft); margin-top: 8px; }
+.meta p { margin: 2px 0; }
+details.criteria { margin-top: 12px; }
+details.criteria summary { cursor: pointer; color: var(--form); font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .93rem; }
+td { border-top: 1px solid #E5EBEE; padding: 8px 6px; vertical-align: top; }
+td.mark { width: 34px; }
+td.cid { width: 38px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.box { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-mark); border: 2px solid; font-weight: 700; font-size: .85rem; line-height: 1; }
+.box.m { color: var(--met); border-color: var(--met); } .box.f { color: var(--fail); border-color: var(--fail); background: var(--fail-soft); }
+.box.o { color: var(--open); border-color: var(--open); border-style: dashed; } .box.n { color: var(--na); border-color: var(--rule); }
+.cnote { font-size: .85rem; color: var(--ink-soft); margin-top: 3px; }
+.cnote q { font-style: italic; }
+tr.fresh td { animation: settle 2.4s ease-out; }
+@keyframes settle { 0% { background: var(--form-soft); } 100% { background: transparent; } }
+.filtered { margin-top: 18px; font-size: .9rem; color: var(--ink-soft); }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; font-size: .85rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span aria-hidden="true"></span>TrialMatch</h1>
+  <p>Screen a patient against recruiting clinical trials, one eligibility criterion at a time.</p>
+</header>
+<p class="disclaimer">A screening aid for research coordinators and caregivers. It does not give medical advice, and each trial's study team decides eligibility. Use synthetic or de-identified details only.</p>
+
+<main>
+  <section class="sheet patient" aria-labelledby="patient-h">
+    <h2 id="patient-h">Patient</h2>
+    <form id="match-form">
+      <label class="field" for="profile">Describe the patient</label>
+      <textarea id="profile" maxlength="4000" placeholder="Age, sex, diagnoses with dates, current medications, recent lab results, relevant history, and city."></textarea>
+      <p class="hint">Names, phone numbers, emails, ID numbers and birth dates are removed before anything is sent to the model.</p>
+      <div class="examples" aria-label="Example patients">
+        <button type="button" data-example="diabetes">Type 2 diabetes, NYC</button>
+        <button type="button" data-example="breast">Breast cancer, NYC</button>
+        <button type="button" data-example="heart">Heart failure, Brooklyn</button>
+      </div>
+      <button class="primary" id="match-btn" type="submit">Screen for trials</button>
+    </form>
+    <div id="patient-notices"></div>
+    <div id="questions"></div>
+    <div id="answered" class="answered"></div>
+  </section>
+
+  <section class="trials" aria-labelledby="trials-h" aria-live="polite">
+    <h2 id="trials-h" class="visually-hidden" style="position:absolute;left:-9999px">Trials</h2>
+    <p id="status" class="status-line"></p>
+    <div id="tally" class="tally"></div>
+    <div id="results">
+      <div class="sheet empty">
+        <h2>How a screening works</h2>
+        <ol>
+          <li>TrialMatch reads the profile and searches ClinicalTrials.gov for recruiting trials near the patient.</li>
+          <li>Trials the patient is too young or old for, or the wrong sex for, are set aside without a model call.</li>
+          <li>Up to six trials are checked in parallel. Every inclusion and exclusion criterion is marked met, failed, or open, with the words from the profile that decide it.</li>
+          <li>You get the two or three questions that would settle the most open criteria. Answer them and only the affected trials are re-checked.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Trial data from ClinicalTrials.gov. Verdicts come from Gemini and are checked in code: a decisive mark must quote the profile, or it stays open.</footer>
+
+<script>
+const EXAMPLES = {
+  diabetes: "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.",
+  breast: "47-year-old woman with stage II hormone receptor-positive, HER2-negative breast cancer. Lumpectomy and radiation finished in March 2026, now on letrozole. Postmenopausal. ECOG 0. No other major illnesses. Lives in New York, NY.",
+  heart: "71-year-old man with heart failure with reduced ejection fraction, EF 30% on echo in September 2026, NYHA class II. On sacubitril/valsartan, carvedilol and spironolactone. Also has type 2 diabetes on metformin. Lives in Brooklyn, NY.",
+};
+const STATUS = {
+  "likely eligible": ["v-likely", "Likely eligible"], "possible": ["v-possible", "Possible"],
+  "ineligible": ["v-ineligible", "Ineligible"], "not checked": ["v-unchecked", "Not checked"],
+};
+const MARK = {
+  "included": ["m", "✓", "Meets"], "not excluded": ["m", "✓", "Not excluded"],
+  "not included": ["f", "✗", "Does not meet"], "excluded": ["f", "✗", "Excluded by this"],
+  "not enough information": ["o", "?", "Open"], "not applicable": ["n", "–", "Doesn't apply"],
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let screening = null, previous = null, busy = false;
+
+document.querySelectorAll("[data-example]").forEach((b) =>
+  b.addEventListener("click", () => { $("profile").value = EXAMPLES[b.dataset.example]; $("profile").focus(); }));
+
+$("match-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = $("profile").value.trim();
+  if (!text || busy) return;
+  previous = null;
+  $("questions").innerHTML = ""; $("answered").innerHTML = ""; $("patient-notices").innerHTML = ""; $("tally").innerHTML = "";
+  $("results").innerHTML = "";
+  run("/match", { profile: text });
+});
+
+function setBusy(on, text) {
+  busy = on;
+  $("match-btn").disabled = on;
+  document.querySelectorAll("#questions button").forEach((b) => (b.disabled = on));
+  setStatus(text, on);
+}
+function setStatus(text, on = busy) { $("status").textContent = text || ""; $("status").classList.toggle("busy", !!on); }
+
+async function run(url, body) {
+  setBusy(true, url === "/match" ? "Reading the profile" : "Re-checking with your answers");
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok || !res.body) throw new Error(`The server answered ${res.status}.`);
+    const reader = res.body.getReader(), decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let i;
+      while ((i = buffer.indexOf("\n\n")) >= 0) {
+        const chunk = buffer.slice(0, i); buffer = buffer.slice(i + 2);
+        const line = chunk.split("\n").find((l) => l.startsWith("data: "));
+        if (line) handle(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    setBusy(false, $("status").dataset.final || "");
+  }
+}
+
+function handle(ev) {
+  if (ev.type === "stage") {
+    const s = ev.stage, st = ev.status;
+    if (s === "search" && st === "start") setStatus(`Searching recruiting trials for ${ev.terms.join(" and ")}${ev.location ? " near " + ev.location : ""}`);
+    if (s === "search" && st === "done") setStatus(`Found ${ev.found} recruiting trials. ${ev.filtered_out ? ev.filtered_out + " set aside for age or sex. " : ""}Checking ${ev.kept}.`);
+    if (s === "match" && st === "start") placeholders(ev.trials);
+    if (s === "questions" && st === "start") setStatus("Writing follow-up questions");
+    if (s === "refine" && st === "start") setStatus(`Re-checking ${ev.rechecking} trial${ev.rechecking === 1 ? "" : "s"} with your answers`);
+  } else if (ev.type === "trial") {
+    const box = document.querySelector(`[data-pending="${ev.nct_id}"] .verdict`);
+    if (box) { const [cls, label] = STATUS[ev.status] || STATUS["not checked"]; box.className = "verdict " + cls; box.textContent = label; }
+  } else if (ev.type === "done") {
+    previous = screening && screening.round === ev.screening.round - 1 ? screening : null;
+    screening = ev.screening;
+    render();
+  } else if (ev.type === "error") {
+    showError(ev.message);
+  }
+}
+
+function placeholders(trials) {
+  if (screening && previous === null && $("results").querySelector(".trial:not([data-pending])")) {
+    trials.forEach((t) => { const card = document.querySelector(`[data-nct="${t.nct_id}"] .verdict`); if (card) { card.className = "verdict v-pending"; card.textContent = "Re-checking"; } });
+    return;
+  }
+  $("results").innerHTML = trials.map((t) => `
+    <article class="sheet trial" data-pending="${esc(t.nct_id)}" data-nct="${esc(t.nct_id)}">
+      <div class="trial-head"><div class="verdict v-pending">Checking</div>
+      <div><h3>${esc(t.title)}</h3><div class="sub">${esc(t.nct_id)}</div></div></div>
+    </article>`).join("");
+}
+
+function showError(message) {
+  $("status").dataset.final = "";
+  $("patient-notices").innerHTML += `<p class="notice stop">Something failed: ${esc(message)} Try again in a minute.</p>`;
+}
+
+function render() {
+  const s = screening;
+  const notices = [];
+  if (s.removed.length) notices.push(`<p class="notice">Removed before screening: ${esc(s.removed.join(", "))}.</p>`);
+  if (s.search_note) notices.push(`<p class="notice warn">${esc(s.search_note)}</p>`);
+  if (s.message) notices.push(`<p class="notice ${s.results.length ? "warn" : "stop"}">${esc(s.message)}</p>`);
+  $("patient-notices").innerHTML = notices.join("");
+
+  const counts = {};
+  s.results.forEach((r) => (counts[r.status] = (counts[r.status] || 0) + 1));
+  $("tally").innerHTML = s.results.length ? ["likely eligible", "possible", "ineligible", "not checked"]
+    .filter((k) => counts[k]).map((k) => `<span><b>${counts[k]}</b> ${STATUS[k][1].toLowerCase()}</span>`).join("") : "";
+  const final = s.results.length
+    ? `Screened ${s.results.length} trial${s.results.length === 1 ? "" : "s"} in ${Math.round(s.meta.seconds)} s.${s.changes.length ? ` ${s.changes.length} changed after your answers.` : ""}`
+    : "";
+  $("status").dataset.final = final;
+
+  $("results").innerHTML = s.results.map(card).join("") +
+    (s.filtered_out.length ? `<details class="filtered"><summary>${s.filtered_out.length} trial${s.filtered_out.length === 1 ? "" : "s"} set aside for age or sex</summary><p>${s.filtered_out.map(esc).join("<br>")}</p></details>` : "");
+  renderQuestions();
+}
+
+function priorCriteria(nct) {
+  const r = previous && previous.results.find((x) => x.trial.nct_id === nct);
+  return r ? Object.fromEntries(r.criteria.map((c) => [c.criterion_id, c.label])) : null;
+}
+
+function card(r) {
+  const t = r.trial, [cls, label] = STATUS[r.status] || STATUS["not checked"];
+  const change = screening.changes.find((c) => c.nct_id === t.nct_id);
+  const before = change || previous ? priorCriteria(t.nct_id) : null;
+  const n = { m: 0, f: 0, o: 0, n: 0 };
+  r.criteria.forEach((c) => n[(MARK[c.label] || MARK["not enough information"])[0]]++);
+  const total = r.criteria.length || 1;
+  const rows = r.criteria.map((c) => {
+    const [k, glyph, word] = MARK[c.label] || MARK["not enough information"];
+    const fresh = before && before[c.criterion_id] && before[c.criterion_id] !== c.label;
+    let note = "";
+    if (k === "o") note = c.missing_info ? `Needs: ${esc(c.missing_info)}` : "Not enough information in the profile.";
+    else if (c.evidence) note = `${word}: <q>${esc(c.evidence)}</q>`;
+    else note = word;
+    if (c.note) note += `<br>Marked open by the evidence check (${esc(c.note)}).`;
+    return `<tr class="${fresh ? "fresh" : ""}"><td class="mark"><span class="box ${k}" title="${esc(word)}">${glyph}</span></td>
+      <td class="cid">${esc(c.criterion_id)}</td><td>${esc(c.text)}<div class="cnote">${note}</div></td></tr>`;
+  }).join("");
+  return `
+  <article class="sheet trial ${change ? "changed" : ""}" data-nct="${esc(t.nct_id)}">
+    <div class="trial-head">
+      <div class="verdict ${cls}">${label}</div>
+      <div><h3>${esc(t.title)}</h3>
+        <div class="sub"><a href="${esc(t.url || "https://clinicaltrials.gov/study/" + t.nct_id)}" target="_blank" rel="noopener">${esc(t.nct_id)}</a>${t.source === "snapshot" ? " (saved copy)" : ""}</div></div>
+    </div>
+    ${change ? `<p class="changenote">Changed from ${esc(change.before)} to ${esc(change.after)} after your answers.</p>` : ""}
+    ${r.summary ? `<p class="summary">${esc(r.summary)}</p>` : ""}
+    ${r.reasons.length ? `<div class="reasons">${r.reasons.map((x) => `<p>Fails ${esc(x)}</p>`).join("")}</div>` : ""}
+    ${r.criteria.length ? `
+    <div class="bar" role="img" aria-label="${n.m} met, ${n.f} failed, ${n.o} open, ${n.n} not applicable">
+      <i class="m" style="width:${100 * n.m / total}%"></i><i class="f" style="width:${100 * n.f / total}%"></i>
+      <i class="o" style="width:${100 * n.o / total}%"></i><i class="n" style="width:${100 * n.n / total}%"></i></div>
+    <div class="barkey"><span>${n.m} met</span><span>${n.f} failed</span><span>${n.o} open</span><span>${n.n} don't apply</span></div>` : ""}
+    <div class="meta">
+      ${t.locations.length ? `<p>${t.nearest_miles != null ? `Nearest site about ${Math.max(1, Math.round(t.nearest_miles))} miles away. ` : ""}Sites: ${t.locations.map(esc).join("; ")}</p>` : ""}
+      ${t.contact ? `<p>Study contact: ${esc(t.contact)}</p>` : ""}
+      ${t.criteria_dropped ? `<p>${t.criteria_dropped} more criteria on the trial page were not checked.</p>` : ""}
+    </div>
+    ${r.criteria.length ? `<details class="criteria" ${change ? "open" : ""}><summary>Show all ${r.criteria.length} criteria</summary><table>${rows}</table></details>` : ""}
+  </article>`;
+}
+
+function renderQuestions() {
+  const s = screening;
+  $("answered").innerHTML = s.answers.length
+    ? `<p><b>Answers so far</b></p>` + s.answers.map((a) => `<p>${esc(a.question)}<br>${esc(a.answer)}</p>`).join("") : "";
+  if (!s.questions.length) { $("questions").innerHTML = ""; return; }
+  $("questions").innerHTML = `
+    <form class="questions" id="q-form">
+      <h3>Questions that would settle open criteria</h3>
+      <p class="hint">Answer any you know. Only the trials they affect are re-checked.</p>
+      ${s.questions.map((q, i) => `
+        <div class="q"><label for="q${i}">${esc(q.question)}</label>
+        <p class="why">${esc(q.why)}</p>
+        <input id="q${i}" data-q="${esc(q.question)}" maxlength="300" autocomplete="off"></div>`).join("")}
+      <button class="primary" type="submit">Re-check trials</button>
+    </form>`;
+  $("q-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const answers = [...document.querySelectorAll("#q-form input")].map((el) => ({ question: el.dataset.q, answer: el.value.trim() })).filter((a) => a.answer);
+    if (!answers.length) { $("q-form input").focus?.(); return; }
+    run("/refine", { state: screening, answers });
+  });
+}
+</script>
 </body>
 </html>

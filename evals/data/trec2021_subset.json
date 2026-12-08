@@ -1,0 +1,1722 @@
+{
+ "source": "TREC 2021 Clinical Trials track via github.com/ncbi-nlp/TrialGPT (dataset/trec_2021)",
+ "labels": "eligible = TREC label 2, excluded = TREC label 1",
+ "seed": 7,
+ "patients": [
+  {
+   "patient_id": "trec-202156",
+   "note": "The patient is a 41-year-old man and a known case of Acromegaly who underwent transsphenoidal surgery 4 months ago. He came to the clinic for the follow up lab studies after his primary resection surgery. His lab study shows the IGF-1 level of 4.5 ULN adjusted by sex and age. His random GH level is 4 ug/L. The recent brain MRI confirmed the residual pituitary tumor. His past medical history is only significant for acromegaly due to pituitary adenoma and the recent surgery. After his surgery he takes only vitamin D and multivitamins.",
+   "trials": [
+    {
+     "nct_id": "NCT01809808",
+     "title": "A Prospective Study of Outcome After Therapy for Acromegaly",
+     "conditions": [
+      "Acromegaly"
+     ],
+     "inclusion": [
+      "Acromegaly Subjects",
+      "Adult males and females.",
+      "Ages 18 and over.",
+      "Presenting to the PI or one of the sub-investigators for evaluation of acromegaly.",
+      "Must have a biochemical diagnosis of acromegaly consisting of an elevated serum insulin-like growth factor 1 (IGF-1) level. Supportive although not required for entry are an elevated growth hormone (GH) level and a failure of GH to suppress normally after oral glucose administration.",
+      "Willingness to participate in this study's procedures."
+     ],
+     "exclusion": [
+      "Subjects who are unwilling to comply with the procedures outlined in the study.",
+      "Subjects who do not have the ability to fully comprehend the nature of the study, to follow instructions, and/or cooperate with study procedures",
+      "Are unwilling to provide informed consent to participate in the study.",
+      "Healthy Subjects"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00461240",
+     "title": "Cardiac and Skeletal Muscle Energy Metabolism in Abnormal Growth Hormone States",
+     "conditions": [
+      "Acromegaly",
+      "Growth Hormone Deficiency"
+     ],
+     "inclusion": [
+      "for acromegaly",
+      "Clinical and biochemical diagnosis of acromegaly. Thyroid and glucocorticoid replacement if necessary stable for at least 4 weeks before the study. Gonadotrophin status will be recorded and whenever possible patients will be studied in the same status",
+      "Males and females aged 18-70 years willing to give informed consent",
+      "At least 6 months after the onset of symptoms of acromegaly and on stable medication for heart failure treatment (if any) for at least 4 weeks prior to inclusion into the study",
+      "Systolic blood pressure < 180 mmHg, diastolic blood pressure < 110 mmHg.",
+      "for GHD",
+      "Clinical and biochemical diagnosis of GHD. All hormones replaced (if clinically necessary) except GH. Thyroid and glucocorticoid replacement if necessary stable for at least 4 weeks before the study. Gonadotrophin status will be recorded and whenever possible patients will be studied in the same status",
+      "Males and females aged 18-70 years willing to give informed consent",
+      "At least 6 months after the onset of symptoms of acromegaly and on stable medication for heart failure treatment (if any) for at least 4 weeks prior to inclusion into the study",
+      "Systolic blood pressure < 180 mmHg, diastolic blood pressure < 110 mmHg."
+     ],
+     "exclusion": [
+      "for acromegaly",
+      "Change in medication in the preceding 4 weeks",
+      "Patients on subcutaneous insulin therapy",
+      "Hyperthyroidism",
+      "Not being in sinus rhythm",
+      "Unstable angina pectoris and decompensated heart failure (define as NYHA 3-4)",
+      "Clinically significant valvular disease, clinically significant chronic obstructive pulmonary disease",
+      "History of myocardial infarction or stroke within the last 6 months, major cardiac surgery within the last 6 months",
+      "Significant history of drug- or alcohol abuse or unable to give informed consent",
+      "Any other significant surgical or medical condition which would considerably affect results in view of the identifying clinician",
+      "Typical contraindication for MR (e.g. metal implants in delicate positions, aneurysm clips, shrapnel injuries, pacemakers, internal defibrillators and severe claustrophobia)",
+      "Pregnancy",
+      "for GHD",
+      "Change in medication in the preceding 4 weeks",
+      "Previous history of acromegaly",
+      "Child-hood onset GHD",
+      "Patients on subcutaneous insulin therapy metformin probably an exclusion",
+      "Hyperthyroidism",
+      "Not being in sinus rhythm",
+      "Unstable angina pectoris and decompensated heart failure (define as NYHA 3-4)"
+     ],
+     "criteria_dropped": 6,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00517491",
+     "title": "Study to Evaluate Patients With Acromegaly Treated With Lanreotide Autogel (Somatuline ATG)",
+     "conditions": [
+      "Acromegaly"
+     ],
+     "inclusion": [
+      "Patient on treatment with octreotide LAR 20 mg administered every 28 days for at least 3 months prior to visit 1.",
+      "Patient must have serum GH level \u2264 2.5 ng/mL and serum IGF-1 \u2264 1.3 ULN, 28 days after their last injection of octreotide LAR 20 mg at visit 1.",
+      "Patients must have serum GH level > 2.5 ng/mL AND serum IGF-1 level > 1.3 ULN, 6 or 8 weeks after their last injection of octreotide LAR 20 mg."
+     ],
+     "exclusion": [
+      "The patient has received pituitary radiation therapy of any kind at any time prior to visit 1.",
+      "The patient has received pituitary surgery within 3 months prior to visit 1.",
+      "The patient's serum creatinine is higher than 150 \u00b5mol/l."
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT00128232",
+     "title": "Safety and Efficacy of Octreotide Long Acting Release (LAR) in Treatment Na\u00efve Acromegalic Patients",
+     "conditions": [
+      "Acromegaly"
+     ],
+     "inclusion": [
+      "Newly diagnosed or previously untreated acromegalic patients",
+      "Lack of suppression of growth hormone (GH) nadir to <1.0 \u00b5g/L, after oral administration of 75g of glucose (oral glucose tolerance test [OGTT])",
+      "Insulin-like growth factor-I (IGF-I) levels above the upper limits of normal, i.e. 97th percentile (adjusted for age and gender)"
+     ],
+     "exclusion": [
+      "Requires surgery for recent significant deterioration in visual fields or other neurological signs, which are related to the pituitary tumor mass",
+      "No evidence of pituitary adenoma on magnetic resonance imaging (MRI)",
+      "Symptomatic cholelithiasis"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202144",
+   "note": "The patient is a 14-year-old boy complaining of scoliosis and back pain. He has no other medical condition. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them. The pain is in his leg and back and aggravated by physical activities. He prefer lying down most of the time. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative. The left shoulder is slightly higher than the right shoulder. The scoliotic curve is measured as 45 degree. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring",
+   "trials": [
+    {
+     "nct_id": "NCT04846296",
+     "title": "The Turkish Adaptation, Validity and Reliability Study of the Quality of Life Profile for Spinal Deformities",
+     "conditions": [
+      "Quality of Life",
+      "Spinal Deformity",
+      "Scoliosis"
+     ],
+     "inclusion": [
+      "Aged between 10-16 years old",
+      "Cobb angle 10-40 degrees",
+      "Being treated with conservative treatment for spinal deformities",
+      "Being accepted to answer the questionnaire"
+     ],
+     "exclusion": [
+      "Being not accepted to answer the questionnaire",
+      "Having any mental disorder to prevent participation the study"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT04423146",
+     "title": "Anesthesiologic Management Effect on Perioperative Outcome in Scoliosis Surgery",
+     "conditions": [
+      "Scoliosis"
+     ],
+     "inclusion": [
+      "Patients indicated for scoliosis surgery with perioperative MEP monitoring"
+     ],
+     "exclusion": [
+      "Scoliosis surgery without perioperative MEP monitoring",
+      "Contraindication for perioperative MEP monitoring",
+      "Contraindication of using propofol (soy, egg lecithin or peanuts allergy,...) or other drugs used for anaesthesia",
+      "The inability of attachment of BIS electrodes to the standard position"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01645111",
+     "title": "An Open-label Trial of Clevidipine for Controlled Hypotension During Spinal Fusion",
+     "conditions": [
+      "Neuromuscular Scoliosis"
+     ],
+     "inclusion": [
+      "Spinal fusion for neuromuscular scoliosis."
+     ],
+     "exclusion": [
+      "Allergy to dihydropyridine calcium channel antagonists",
+      "Allergy to soy or eggs",
+      "Non-neuromuscular causes of scoliosis",
+      "Disorders of lipid metabolism (clevidipine is in a lipid base)"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT04568759",
+     "title": "Effect of a Postural Re-education Intervention Compared to Standard Care on Scoliosis Progression in Adolescent",
+     "conditions": [
+      "Adolescent Idiopathic Scoliosis"
+     ],
+     "inclusion": [
+      "aged between 10 and 16 years old",
+      "Cobb angle between 15\u00ba and 45\u00ba",
+      "Risser sign \u22643 (skeletal growth incomplete)",
+      "with a risk of progression index > 1.3",
+      "having recent x-rays (4-6 weeks)",
+      "ability to travel weekly to attend GPR intervention"
+     ],
+     "exclusion": [
+      "patients with diagnosis other than AIS",
+      "patients who are planned for surgery",
+      "have had surgery",
+      "worn a brace for at least three months prior to GPR intervention"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202133",
+   "note": "A 42-year-old healthy woman came to the clinic to have her flu shot in early October. She works in a rehab center and has no underlying disease. It's her first time getting the vaccine  this  year. She is married for 5 years and uses barrier methods of contraception. Her menstrual cycle is irregular. She does not smoke. She is not on any medications. She exercises regularly for 30 minutes a day at least 5 days a week. She has no history of allergies to any food or drugs. Her past surgical history is significant for tonsillectomy and she is otherwise healthy.",
+   "trials": [
+    {
+     "nct_id": "NCT01444001",
+     "title": "Study of an Investigational Pneumococcal Vaccine in Healthy Adult Volunteers",
+     "conditions": [
+      "Pneumococcal Infections",
+      "Pneumococcal Pneumonia"
+     ],
+     "inclusion": [
+      "Aged 18 to 50 years on the day of inclusion",
+      "Healthy, as determined by medical history and clinical examination",
+      "Informed consent obtained",
+      "Able to attend all scheduled visits and to comply with all trial procedures",
+      "For a woman, inability to bear a child or negative urine pregnancy test at each vaccination visit",
+      "For a woman of child-bearing potential: use of two medically acceptable, effective methods of contraception (oral contraceptive, intrauterine device, diaphragm, spermicide, or condom) or abstinence throughout the study participation starting at least 30 days prior to the first vaccination up to at least 30 days after the last vaccination."
+     ],
+     "exclusion": [
+      "Serious chronic disease (i.e., cardiac, renal, neurologic, rheumatologic, metabolic, gastrointestinal, psychiatric, or other organ system) that could interfere with trial conduct or and/or raise a safety concern",
+      "For a woman, breast-feeding",
+      "Participation in another clinical trial in the 30 days preceding the first trial vaccination",
+      "Planned participation in another clinical trial during the present trial period",
+      "Congenital or acquired immunodeficiency, immunosuppressive therapy such as anti-cancer chemotherapy or radiation therapy within the preceding 6 months, or long-term systemic corticosteroids therapy",
+      "Systemic hypersensitivity to any of the vaccine components or history of a life-threatening reaction to the trial vaccine or a vaccine containing the same substances",
+      "Current abuse of alcohol or drug addiction that may interfere with the subject's ability to comply with trial procedures",
+      "Blood or blood-derived products received in the past 3 months",
+      "Any vaccination in the 30 days preceding the first trial vaccination",
+      "Vaccination planned in the 30 days following any trial vaccination",
+      "Known Human Immunodeficiency Virus (HIV), hepatitis B, or hepatitis C seropositivity",
+      "Known thrombocytopenia or bleeding disorder contraindicating intramuscular (IM) vaccination",
+      "Subject deprived of freedom by an administrative or court order, or in an emergency setting, or hospitalized without his/her consent",
+      "Febrile illness (\u2265 38.0\u00b0C [or 100.4\u00b0F]) within 72 hours of inclusion/vaccination",
+      "Previous vaccination in the preceding 5 years against pneumococcal disease with another vaccine",
+      "History of pneumococcal infection (confirmed either clinically, serologically, or microbiologically) within 5 years",
+      "Subject at high risk of pneumococcal infection during the trial",
+      "Subjects living in a household with children < 5 years of age",
+      "Antibiotic usage or upper or lower respiratory tract infection within one week before any blood draw for immunogenicity (Visits 1, 3, and 5)."
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01416571",
+     "title": "Immunogenicity and Safety Study of GlaxoSmithKline (GSK) Biologicals' Monovalent Pandemic H5N1 Vaccine in Adults",
+     "conditions": [
+      "Influenza"
+     ],
+     "inclusion": [
+      "Subjects who the investigator believes can and will comply with the requirements of the protocol.",
+      "A male or female 18 to 64 years of age at the time of the first vaccination.",
+      "Written informed consent obtained from the subject.",
+      "Stable general health as established by medical history and clinical examination before entering into the study.",
+      "Subject access to a consistent means of telephone contact, land line or mobile, but NOT a pay phone or other multiple-user device.",
+      "Female subjects of non-childbearing potential may be enrolled in the study.",
+      "Female subjects of childbearing potential may be enrolled in the study, if the subject:",
+      "has practiced adequate contraception for 30 days prior to vaccination, and",
+      "has a negative pregnancy test on the day of vaccination, and",
+      "has agreed to continue adequate contraception for 2 months after completion of the vaccination series."
+     ],
+     "exclusion": [
+      "Previous vaccination at any time with an H5N1 vaccine.",
+      "Use of any investigational or non-registered product other than the study vaccine within 30 days preceding the first dose of study vaccine, or planned use during the study period.",
+      "Presence of significant acute or chronic, uncontrolled medical or psychiatric illness.",
+      "Presence of evidence of substance abuse or of neurological or psychiatric diagnoses which, even if stable, are deemed by the investigator to render the potential subject unable/unlikely to provide accurate safety reports.",
+      "Presence of a temperature \u2265 38.0\u00baC, or acute symptoms greater than mild severity on the scheduled date of first dose.",
+      "Diagnosed with cancer, or treatment for cancer, within 3 years.",
+      "Any confirmed or suspected immunosuppressive or immunodeficient condition, based on medical history and physical examination.",
+      "Receipt of systemic glucocorticoids within 1 month prior to study enrolment, or any other cytotoxic or immunosuppressive drug within 6 months of study enrolment. Topical, intra-articularly injected, or inhaled glucocorticoids, topical calcineurin inhibitors or imiquimod are allowed.",
+      "Receipt of any immunoglobulins and/or any blood products within 3 months before first study vaccination or planned administration of any of these products during the study period.",
+      "Any significant disorder of coagulation or treatment with warfarin derivatives or heparin. Persons receiving individual doses of low molecular weight heparin outside of 24 hours prior to dosing, are eligible. Persons receiving prophylactic antiplatelet medications, and without a clinically-apparent bleeding tendency, are eligible.",
+      "An acute evolving neurological disorder or history of Guillain-Barr\u00e9 syndrome within 6 weeks of receipt of seasonal influenza vaccine.",
+      "Administration of an inactivated or a live, attenuated seasonal influenza vaccine within 14 days before the first study vaccine dose, or of any other vaccine(s) not foreseen by the study protocol within 30 days before the first study vaccine dose.",
+      "Planned administration of any vaccine(s) not foreseen by the study protocol through completion of the Day 42 visit.",
+      "Any known or suspected allergy to any constituent of influenza vaccines, or history of severe reaction to a previous influenza vaccination.",
+      "Known pregnancy or a positive urine beta-human chorionic gonadotropin test result prior to the first study vaccine dose.",
+      "Lactating or nursing women."
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT02539706",
+     "title": "Menstrual Cycle on Injection Pain of Rocuronium",
+     "conditions": [
+      "Pain",
+      "Menstrual"
+     ],
+     "inclusion": [
+      "American Society of Anesthesiology Classification (ASA) I-II",
+      "18-45 years",
+      "Regular menstrual cycle"
+     ],
+     "exclusion": [
+      "Irregular menstrual cycles",
+      "Patients receiving hormones or drugs affecting the ovulatory cycle",
+      "Amenorrhea",
+      "Pregnancy",
+      "Climacteric patients"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT00745901",
+     "title": "Study to Evaluate Cycle Control With Norgestimate/Ethinyl Estradiol and Drospirenone/Ethinyl Estradiol in Healthy Sexually Active Females",
+     "conditions": [
+      "Contraception"
+     ],
+     "inclusion": [
+      "Healthy females who want oral contraception",
+      "No cervical or vaginal abnormalities on gynecological examination",
+      "Negative Chlamydia test",
+      "Pap smear without evidence of moderate or severe dysplasia or any malignancy within the preceding 12 months",
+      "Negative urine pregnancy test conducted during Visit 1",
+      "One normal menstrual period in 35 days prior to Visit 1",
+      "Regular menstrual cycles (every 26-35 days)",
+      "Last term pregnancy at least 42 days prior to Visit 1, and have had at least one normal menstrual period (typical in duration and amount of flow for the subject) since her last pregnancy",
+      "Post-menarcheal and pre-menopausal",
+      "At least one normal menstrual period (typical in duration and amount of flow for the subject) since having undergone uterines urgery or removal of an IUD, Norplant, DepoProvera or other hormonal injectables or implants."
+     ],
+     "exclusion": [
+      "History or presence of disorders commonly accepted as contraindications to steroid hormonal therapy",
+      "Previously discontinued ORTHO TRI-CYCLEN LO or YAZ due to breakthrough bleeding",
+      "Pregnant or lactating",
+      "Body mass index (BMI) of >40kg/m2",
+      "Clinical evidence of carcinoma or other malignancy (history of basal cell carcinoma of the skin is not exclusionary)",
+      "History of alcohol or drug abuse in the investigator's judgment based on history and physical examination (within 12 months prior to Visit 1)",
+      "Significant depression or psychiatric disease in the investigator's judgment based on history and physical examination which would result in an unreliable patient",
+      "Patient deemed by the investigator to have questionable reliability in her ability to comply with the protocol and provide accurate information",
+      "Have any medical condition or planned surgical procedure which, in the opinion of the investigator, may be exacerbated by treatment with study medication or a patient receiving any concurrent therapy that could be affected by treatment with study medication",
+      "Disallowed therapies: currently taking therapeutic anticoagulants (e.g,. Coumadin, Heparin) or have a bleeding disorder (e.g. von Willebrand's Disease), DepoProvera or other hormonal injectables in the six months before Visit 1, currently have Norplant or other hormonal implants in place, or have had removal of Norplant within 60 days prior to Visit 1, used a steroid-containing IUD within 3 months prior to Visit 1",
+      "Or current use of an IUD",
+      "Consistently elevated blood pressure defined as sitting systolic BP>140 mmHg or diastolic BP>90 mmHg",
+      "Have an untreated thyroid disorder in the investigator's judgment based on history and physical examination",
+      "unable to swallow solid, oral dosage forms whole with the aid of water (participants may not chew, divide, dissolve, or crush the study drug)",
+      "Patients who in the opinion of the investigator should not be enrolled in the study based on the product labeling for ORTHO TRI-CYCLEN LO and YAZ including potential drug-drug interactions",
+      "Have received an experimental drug or used an experimental medical device within 30 days before the planned start of treatment"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202170",
+   "note": "A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities. She states that her mood is still depressed most of the days. She complains of loss of energy and feelings of worthlessness nearly every day. She is on anti-depressants for the past 6 months, but the symptoms are still present. She does not drink alcohol or smoke. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks. She also has some digestive issues recently. She is married and has 4 children. She is menopausal. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy. Her past medical history is unremarkable. Her family history is negative for any psychologic problems. Her HAM-D score is 20.",
+   "trials": [
+    {
+     "nct_id": "NCT03832283",
+     "title": "Patient Outcomes Reporting for Timely Assessments of Life With Depression: PORTAL-Depression",
+     "conditions": [
+      "Depression",
+      "Depressive Disorder",
+      "Major"
+     ],
+     "inclusion": [
+      "18 years or older",
+      "considered an active clinic patient at the start date of the intervention",
+      "have an active MyChart account that is not managed by a proxy",
+      "receive care from a participating PCP",
+      "due for depression screening (screening arms) or active depression (monitoring arms)"
+     ],
+     "exclusion": [
+      "under 18 years of age",
+      "bipolar disorder"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01832805",
+     "title": "Theta Burst Study Ghent",
+     "conditions": [
+      "Unipolar Major Depression"
+     ],
+     "inclusion": [
+      "antidepressant-free unipolar depression",
+      "age between 18 and 65 years",
+      "right handed",
+      "at least stage I treatment resistant"
+     ],
+     "exclusion": [
+      "current or past history of epilepsy, neurosurgical interventions, having a pacemaker or metal or magnetic objects in the brain, alcohol dependence and suicide attempts within 6 months before the start of the study."
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00844194",
+     "title": "Duloxetine in Patients With Diabetic in Peripheral Neuropathic Pain With or Without Co-morbid Major Depressive Disorder",
+     "conditions": [
+      "Diabetic Neuropathies",
+      "Depressive Disorder",
+      "Major"
+     ],
+     "inclusion": [
+      "Present with pain due to bilateral peripheral neuropathy (according to International Statistical Classification of Diseases and Related Health Problems 10 (ICD 10).",
+      "To qualify for the MDD+ cohort, patients need to meet the ICD-10 criteria for MDD. Furthermore, Hamilton rating scale for depression 17 (HAMD-17) scores need to match with the ICD-10 criteria for qualification of the MDD+ or MDD- groups.",
+      "Male or female outpatients at least 18 years of age.",
+      "Females with child bearing potential must test negative for a serum pregnancy test at Visit 1. Females of child-bearing potential (not surgically sterilized and between menarche and 1 year post-menopause) must agree to utilize medically acceptable and reliable means of birth control as determined by the investigator during the study and for 1 month following the last dose of the study. Examples of reliable methods include use of oral contraceptives or Depo-Clinovir Contraceptive Injection (sterile medroxyprogesterone acetate suspension, Pharmacia), partner with vasectomy, diaphragms with contr\u2026",
+      "Educational level and degree of understanding such that they can communicate intelligibly with the investigator and study coordinator.",
+      "Judged to be reliable and agrees to keep all appointments for clinic visits, tests, and procedures required by the protocol."
+     ],
+     "exclusion": [
+      "Have already a diagnosis of Depression and are currently treated with an antidepressant medication for depression, when entering the study.",
+      "Suffer from pain that cannot be clearly differentiated from or conditions that interfere with the assessment of DPNPain.",
+      "Had a historical exposure to drugs known to cause neuropathy, that could have been responsible for neuropathy.",
+      "Have previously been treated with duloxetine (for DPNP or MDD)",
+      "Are judged to be at suicidal risk by the clinical investigator or as defined by a score of 2 or greater on question 9 of the Beck Depression Inventory-II (BDI-II).",
+      "Had a history of substance abuse or dependence within the past year, excluding nicotine and caffeine."
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT01550913",
+     "title": "Sober Network IPT for Perinatal Women With Comorbid Substance Use and Depression",
+     "conditions": [
+      "Perinatal Depression",
+      "Substance Use"
+     ],
+     "inclusion": [
+      "pregnant or has delivered in the past year",
+      "reports the use of an illegal drug and/or consumption of 4 or more drinks on one occasion within the last 6 months; if postpartum, report the use of an illegal drug and/or consumption of 4 or more drinks on one occasion or 7 or more drinks in a week within the last 6 months; if pregnant, report the use of an illegal drug within the last 6 months and/or the consumption of 2 or more drinks in one month while pregnant, along with a history of consumption of 4 or more drinks on one occasion or 7 or more drinks in a week within 3 months pre-pregnancy",
+      "meets DSM-IV criteria of current Major Depressive Disorder (MDD) by Structured Clinical Interview for the DSM-IV(SCID) interview",
+      "has a 17-item Hamilton Rating Scale for Depression (HRSD) score > 16, indicating moderate to severe depression",
+      "is between 18 and 50 years old; and",
+      "is able to speak and read English sufficiently to be able to complete the study procedures"
+     ],
+     "exclusion": [
+      "meets lifetime criteria for:",
+      "bipolar disorder",
+      "a primary psychotic disorder",
+      "anorexia nervosa",
+      "bulimia nervosa",
+      "has started an SUD or MDD medication dose within the 8 weeks prior to enrollment",
+      "is imminently suicidal"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202139",
+   "note": "A 3-day-old Asian female infant presents with jaundice that started a day ago. She was born at 38w3d of gestation, after an uncomplicated pregnancy. The family history is unremarkable. The baby is breastfed.\nVital signs are reported as: axillary temperature: 36.3\u00b0C, heart rate: 154 beats/min, respiratory rate: 37 breaths/min, and blood pressure: 65/33 mm Hg. Her weight is 3.2 kg, length is 53 cm, and head circumference 36 cm. Her sclera are yellow and her body is icteric. No murmurs or any other abnormalities are  detected in the heart and lung auscultation. Her liver and spleen are normal on palpation.\nLaboratory results are as follows: \nSerum total bilirubin: 21.02 mg/dL\nDirect bilirubin of 2.04 mg/dL\nAST: 37 U/L\nALT: 20 U/L\nGGT: 745 U/L\nAlkaline phosphatase: 531 U/L\nCreatinine: 0.3 mg/dL\nUrea: 29 mg/dL\nNa: 147 mEq/L\nK: 4.5 mEq/L\nCRP: 3 mg/L\nComplete blood cell count within the normal range.\nShe is diagnosed with uncomplicated neonatal jaundice that may require phototherapy.",
+   "trials": [
+    {
+     "nct_id": "NCT02805296",
+     "title": "High Intensity Phototherapy: Double vs. Single",
+     "conditions": [
+      "Hyperbilirubinemia"
+     ],
+     "inclusion": [
+      "Otherwise healthy newborn infants with hyperbilirubinemia without signs of hemolytic disease",
+      "gestational age \u226533 weeks",
+      "birth weight \u22651800 g",
+      "The infants should be treatable in a cradle"
+     ],
+     "exclusion": [
+      "Infants fulfilling the indications for exchange transfusion or double phototherapy due to a very high initial or rapidly increasing TsB will not be enrolled."
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00735319",
+     "title": "Transcutaneous Bilirubinometers in the Community",
+     "conditions": [
+      "Jaundice",
+      "Neonatal"
+     ],
+     "inclusion": [
+      "All near term (35 and 36 weeks gestational age) and term (37 to 41 weeks) babies living in Alberta Capital Health (CH) region",
+      "Born at any Capital Health or Caritas delivery facility(Royal Alexandra Hospital, Grey Nuns Community Hospital, Misericordia Community Hospital, Sturgeon Community Hospital, Fort Saskatchewan Health Centre, and WestView Health Centre)",
+      "Discharged home from the nursery within 96 hours of life"
+     ],
+     "exclusion": [
+      "Babies who do not live in CH region",
+      "Babies born at less than 35 weeks gestational age",
+      "Babies initially admitted to a Special Care Nursery (SCN) or a Neonatal Intensive Care unit (NICU) for more than 72 hours",
+      "Babies born to opting-out mothers will also be excluded"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01886898",
+     "title": "Synbiotics and Growth",
+     "conditions": [
+      "Infants Growth"
+     ],
+     "inclusion": [
+      "Healthy new-born infant",
+      "Infant is less14 days old on day of enrollment",
+      "Birthweight between 2500g and 4500g",
+      "Gestational age over 37 weeks",
+      "Singleton birth",
+      "Infant's mother, before the 14th day of the child's life, has elected not to breastfeed",
+      "Infant randomized in to a treatment group can expected to be exclusively fed the formula from enrolment until 16 weeks old",
+      "Having obtained his/her legal representative's informed consent"
+     ],
+     "exclusion": [
+      "Currently participating in another clinical trial",
+      "Congenital illness or malformation that may affect normal growth",
+      "Significant pre-natal and/or post-natal disease",
+      "Re-hospitalisation for more than 2 days in the first 14 days of life. (Exceptionally, infants re-hospitalized because of jaundice may be enrolled in the study).",
+      "Receiving antibiotic treatment at time of enrolment or in the 5 previous days.",
+      "Receiving infant formula containing probiotics and/or prebiotics at the time of enrolment"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT03876678",
+     "title": "The Efficacy of Oral Probiotics on Neonatal Hyperbilirubinemia",
+     "conditions": [
+      "Hyperbilirubinemia",
+      "Neonatal"
+     ],
+     "inclusion": [
+      "Full-term infants (\u226737 weeks).",
+      "Jaundice index greater than 15 mg/dl on the fourth day after birth."
+     ],
+     "exclusion": [
+      "Hypothyroidism",
+      "Trisomy 21",
+      "Maternal blood type A, B and O incompatibility",
+      "Gastrointestinal disease",
+      "Glucose-6-Phosphate Dehydrogenase deficiency (G6PD deficiency)",
+      "Hemangioma",
+      "Cephalhaematoma or hemorrhages",
+      "Severe asphyxia (stage III)",
+      "Fetal chromosomal anomalies",
+      "Cyanotic congenital heart disease",
+      "Omphalocele",
+      "Early onset sepsis",
+      "Liver failure"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202124",
+   "note": "The patient is a 55 year old man visiting his primary care physician for lower urinary tract symptoms including frequency, urgency, weak stream, incomplete emptying and intermittent flow for the past 9 months. Further evaluation revealed:\nIPSS score : 15\nPost-void residual: 70 mL\nProstate volume (TRUS): 60 mL\nProstate-specific antigen (PSA) level: 3.2 ng/mL\n10 mL/sec of maximum flow rate when urine volume was 130 mL\nHe is otherwise healthy only using Vit D 1000 units daily. His recent blood chemistry (3 days ago) was normal: \nHgb: 13.5 g/dl\nWBC: 135000 /mm3\nPlt: 350000 /ml\nPT: 11 second\nPTT: 35 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative",
+   "trials": [
+    {
+     "nct_id": "NCT00431626",
+     "title": "A Clinical Trial Comparing Laser TURP With and Without Dutasteride.",
+     "conditions": [
+      "Benign Prostatic Hyperplasia"
+     ],
+     "inclusion": [
+      "The patient is a male at least 50 years of age.",
+      "The patient's peak urinary flow rate is at least 4 ml/sec, but not greater than 15 ml/sec, and the voided volume is at least 125 ml.",
+      "Prostate volume must be greater than 30 grams",
+      "The AUA-SI is greater than or equal to 9.",
+      "Patient must be scheduled for a Laser TURP or eligible to be scheduled for Laser TURP",
+      "Patient must be able to complete the study requirements prior to the scheduled laser TURP.",
+      "The patient has signed the informed consent prior to the performance of any study procedures."
+     ],
+     "exclusion": [
+      "The patient has had any prior surgical intervention for BPH.",
+      "The patient is receiving any intervention for prostate disease (either medical or surgical) or is presently enrolled in any study protocol.",
+      "The patient has had a previous hypersensitivity, idiosyncrasy, or clinically suspected drug reaction to dutasteride.",
+      "The patient has taken an alpha-1 blocker within 1 month of randomization.",
+      "The patient has taken finasteride or dutasteride within 3 months of randomization.",
+      "The patient has taken phenylephrine, pseudoephedrine, imipramine, and an anticholinergic or cholinergic medication within 4 weeks of the screening visit.",
+      "The patient has taken an estrogen, androgen, or any drug producing androgen suppression, or anabolic steroids.",
+      "The patient has an inability to urinate.",
+      "The patient has clinically significant renal or hepatic impairment (i.e., creatinine greater than 2.0 mg/dl or AST greater than 1.5 times the upper limit of normal).",
+      "The patient has a PSA level greater than 10 ug/ml (Hybritech).",
+      "The patient requires the daily use of a pad or device for incontinence.",
+      "The patient has had an episode of unstable angina pectoris, a myocardial infarction, transient ischemic attack, or a cerebrovascular accident within the past six months.",
+      "The patient has a penile prosthesis or artificial urinary sphincter.",
+      "The patient has a history or current evidence of carcinoma of the prostate or bladder, pelvic radiation or surgery, urethral stricture, prior surgery for BPH, or bladder neck obstruction.",
+      "The patient has an active urinary tract disease or has undergone cystoscopy or biopsy of the prostate within two weeks prior to the first screening visit.",
+      "The patient has known primary neurologic conditions such as multiple sclerosis or Parkinson's disease or other neurological diseases known to affect bladder function.",
+      "The patient has had documented bacterial prostatitis within the past year.",
+      "The patient has had two documented urinary tract infections of any type in the past year. A urinary tract infection is defined as >100,000 colonies per ml urine from midstream clean catch or catheterized specimen.",
+      "The patient has a severe bleeding disorder that makes laser TURP impossible.",
+      "The patient must be able to stop any anticoagulant, NSAID or anti-platelet for 7 days prior to the laser TURP.",
+      "The patient has had cancer that is not considered cured (except basal cell or squamous cell carcinoma of the skin). A patient is considered cured if there has been no evidence of cancer within five years of randomization.",
+      "The patient has a diagnosis of a thought disorder (i.e., schizophrenia, bipolar disorder)",
+      "The patient has any serious medical condition likely to impede successful completion of the study."
+     ],
+     "criteria_dropped": 2,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT03632772",
+     "title": "Comparison of Solifenacin and Mirabegron in Treatment of Overactive Bladder Symptoms in Men After TURP",
+     "conditions": [
+      "Overactive Bladder Syndrome"
+     ],
+     "inclusion": [
+      "Male patients with BPH and undergo TURP or TUIP.",
+      "Patients void smoothly after catheter removal.",
+      "No active urinary tract infection.",
+      "No gross hematuria or blood clot obstruction.",
+      "Patient or his care giver can complete voiding diary and report symptoms."
+     ],
+     "exclusion": [
+      "Patients have overt neurological diseases such as cerebrovascular disease, senile dementia or spinal cord injury.",
+      "Patients have severe medical disease and completely immobile.",
+      "Patients have PVR larger than 150ml.",
+      "Patients do not have OAB after TURP."
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT02822924",
+     "title": "Prostate Artery Embolization for Symptomatic Benign Prostatic Hyperplasia",
+     "conditions": [
+      "Benign Prostate Hyperplasia"
+     ],
+     "inclusion": [
+      "Age between 50 and 80 years old.",
+      "Suffered from lower urinary tract symptoms with International Prostate Symptom Score (IPSS) \u226513, despite medical treatment with alpha-blockers for at least 6 months, or",
+      "Suffered from lower urinary tract symptoms with International Prostate Symptom Score (IPSS) \u226513, for whom medication is contraindicated, not tolerated or refused, or",
+      "Patients with history of acute retention of urine with or without previous treatment with Alpha-blockers.",
+      "Patients with QOL score \u22653.",
+      "Patients with Urine flow rate < 15ml/second or acute urinary retention.",
+      "Patients with evidence of prostatic enlargement determined by digital rectal examination or ultrasonography (USG), with a prostate size of not less than 40 grams."
+     ],
+     "exclusion": [
+      "Active urinary tract infection",
+      "Biopsy proven prostate or bladder cancer, or any recent cancer within 5 years other than basal or squamous cell skin cancer",
+      "Bladder atonia, neurogenic bladder disorder or other neurological disorder that is impacting bladder function (e.g. multiple sclerosis, Parkinson's disease, spinal cord injuries, etc)",
+      "Urethral stricture, bladder neck contracture, sphincter abnormalities, urinary obstruction due to causes other than BPH, or other potentially confounding bladder or urethral disease or condition",
+      "Prostate size <40 grams on CT or MRI",
+      "Previous non-medical BPH treatment, including surgery, TURP, needle ablation, microwave or laser therapy, balloon dilation, stent implantation, or any other invasive treatment to the prostate",
+      "Any known condition that limits catheter-based intervention or is a contraindication to embolization, such as intolerance to a vessel occlusion procedure or severe atherosclerosis.",
+      "Unable to have MRI imaging (e.g. metal implant including pacemaker, replacement joint, etc)",
+      "Cardiac condition including congestive heart failure or arrhythmia, uncontrolled diabetes mellitus, significant respiratory disease or known immunosuppression which required hospitalization within the previous 6 months",
+      "Baseline serum creatinine level > 160 umol/L",
+      "Known upper tract renal disease",
+      "Cystolithiasis or chronic hematuria within 3 months prior to study treatment",
+      "Active prostatitis",
+      "Previous rectal surgery other than hemorrhoidectomy, or history of rectal disease",
+      "History of pelvic irradiation or radical pelvic surgery",
+      "Coagulation disturbances not normalized by medical treatment",
+      "Known major iliac arterial occlusive disease",
+      "Allergy to iodinated contrast agents",
+      "Hypersensitivity to gelatin products"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT00408954",
+     "title": "Urodynamic Effects of UK-369,003 in Men With Lower Urinary Tract Symptoms",
+     "conditions": [
+      "Prostatic Hyperplasia"
+     ],
+     "inclusion": [
+      "Male subjects, aged 40 years and above, with documented LUTS with an International Prostate Symptom Score (IPSS) \u226513.",
+      "Clinical diagnosis of BPH",
+      "Qmax 5 to 15 ml/sec with a voided volume of \u2265150 ml",
+      "Urodynamically defined bladder outlet obstruction"
+     ],
+     "exclusion": [
+      "prostate cancer",
+      "Post-void residual urine volume >200 ml",
+      "Documented UTI",
+      "History of relevant urological surgery"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-20211",
+   "note": "Patient is a 45-year-old man with a history of anaplastic astrocytoma of the spine complicated by severe lower extremity weakness and urinary retention s/p Foley catheter, high-dose steroids, hypertension, and chronic pain. The tumor is located in the T-L spine, unresectable anaplastic astrocytoma s/p radiation. Complicated by progressive lower extremity weakness and urinary retention. Patient initially presented with RLE weakness where his right knee gave out with difficulty walking and right anterior thigh numbness. MRI showed a spinal cord conus mass which was biopsied and found to be anaplastic astrocytoma. Therapy included field radiation t10-l1 followed by 11 cycles of temozolomide 7 days on and 7 days off. This was followed by CPT-11 Weekly x4 with Avastin Q2 weeks/ 2 weeks rest and repeat cycle.",
+   "trials": [
+    {
+     "nct_id": "NCT01624220",
+     "title": "A Prospective Study Using Implanted Fiducial Markers to Assess Treatment Accuracy and Esophageal Toxicity in Spinal Stereotactic Body Radiation Therapy",
+     "conditions": [
+      "Spinal Tumor"
+     ],
+     "inclusion": [
+      "STAGE 1: >/= 18 years old",
+      "STAGE 1: Pathologically confirmed diagnosis of cancer, including, but not limited to non-small cell lung cancer, breast, prostate, renal cell, melanoma, gastrointestinal, sarcoma, thyroid, head and neck primary, and carcinoma of unknown primary",
+      "STAGE 1: Signed informed consent",
+      "STAGE 2: 1-3 above, and Patients undergoing single fraction spinal SBRT"
+     ],
+     "exclusion": [
+      "STAGE 1: Patient with radiosensitive histologies (lymphoma, multiple myeloma, small cell carcinomas, germ cell tumors)",
+      "STAGE 1: Extensive (> 50%) height loss of the involved vertebral body",
+      "STAGE 1: Inability to tolerate lying flat on treatment table for greater than 30 minutes",
+      "STAGE 1: Pregnancy",
+      "STAGE 2: Prior irradiation of the spine site and level to be treated",
+      "STAGE 2: Patients with primary disease arising in the posterior elements of the VB in question",
+      "STAGE 2: History of Barrett's esophagus, esophageal webbing, stricture, or fistula",
+      "STAGE 2: Prior radiation to the esophagus"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT03561207",
+     "title": "3D Prediction of Patient-Specific Response",
+     "conditions": [
+      "Advanced Cancer",
+      "Ovarian Cancer",
+      "Glioblastoma Multiforme",
+      "Anaplastic Astrocytoma"
+     ],
+     "inclusion": [
+      "Age 18 years and older",
+      "Diagnosis of or suspected diagnosis of EOC, HGG, high-grade RT",
+      "Individual must undergo elective surgery or biopsy to remove tumor tissue",
+      "Consideration as a candidate for systemic therapy with cytotoxic chemotherapy, targeted small molecule inhibitors or immunotherapy",
+      "Eastern Cooperative Oncology Group (ECOG) Performance Status \u2264 3",
+      "Written informed consent in accordance with institutional standards must be obtained from the patient or legal guardian"
+     ],
+     "exclusion": [
+      "Inability or refusal of the patient or legal guardian to sign a written informed consent",
+      "Failure to have surgery or a biopsy as part of routine clinical practice",
+      "Refusal to have the Assay performed on their tissue",
+      "Known active cancer metastatic to the brain except for patients with brain metastases that have been treated and are considered stable.",
+      "Inability or unwillingness to receive chemotherapy treatment beyond surgery",
+      "Any coincidental medical condition that, in the Investigator's opinion, would preclude participation in the study or compromise the patient's ability to give informed consent"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00006355",
+     "title": "Pyrazoloacridine Followed by Radiation Therapy in Treating Adults With Newly Diagnosed Supratentorial Glioblastoma Multiforme",
+     "conditions": [
+      "Brain and Central Nervous System Tumors"
+     ],
+     "inclusion": [
+      "DISEASE CHARACTERISTICS:",
+      "Histologically proven, newly diagnosed, supratentorial, grade IV astrocytoma (glioblastoma multiforme)",
+      "Incompletely resected disease",
+      "Must have measurable and contrast enhancing tumor on the postoperative MRI/CT scan",
+      "PATIENT CHARACTERISTICS:",
+      "Age:",
+      "18 and over",
+      "Performance status:",
+      "Karnofsky 60-100%",
+      "Life expectancy:",
+      "Not specified",
+      "Hematopoietic:",
+      "Absolute neutrophil count at least 1,500/mm^3",
+      "Platelet count at least 100,000/mm^3",
+      "Hepatic:",
+      "Bilirubin no greater than 1.5 mg/dL",
+      "Transaminases no greater than 4 times upper limit of normal",
+      "Renal:",
+      "Creatinine no greater than 1.7 mg/dL",
+      "Other:",
+      "No other serious concurrent infection or medical illness that would preclude study therapy",
+      "No other active malignancy within the past 5 years except curatively treated carcinoma in situ of the cervix or basal cell skin cancer",
+      "No psychosis requiring ongoing therapy with antipsychotic medication",
+      "Mini mental score at least 15",
+      "Not pregnant or nursing",
+      "Negative pregnancy test",
+      "Fertile patients must use effective contraception",
+      "PRIOR CONCURRENT THERAPY:",
+      "Biologic therapy:",
+      "No prior immunotherapy or biologic agents (including immunotoxins, immunoconjugates, antisense compounds, peptide receptor antagonists, interferons, interleukins, tumor infiltrating lymphocytes, lymphokine activated killer cells, or gene therapy) for glioblastoma multiforme"
+     ],
+     "exclusion": [],
+     "criteria_dropped": 15,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT03843814",
+     "title": "Pilot Study Using Amide Proton Transfer Magnetic Resonance Imaging Distinguishing Glioma",
+     "conditions": [
+      "Gliosarcoma",
+      "Glioma"
+     ],
+     "inclusion": [
+      "Pathologically Confirmed Glioma after completion of planned biopsy or resection.",
+      "High grade glioma histologies:",
+      "Glioblastoma",
+      "High Grade or Malignant Glioma",
+      "Anaplastic Astrocytoma",
+      "Anaplastic Oligodendroglioma",
+      "Gliosarcoma",
+      "Mixture of any of the above histologies Low Grade Histologies",
+      "Astrocytoma",
+      "Grade II or low grade glioma",
+      "Oligodendroglioma",
+      "Mixtures of the above histologies",
+      "Plan to undergo external radiation treatment as part of therapy",
+      "No prior therapeutic cranial radiotherapy",
+      "Can safely perform clinically indicated MRI (no contraindications to MRI with Gadolinium) as determined by the standard Johns Hopkins Radiation Oncology screening procedures"
+     ],
+     "exclusion": [
+      "Patients who cannot undergo MRIs.",
+      "Patients who are allergic to gadolinium based contrast agent",
+      "Patients who have cardiac pacemaker or other electronic or metal implant",
+      "Patients who have chronic kidney disease judged sufficient to exclude them from the clinically indicated contrast enhanced MRI.",
+      "Female patients who is pregnant"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202117",
+   "note": "64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.",
+   "trials": [
+    {
+     "nct_id": "NCT01998971",
+     "title": "A Study of JNJ-54767414 (HuMax CD38) (Anti-CD38 Monoclonal Antibody) in Combination With Backbone Treatments for the Treatment of Patients With Multiple Myeloma",
+     "conditions": [
+      "Multiple Myeloma"
+     ],
+     "inclusion": [
+      "Confirmed diagnosis of symptomatic multiple myeloma and measurable secretory disease",
+      "For carfilzomib-lenalidomide-dexamethasone (KRd) regimen: newly diagnosed myeloma. For carfilzomib-dexamethasone (CFZ-dex) regimen: relapsed or refractory disease",
+      "Eastern Cooperative Oncology Group performance status score of 0, 1, or 2",
+      "Pretreatment clinical laboratory values must meet protocol-defined parameters during the screening phase"
+     ],
+     "exclusion": [
+      "Previously received daratumumab or other anti-CD38 therapies",
+      "Diagnosis of primary amyloidosis, monoclonal gammopathy of undetermined significance, smoldering multiple myeloma, Waldenstr\u00f6m's disease, or other conditions in which IgM M-protein is present in the absence of a clonal plasma cell infiltration with lytic bone lesions",
+      "Peripheral neuropathy or neuropathic pain Grade 2 or higher",
+      "Prior or concurrent invasive malignancy (other than multiple myeloma) within 5 years of study start",
+      "Exhibiting clinical signs of meningeal involvement of multiple myeloma",
+      "Known chronic obstructive pulmonary disease, persistent asthma, or a history of asthma within 2 years",
+      "Seropositive for human immunodeficiency virus, hepatitis B, or hepatitis C",
+      "Any concurrent medical or psychiatric condition or disease that is likely to interfere with the study procedures or results, or that in the opinion of the investigator, would constitute a hazard for participating in this study",
+      "Clinically significant cardiac disease",
+      "Plasma cell leukemia or POEMS (polyneuropathy, organomegaly, endocrinopathy, monoclonal protein, and skin changes) syndrome"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01985126",
+     "title": "An Efficacy and Safety Study of Daratumumab in Patients With Multiple Myeloma Who Have Received at Least 3 Prior Lines of Therapy (Including a Proteasome Inhibitor [PI] and Immunomodulatory Drug [IMiD]) or Are Double Refractory to a PI and an IMiD",
+     "conditions": [
+      "Multiple Myeloma"
+     ],
+     "inclusion": [
+      "Documented multiple myeloma according to protocol-defined criteria",
+      "Evidence of disease progression on the most recent prior treatment regimen based on International Myeloma Working Group criteria",
+      "Eastern Cooperative Oncology Group performance status score of 0, 1, or 2",
+      "Laboratory values and electrocardiogram within protocol-defined parameters at screening"
+     ],
+     "exclusion": [
+      "Received daratumumab or other anti-CD38 therapies previously",
+      "Nonsecretory multiple myeloma",
+      "Previously received an allogenic stem cell transplant or has received an autologous stem cell transplantation within 12 weeks",
+      "Exhibiting clinical signs of meningeal involvement of multiple myeloma",
+      "Known chronic obstructive pulmonary disease, persistent asthma, or a history of asthma within 5 years",
+      "Seropositive for human immunodeficiency virus, hepatitis B or antibodies to hepatitis B surface and core antigens, or hepatitis C",
+      "Has plasma cell leukemia, Waldenstrom's macroglobulinemia, POEMS syndrome (polyneuropathy, organomegaly, endocrinopathy, monoclonal protein, and skin changes), or amyloidosis"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00054158",
+     "title": "Combination Chemotherapy and Thalidomide in Treating Patients With Stage I, Stage II, or Stage III Multiple Myeloma",
+     "conditions": [
+      "Multiple Myeloma and Plasma Cell Neoplasm"
+     ],
+     "inclusion": [
+      "DISEASE CHARACTERISTICS:",
+      "Newly diagnosed stage I, II, or III multiple myeloma (MM)",
+      "No refractory or relapsed MM",
+      "PATIENT CHARACTERISTICS:",
+      "18 and over",
+      "Performance status",
+      "Karnofsky 60-100%",
+      "Life expectancy",
+      "Not specified",
+      "Hematopoietic",
+      "Not specified",
+      "Hepatic",
+      "Bilirubin less than 1.5 mg/dL",
+      "AST less than 2.5 times upper limit of normal",
+      "Renal",
+      "Not specified",
+      "Other",
+      "Not pregnant or nursing",
+      "Negative pregnancy test",
+      "Fertile patients must use 2 effective methods of contraception (including at least 1 highly active method) for at least 4 weeks before, during, and for at least 4 weeks after study participation",
+      "No active serious infections uncontrolled by antibiotics",
+      "No insufficient mental capacity that would preclude informed consent",
+      "No other medical condition or reason that would preclude study participation",
+      "Willing and able to comply with the FDA-mandated S.T.E.P.S program",
+      "PRIOR CONCURRENT THERAPY:",
+      "Biologic therapy",
+      "No prior thalidomide",
+      "Chemotherapy",
+      "No more than 1 course of prior vincristine, doxorubicin, and dexamethasone",
+      "Endocrine therapy"
+     ],
+     "exclusion": [],
+     "criteria_dropped": 7,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT00215943",
+     "title": "Phase III Randomized Trial of Thalidomide/Dexamethasone Versus Vincristine+Adriamycin+Dexamethasone (VAD)",
+     "conditions": [
+      "Multiple Myeloma"
+     ],
+     "inclusion": [
+      "Patients must have newly diagnosed MM confirmed by the presence of bone marrow plasmacytosis with > 10 percent plasma cells, sheets of plasma cells, or biopsy-proven plasmacytoma. Patients must have Durie-Salmon Stage IIA-B or IIIA-B. Patients with non-secretory myeloma are eligible. (These patients will not be included in the analysis of response rates, but will be assessed for toxicity and survival).",
+      "Eastern Cooperative Oncology Group (ECOG) performance status 0, 1, 2, or 3",
+      "\u2265 18 years of age.",
+      "Signed informed consent form",
+      "Expected survival of greater than 8 weeks",
+      "Capable of swallowing study medication tablets",
+      "Capable of following directions regarding taking study medication, or has a daily care provider who will be responsible for administering study medication.",
+      "Patients will be eligible for study even if they lack socioeconomic access to autologous transplantation. (These patients will be identified prior to randomization so as not to confound study results).",
+      "All patients (in the event that they are randomized to the thalidomide/dexamethasone arm) must agree to take part in the System for Education and Prescribing Safety (S.T.E.P.S.)\u2122. They must sign a separate informed consent for this program."
+     ],
+     "exclusion": [
+      "Elevated direct bilirubin > 2 mg/dl",
+      "Serum alanine aminotransferase (ALT) or serum aspartate aminotransferase (AST) > 2 times the upper limit of normal (ULN)",
+      "Absolute neutrophil count (ANC) <1000/mL, unless felt to be secondary to myeloma",
+      "Ongoing radiation therapy, or radiation therapy within 3 weeks prior to first treatment, unless the acute side effects associated with such therapy are resolved.",
+      "Prior treatment for multiple myeloma",
+      "Prior bisphosphonate use is allowed but they must be discontinued before starting treatment.",
+      "Concurrent uncontrolled serious infection",
+      "Patients with peripheral (sensory) neuropathy, grade 3 or higher",
+      "Life-threatening illness (unrelated to tumor)",
+      "History of any other ACTIVE and INVASIVE cancer other than the present condition (except non-melanoma skin cancer), unless in complete remission and off of all therapy for that disease for a minimum of 3 years.",
+      "Women of childbearing potential (unless utilizing birth control) or who are pregnant or nursing will be excluded from this study.",
+      "Patients with comorbid conditions that would contraindicate the use of vincristine, doxorubicin, dexamethasone, thalidomide, or zoledronate.",
+      "Plasma Cell Leukemia"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202122",
+   "note": "The patient is a 31-year-old woman complaining of abdominal pain. The pain started last night as diffuse abdominal discomfort. She had poor appetite as well as malaise. The pain worsened in intensity and became sharp in the morning. The pain became localized to the right lower quadrant in the morning. The temperature is within the normal limits with normal vital signs. Focal tenderness and guarding were observed during palpation of the right lower quadrant. Palpation of the left lower quadrant causes pain on the right. Her lab work is remarkable for leukocytosis.\nComputed Tomography of the abdomen with contrast shows the presence of a distended appendix with thickened appendiceal wall without perforation, abscess or gangrene.\nShe is a candidate for laparoscopic appendectomy under general anesthesia.",
+   "trials": [
+    {
+     "nct_id": "NCT01080690",
+     "title": "Endosonography For Right Side Acute Intestinal Mal-Symptoms (EFRAIM- Study)",
+     "conditions": [
+      "Abdominal Pain"
+     ],
+     "inclusion": [
+      "acute right side abdominal pain",
+      "willing participate study"
+     ],
+     "exclusion": [
+      "acute disease",
+      "malignancy",
+      "other disease which might cause discomfort"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT04387370",
+     "title": "The Use of the Hem-o-lok Clip in Appendectomy: Single or Double?",
+     "conditions": [
+      "Acute Appendicitis"
+     ],
+     "inclusion": [
+      "diagnosis of acute appendicitis",
+      "Performing laparoscopic surgery",
+      "Patients with an ASA score of I-II-III"
+     ],
+     "exclusion": [
+      "Appendectomies with the patient's refusal to participate in the study",
+      "Open surgery",
+      "Primary pathology without appendicitis"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT03380793",
+     "title": "A Trial to Assess the Efficacy and Safety of Morinidazole in Patients With Appendicitis",
+     "conditions": [
+      "Appendicitis"
+     ],
+     "inclusion": [
+      "18 and 65 years old",
+      "A diagnosis of suppurative or gangrenous appendicitis based on:",
+      "metastatic right lower abdominal pain",
+      "lower abdominal tenderness and/or rebound tenderness",
+      "pyrexia (axillary temperature \u2265 37.5 \u00b0C), a WBC > 10*109/L on routine blood examination",
+      "Voluntary signing of written informed consent"
+     ],
+     "exclusion": [
+      "patients with an allergy to nitroimidazole",
+      "patients with a history of antibiotic therapy within the last 48 hours",
+      "patients with any condition likely to require broad spectrum antibiotics",
+      "patients who can not evaluate the efficacy or difficult to complete the desired course of treatment",
+      "ALT and / or AST \u2265 1.5 times the ULN, and / or serum creatinine \u2265 the ULN",
+      "patients with severe systemic diseases likely to affect therapy (e.g., cardiovascular abnormalities, unstable angina, high blood pressure, severe neuropathy, or epilepsy)",
+      "patients with other diseases or use other drugs which may interfere with the efficacy or safety of the drug",
+      "patients who participated other clinical trials within 6 months before the start of the trial",
+      "Pregnant women, breastfeeding women, women of childbearing age without effective contraceptive"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT03173222",
+     "title": "Electroacupuncture for Acute Pancreatitis",
+     "conditions": [
+      "Acute Pancreatitis"
+     ],
+     "inclusion": [
+      "Patients diagnosed with acute pancreatitis",
+      "The definition of acute pancreatitis is based on the fulfillment of 2 out of 3 of the following criteria: clinical (upper abdominal pain), laboratory (serum amylase or lipase > 3 x upper limit of normal) and/or imaging (computed tomography, magnetic resonance imaging, ultrasonography) criteria."
+     ],
+     "exclusion": [
+      "Those whose informed consent could not be obtained",
+      "Patients with severe pancreatitis accompanying multiple organ failure"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202125",
+   "note": "The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast. She had no palpable masses on breast exam. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant. Lumpectomy was done and the surgical margins were clear. The tumor was HER2-positive and ER/PR negative. Axillary sampling revealed 1 positive lymph node out of 12 sampled. CXR was unremarkable. She is using \u201cwell women\u201d multivitamins daily and no other medication. She smokes frequently and consumes alcohol occasionally. She is in a relation with only one partner and has a history of 3 pregnancies and live births. She breastfed all three children.",
+   "trials": [
+    {
+     "nct_id": "NCT01278212",
+     "title": "Accelerated Hypofractionated Radiotherapy (AHF-RT) for the Treatment of Breast Cancer",
+     "conditions": [
+      "Breast Cancer"
+     ],
+     "inclusion": [
+      "Only women who satisfy all of the following conditions will be eligible for this study.",
+      "must consent to be in the study and must have signed an approved consent form conforming with federal and institutional guidelines",
+      "must be at least 21 years old",
+      "must have stage 0, I, or II breast cancer",
+      "On histological examination, the tumor must be ductal carcinoma in situ (DCIS) or invasive adenocarcinoma of the breast.",
+      "Surgical treatment of the breast must have been breast conserving surgery (BCS). The margins of the resected specimen must be histologically free of tumor (including DCIS component). Reexcision of surgical margins is permitted.",
+      "Gross disease may be unifocal or multifocal with pathologic (invasive and/or DCIS) tumor size excised with negative margins.",
+      "Patients with invasive breast cancer are required to have axillary staging which can include sentinel node biopsy alone (if sentinel node is negative), sentinel node biopsy followed by axillary dissection or sampling with a minimum total of 6 axillary nodes (if sentinel node is positive), or axillary dissection alone (with a minimum of 6 axillary nodes). Axillary staging is not required for patients with DCIS.",
+      "must begin adjuvant therapy (chemotherapy or radiotherapy) within 9 weeks following the last surgery for breast cancer (lumpectomy, re-excision of margins, or axillary staging procedure)",
+      "Patients must have all usual and customary hormone receptor (ER/PR) and estrogen receptor (ER) analysis performed on the primary tumor prior to enrollment. Patients with invasive disease must have HER2 receptor status determined (positive or negative) with immuno-histochemistry (IHC) and/or fluorescent in-situ hybridization (FISH).",
+      "At the time of study enrollment, patients must have had a history & physical exam within 4 months and a bilateral mammogram within 6 months.",
+      "Patients with a history of non-breast malignancies are eligible if they have been disease-free for 5 or more years prior to enrollment and are deemed by their physician to be at low risk for recurrence. Patients with the following cancers are eligible if diagnosed and treated within the past 5 years: carcinoma in situ of the cervix, carcinoma in situ of the colon, melanoma in situ, and basal cell and squamous cell carcinoma of the skin.",
+      "Patients must live in a county that is designated as Appalachian and/or rural by Kentucky Cancer Registry Criteria (see list below) and/or must hold their primary residence at least 10 miles from the nearest radiation facility. Patients who do not fit these criteria may still be considered eligible if they are determined to suffer significant financial and/or transportation hardship during a typical course of CF-RT or HF-RT (in the judgment of any of their treating physicians). Patients who live outside the Commonwealth of Kentucky are eligible if they fit any of these aforementioned condition\u2026",
+      "Appalachian counties in KY include: Adair, Bath, Bell, Boyd, Breathitt, Carter, Casey, Clark, Clay, Clinton, Cumberland, Edmonson, Elliott, Estill, Fleming, Floyd, Garrard, Green, Greenup, Harlan, Hart, Jackson, Johnson, Knott, Knox, Laurel, Lawrence, Lee, Leslie, Letcher, Lewis, Lincoln, Madison, Magoffin, Martin, McCreary, Menifee, Metcalfe, Monroe, Montgomery, Morgan, Nicholas, Owsley, Perry, Pike, Powell, Pulaski, Robertson, Rockcastle, Rowan, Russell, Wayne, Whitley, Wolfe."
+     ],
+     "exclusion": [
+      "Men are not eligible for this study. Women with one or more of the following conditions are ineligible for this study.",
+      "T3, stage III, or stage IV breast cancer",
+      "More than 3 histologically positive axillary nodes",
+      "Axillary nodes with definite evidence of microscopic or macroscopic extracapsular extension",
+      "One or more positive non-axillary sentinel node(s) (Note that intramammary nodes are staged as axillary nodes.)",
+      "Palpable or radiographically suspicious ipsilateral or contralateral axillary, supraclavicular, infraclavicular, or internal mammary nodes, unless there is histologic confirmation that these nodes are negative for tumor",
+      "Suspicious microcalcifications, densities, or palpable abnormalities (in the ipsilateral or contralateral breast) unless biopsied and found to be benign",
+      "Non-epithelial breast malignancies such as sarcoma or lymphoma",
+      "Proven multicentric carcinoma (invasive cancer or DCIS) in more than one quadrant or separated by 4 or more centimeters",
+      "Paget's disease of the nipple",
+      "Synchronous bilateral invasive or non-invasive breast cancer",
+      "History of invasive breast cancer or DCIS (Patients with a history of lobular carcinoma in situ (LCIS) treated by surgery alone are eligible.)",
+      "Surgical margins that cannot be microscopically assessed or are positive at pathologic evaluation (If surgical margins are rendered free of disease by reexcision, the patient is eligible.)",
+      "Treatment plan that includes regional nodal irradiation",
+      "Current therapy with any hormonal agents such as raloxifene (Evista\u00ae), tamoxifen, or other selective estrogen receptor modulators (SERMs), either for osteoporosis or breast cancer prevention (Patients are eligible only if these medications are discontinued prior to enrollment.)",
+      "Cosmetic breast implants (Patients who have had implants removed are eligible.)"
+     ],
+     "criteria_dropped": 4,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00103181",
+     "title": "Radiation Therapy (WBI Versus PBI) in Treating Women Who Have Undergone Surgery For Ductal Carcinoma In Situ or Stage I or Stage II Breast Cancer",
+     "conditions": [
+      "Breast Cancer"
+     ],
+     "inclusion": [
+      "DISEASE CHARACTERISTICS:",
+      "Histologically confirmed ductal carcinoma in situ (DCIS*) or invasive* adenocarcinoma of the breast",
+      "Stage 0, I, or II disease",
+      "Stage II tumors must be \u2264 3 cm",
+      "Gross disease must be unifocal",
+      "Microscopic multifocality allowed provided total pathological tumor size is \u2264 3 cm",
+      "No proven multicentric carcinoma in more than 1 quadrant or separated by \u2265 4 cm",
+      "No non-epithelial breast malignancies (e.g., sarcoma or lymphoma) NOTE: *Patients who are 50 years of age and over with DCIS regardless of hormone receptor status AND patients with invasive breast cancer meeting all of the following criteria: \u2265 50 years of age, node-negative, and hormone-receptor positive status will not be enrolled in study after 12/30/2006",
+      "Prior axillary staging required for patients with invasive breast cancer, including 1 of the following:",
+      "Sentinel node biopsy alone (if sentinel node is negative)",
+      "Sentinel node biopsy followed by axillary dissection or sampling with \u2265 6 axillary nodes (if sentinel node is positive)",
+      "Axillary dissection alone with \u2265 6 axillary nodes",
+      "No more than 3 positive axillary nodes",
+      "No axillary nodes with definite evidence of microscopic or macroscopic extracapsular extension",
+      "No positive non-axillary sentinel nodes (intramammary nodes are staged as axillary nodes)",
+      "No palpable or radiographically suspicious ipsilateral or contralateral axillary, supraclavicular, infraclavicular, or internal mammary nodes unless there is histologic confirmation that these nodes are negative for tumor",
+      "Must have undergone lumpectomy",
+      "Resected margins histologically free of tumor",
+      "Re-excision of surgical margins allowed",
+      "Target lumpectomy cavity clearly delineated AND target lumpectomy/whole breast reference volume \u2264 30% based on postoperative pre-randomization CT scan",
+      "Final surgery (i.e., lumpectomy, re-excision of margins, or axillary staging procedure) within the past 42 days",
+      "No suspicious microcalcifications, densities, or palpable abnormalities in the ipsilateral or contralateral breast unless biopsied and found to be benign",
+      "No Paget's disease of the nipple",
+      "No history of invasive breast cancer or DCIS",
+      "Prior lobular carcinoma in situ treated by surgery alone allowed",
+      "No synchronous bilateral invasive or non-invasive breast cancer",
+      "Partial breast irradiation deemed technically deliverable by radiation oncologist at a credentialed facility",
+      "Must have undergone a history and physical exam within the past 4 months AND a bilateral mammogram within the past 6 months",
+      "Hormone receptor status:",
+      "Estrogen receptor (ER) status known"
+     ],
+     "exclusion": [],
+     "criteria_dropped": 49,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01766297",
+     "title": "Phase II Protocol of Proton Therapy for Partial Breast Irradiation in Early Stage Breast Cancer",
+     "conditions": [
+      "Breast Cancer",
+      "Breast Neoplasm",
+      "Breast Tumor",
+      "Cancer of the Breast"
+     ],
+     "inclusion": [
+      "Must sign study-specific, IRB approved informed consent form prior to study entry. Note consent by legally authorized representative is not allowed for this trial.",
+      "Must be female.",
+      "Must be > = 50 years of age.",
+      "Must have a life expectancy of at least 5 years based on age and co-morbidities.",
+      "Must have pathology proven invasive ductal carcinoma (lobular is not allowed) and/or ductal carcinoma in situ (DCIS).",
+      "One of the following criteria must be met: (a) Tumors that are microscopically multifocal must be 3.0 cm or less in total aggregate size and encompassed within a single scar (b) Patient does not have microscopically multifocal tumor.",
+      "For tumors that are invasive, if in the presence of extensive intraductal component (EIC), the entire pathologic tumor size (including both the intraductal and invasive component) must be 3.0 cm or less.",
+      "Must be Stage 0, I, II (Tis, T1, or T2, N0, M0 per AJCC criteria 7th and/or 8th Ed.). If stage II, the tumor size must be < = 3.0 cm. A patient with invasive histology must have nodal stage pN0 by H&E stains on sentinel node biopsy or axillary lymph node dissection.",
+      "Must have ER positive disease with ER/PR report available.",
+      "For tumors that are invasive, HER2 must be performed (positive or negative is acceptable).",
+      "Must have a lumpectomy performed, with documented negative surgical margins by 0.2 cm or more. If re-excision results in negative surgical margins 0.2 cm or more, patient is eligible.",
+      "If image guidance with daily cone beam CT with direct physician visual assessment is used for treatment positioning, the presence of markers or clips in the surgical bed is recommended but not required. If cone beam CT imaging will NOT be used for image guidance, then the patient must be prepared to have 2 fiducial markers minimum, 3 preferred, placed prior to treatment (if not previously done).",
+      "If markers or clips were placed at the time of surgery, patient must be able to start treatment within 12 weeks after lumpectomy or re-excision for adequate margins.",
+      "If markers were not placed at the time of surgery and are needed, patient must have markers placed within 6 weeks after surgery.",
+      "If systemic chemotherapy was given, patient must have had clips or markers placed at the time of surgery (if they are needed) and patient must have simulation scans within 6 weeks of the completion of the chemotherapy."
+     ],
+     "exclusion": [
+      "Previous history of ipsilateral invasive breast cancer or DCIS.",
+      "Any clinical or radiographically suspicious nodes, unless biopsy proven benign.",
+      "Non-epithelial malignancies such as sarcoma or lymphoma.",
+      "Suspicious residual microcalcifications on mammography of either breast, unless negative for malignancy on pathology.",
+      "Multicentric or bilateral disease unless biopsy of the clinical abnormalities are performed and result is negative.",
+      "Lymphovascular space invasion (LVSI) on pathology specimen.",
+      "Any previously treated breast carcinoma or synchronous breast carcinoma in ipsilateral breast.",
+      "Prior radiation therapy to the ipsilateral breast or thorax.",
+      "Paget's disease of the nipple.",
+      "Histologic examination showing invasive lobular histology.",
+      "Skin involvement.",
+      "Breasts technically unsatisfactory for radiation treatment upon the discretion of the treating physician.",
+      "Significant infection or other co-existing medical condition that would preclude protocol therapy such as pregnancy, HIV/AIDS or collagen vascular diseases specifically systemic lupus erythematosus, scleroderma, or dermatomyositis.",
+      "Known BRCA 1 or BRCA 2 mutation.",
+      "Pregnant or lactating."
+     ],
+     "criteria_dropped": 1,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT03841266",
+     "title": "Recurrence Risk Evaluation by 21-gene Detection",
+     "conditions": [
+      "Relationship and Consistency Analysis"
+     ],
+     "inclusion": [
+      "breast cancer in stage I-III, tumor size>0.5cm",
+      "lymph nodes negative",
+      "hormone receptor positive \uff08ER+/PR+,ER+/PR-,ER-/PR+\uff09",
+      "HER2 negative\uff08IHC 0 or +\uff0c FISH negative\uff09",
+      "receive endocrine therapy only",
+      "enough FFPE samples within 10 years\uff083",
+      "6 10\u03bcm \uff09",
+      "patients with integrated medical records"
+     ],
+     "exclusion": [
+      "Tumor cells <5%",
+      "Isolated RNA<500ng"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202160",
+   "note": "The patient is a 63-year-old man presenting to the Emergency Department with a history of acute urinary retention in the past 2 days. Abdominopelvic CT scan revealed a large prostate and a bladder filled with urine. He is a candidate for urethral catheterization and TURP. Further evaluation revealed:\nPost-void residual: 71 mL\nProstate volume (TRUS): 63 mL\nProstate-specific antigen (PSA) level: 3.5 ng/mL\nHis recent blood chemistry (3 days ago) was normal: \nHgb: 13.6 g/dl\nWBC: 133000 /mm3\nPlt: 370000 /ml\nPT: 12 second\nPTT: 34 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative",
+   "trials": [
+    {
+     "nct_id": "NCT01177436",
+     "title": "Prostate Cancer Antigen 3 (PCA-3) Gene Project",
+     "conditions": [
+      "Prostate Cancer",
+      "Benign Prostatic Hypertrophy"
+     ],
+     "inclusion": [
+      "Patients operated for a prostate cancer or a benign prostatic hypertrophy",
+      "Patients not in state of emergency"
+     ],
+     "exclusion": [
+      "Patients with an urinary infection proved bacteriologically",
+      "Patients with a vesical malign disease",
+      "Patients in state of emergency"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT03194737",
+     "title": "Prostatic Urethral Lift in Subject With Acute Urinary Retention",
+     "conditions": [
+      "Acute Urinary Retention",
+      "Benign Prostatic Hyperplasia"
+     ],
+     "inclusion": [
+      "UroLift System Procedure Arm",
+      "Male gender",
+      "Diagnosis of symptomatic BPH",
+      "Age \u2265 50 years",
+      "Prostate volume \u2264 100 cc per ultrasound (US)",
+      "Acute urinary retention with at least one failed trial without catheter (TWOC) while on alpha blocker"
+     ],
+     "exclusion": [
+      "An obstructive or protruding median lobe of the prostate",
+      "Previous BPH surgical procedure",
+      "Previous pelvic surgery",
+      "Urethral conditions that prevents insertion and delivery of device system into bladder",
+      "Retention volume of >1500 mL",
+      "Has not had prostate cancer excluded",
+      "History of prostate or bladder cancer",
+      "Biopsy of the prostate within the 6 weeks prior to Index Procedure",
+      "History of neurogenic or atonic bladder",
+      "Acute or chronic renal failure",
+      "Known coagulopathies or subject on anticoagulants within 3 days of index procedure (excluding up to 100mg ASA)",
+      "Known bladder stones within the prior 3 months or treatment within 12 months",
+      "Prostatitis requiring treatment (antibiotics) within the last year",
+      "Other co-morbidities that could impact the study results",
+      "severe cardiac arrhythmias uncontrolled by medications or pacemaker",
+      "congestive heart failure New York Heart Association (NYHA) III or IV",
+      "history of uncontrolled diabetes mellitus",
+      "significant respiratory disease in which hospitalisation may be required",
+      "known immunosuppression (i.e. AIDS, post-transplant, undergoing chemotherapy)",
+      "Life expectancy estimated to be less than 5 years",
+      "Desire to maintain fertility post procedure",
+      "Unable or unwilling to complete all required questionnaires and follow up assessments",
+      "Unable or unwilling to sign informed consent form",
+      "Currently enroled in any other clinical research trial that has not completed the primary endpoint"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00416325",
+     "title": "Lycopene in Preventing Prostate Cancer in Patients Who Are at High Risk of Developing Prostate Cancer",
+     "conditions": [
+      "Prostate Cancer"
+     ],
+     "inclusion": [
+      "DISEASE CHARACTERISTICS:",
+      "Elevated prostate-specific antigen (PSA), meeting 1 of the following criteria:",
+      "PSA > 4.0 ng/mL for patients at any age",
+      "PSA > 2.0 ng/mL for patients 35 to 49 years of age",
+      "PSA rise (velocity) of > 0.75 ng/mL over the past year",
+      "Has undergone a prostate biopsy* (following findings of elevated PSA) within the past 180 days that failed to reveal prostate cancer",
+      "Prostate intraepithelial neoplasia allowed NOTE: *At least 4 core biopsies are considered acceptable",
+      "PATIENT CHARACTERISTICS:",
+      "Karnofsky performance status 80-100%",
+      "Bilirubin \u2264 2.0 mg/dL",
+      "AST and ALT \u2264 2 times upper limit of normal",
+      "Creatinine \u2264 2.0 mg/dL",
+      "WBC \u2265 3,000/mm^3",
+      "Hemoglobin \u2265 11.0 g/dL",
+      "Absolute neutrophil count \u2265 1,500/mm^3",
+      "Platelet count \u2265 125,000/mm^3",
+      "No history of gastrointestinal malabsorption or other condition affecting drug absorption",
+      "No history of food allergy to tomato-based products",
+      "No history of any chronic medical condition that, in the judgment of the investigator, may pose threat or additional risk to the patient (including a current history of alcohol or drug abuse)",
+      "No active history of cancer or other illnesses that, in the opinion of the investigator, could represent a threat to patient's life, including congestive heart failure or uncontrolled hypertension",
+      "PRIOR CONCURRENT THERAPY:",
+      "No participation in any other experimental trial within the past 4 weeks",
+      "No concurrent chronic use of nonsteroidal anti-inflammatory drugs",
+      "No concurrent participation in another experimental trial",
+      "No concurrent supplements (except multivitamins), including herbal and soy products"
+     ],
+     "exclusion": [],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT03645785",
+     "title": "Variation in Urine Electrolytes, pH and Specific Gravity Throughout the Day",
+     "conditions": [
+      "Healthy"
+     ],
+     "inclusion": [
+      "Healthy adult subjects"
+     ],
+     "exclusion": [
+      "Subjects taking diuretics",
+      "Subjects who have known kidney disease",
+      "Subjects with history of known nephrolithiasis"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202158",
+   "note": "The patient is a 17-year-old boy complaining of severe migratory pain in the right lower quadrant of his abdomen that started four days ago. The pain is accompanied by nausea and vomiting. He was febrile with tenderness, rebound tenderness and guarding on palpation. His WBC was elevated with dominant neutrophils. CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis. Diagnostic laparoscopy revealed phlegmon with no other abdominal abnormalities. He is now a candidate for emergent laparoscopic appendectomy under general anesthesia.",
+   "trials": [
+    {
+     "nct_id": "NCT00540189",
+     "title": "Initial Versus Delayed Operation for Treatment of Complicated Appendicitis In Children",
+     "conditions": [
+      "Perforated Appendicitis"
+     ],
+     "inclusion": [
+      "inclusion criteria:children",
+      "Age 2-17 with a diagnosis of perforated appendicitis"
+     ],
+     "exclusion": [
+      "Age <2 and >18",
+      "Pregnancy",
+      "Immunocompromise"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00854815",
+     "title": "Irrigation Versus No Irrigation for Perforated Appendicitis",
+     "conditions": [
+      "Perforated Appendicitis"
+     ],
+     "inclusion": [
+      "Under 18 yrs old",
+      "Perforation identified as hole in the appendix or fecalith in the abdomen"
+     ],
+     "exclusion": [
+      "No perforation",
+      "A significant comorbidity that would limit their ability to recover from appendectomy in a normal fashion"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT02752971",
+     "title": "Wound Infiltration With Sodium Diclofenac vs Bupivacaine for Postoperative Pain Following Appendectomy",
+     "conditions": [
+      "Postoperative Pain"
+     ],
+     "inclusion": [
+      "American Society Anesthesiologist I- II",
+      "aged 18 and 65",
+      "both sexes",
+      "patients diagnosed with acute appendicitis operated under general anesthesia"
+     ],
+     "exclusion": [
+      "Patients known to any allergy of the drugs used in the study",
+      "Different incision approach Mc Burney",
+      "Some intraoperative surgical complications",
+      "Pregnant patients"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT02189668",
+     "title": "Non-operative Management of Pediatric Appendicitis With an Appendicoltih",
+     "conditions": [
+      "Appendicitis"
+     ],
+     "inclusion": [
+      "Age : 7-17 years",
+      "Abdominal pain </= 48hours prior to receiving antibiotics",
+      "White Blood Cell Count >5 but < 18",
+      "US or CT confirmed early appendicitis plus:",
+      "US: </=1.1 cm in diameter, presence of appendicolith",
+      "CT: </= 1.1cm in diameter, presence of appendicolith"
+     ],
+     "exclusion": [
+      "Positive urine pregnancy test",
+      "Pain > 48 hours prior to first antibiotic dose",
+      "Diffuse peritonitis",
+      "History of chronic intermittent abdominal pain",
+      "White Blood Cell count \u2264 5 or \u2265 18",
+      "Absence of appendicolith or any evidence on imaging studies concerning for evolving perforated appendicitis including abscess or phlegmon"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202175",
+   "note": "The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease. He is complaining of slowness of movement and tremors. His disease is ranked as mild, Hoehn-Yahr Stage I. His past medical history is significant for hypertension and hypercholesterolemia. He lives with his wife.  They have three children.  He used to be active with gardening before his diagnosis. He complains of shaking and slow movement. He had difficulty entering through a door, as he was frozen and needed guidance to step in.  His handwriting is getting smaller. He is offered Levodopa and Trihexyphenidyl. He is an alert and cooperative man who does not have any signs of dementia. He does not smoke or use any illicit drugs.",
+   "trials": [
+    {
+     "nct_id": "NCT02786433",
+     "title": "Virtual Reality Effects on Functional Capacity and Quality of Life of People With Parkinson's Disease",
+     "conditions": [
+      "Parkinson Disease"
+     ],
+     "inclusion": [
+      "Patients with clinical diagnosis of idiopathic Parkinson's disease",
+      "Male and female",
+      "Stage 1-3 of the Hoehn and Yahr scale."
+     ],
+     "exclusion": [
+      "Have other neurological diseases",
+      "They have decompensated systemic diseases",
+      "Musculoskeletal changes that prevent the achievement of movements",
+      "With lowering of the cognitive level assessed using the MiniMental State examination with cutoff point according to education",
+      "With respiratory impairment",
+      "With medical restrictions for performing exercises",
+      "In physical therapy, occupational therapy service for 3 months or more\u037e"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT04045080",
+     "title": "Hand Rehab Using AMADEO in PD Patients",
+     "conditions": [
+      "Parkinson Disease"
+     ],
+     "inclusion": [
+      "Idiopathic PD diagnosed according to the Gelb's criteria",
+      "Hoehn-Yahr stage 1- 3",
+      "On state",
+      "MMSE score \u2265 24",
+      "Willing and able to give written informed consent",
+      "Willing and able to comply with the study procedures."
+     ],
+     "exclusion": [
+      "A specific kind of fluctuation: Sudden on-off fluctuations",
+      "History sign or symptoms suggesting the diagnosis of atypical or secondary Parkinsonisms",
+      "History of stereotaxic brain surgery for PD",
+      "Mini-mental examination (MMSE) score less than 24 at screening",
+      "Changes in Levodopa (DA) dose in any time within 4 week prior to baseline",
+      "Changes in Dopamine Agonists (DA) in any formulation in any time within 4 week prior to baseline",
+      "Presence of severe dyskinesia prior to baseline",
+      "Any other medical or psychiatric condition that may compromise the patient's participation in this study"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT00148512",
+     "title": "A Randomized, Double-blind, Placebo-controlled, Five Parallel Groups Efficacy and Safety Study of NS 2330 (Tesofensine) (0.125 mg, 0.25 mg, 0.5 mg and 1.0 mg) Administered Orally Once Daily Over 14 Weeks in Levodopa Treated Parkinson Patients With Motor Fluctuations",
+     "conditions": [
+      "Parkinson Disease"
+     ],
+     "inclusion": [
+      "Male or female patient with idiopathic Parkinson Disease (PD) diagnosed for at least 2 years.",
+      "Patient aged 40 years or over at time of diagnosis of PD and not older than 80 years at screening visit.",
+      "Modified Hoehn and Yahr stage of II to III at on time.",
+      "Treatment with Levodopa at an optimised dose, 4 to 8 times per day, this dose being stable for at least 4 weeks prior to screening visit.",
+      "Motor fluctuations, with 2.0 to 6.0 cumulative hours of off time every day during waking hours, documented from patient's diary completed for 2 consecutive days before baseline visit.",
+      "Main"
+     ],
+     "exclusion": [
+      "Neuropsychiatric exclusions: Non-idiopathic PD, dementia (Mini Mental State Exam <26), history of psychosis, history or current Axis I or Axis II mental disorder according to DSM-IV, etc",
+      "Other medical exclusions, like ECG abnormalities, hypotension and/or symptomatic orthostatic hypotension, some abnormal laboratory parameters (e.g. severe renal impairment), etc",
+      "Pharmacological exclusions, e.g. selegiline within 8 weeks prior to screening visit, regular use of anti-depressant drugs, any medication with central dopaminergic antagonist activity, etc"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT00199407",
+     "title": "A Study of Istradefylline (KW-6002) for the Treatment of Parkinson's Disease in Patients Taking Levodopa",
+     "conditions": [
+      "Parkinson's Disease"
+     ],
+     "inclusion": [
+      "UK Parkinson's Disease Society (UKPDS) brain bank criteria (Step 1 and 2) for PD.",
+      "PD stages 2-4 in the OFF state for Modified Hoehn and Yahr Scale.",
+      "On levodopa/carbidopa for at least one year, stable dose in past 4 weeks.",
+      "Currently take at least three doses of levodopa/carbidopa per day.",
+      "Predictable end of dose wearing off.",
+      "Able to satisfactorily complete Hauser version of a Parkinson's diary.",
+      "Have an average of 180 minutes of OFF time on two 24 hour diaries.",
+      "Be at least 30 years of age."
+     ],
+     "exclusion": [
+      "Neurosurgical treatment for PD.",
+      "History of psychosis.",
+      "Diagnosis of atypical parkinsonism, secondary parkinsonism variant or Parkinson's plus syndromes.",
+      "Diagnosis of cancer within 5 years.",
+      "Mini-mental status examination score of 25 or less.",
+      "History of seizures or neurologic malignant_syndrome.",
+      "Clinical depression."
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202134",
+   "note": "The patient is a 47-year-old Asian woman complaining of persistent feelings of sadness. She lost interest in activities she used to enjoy. She states that her mood is mostly depressed for the past 3 weeks. She also lost her appetite , which led to about 5kg weight loss. She complains of loss of energy and feelings of worthlessness nearly every day. She is not using any drugs and she does not smoke. She doesn't drink alcohol. She used to exercise every day for at least 30 min. But she doesn't have enough energy to do so for the past 3 weeks. She also has some digestive issues recently. She is married and has 4 children. She is menopausal. Her husband was recently diagnosed with colon cancer and he is starting his chemotherapy. There is nothing remarkable in her past medical history and her drug history is only positive for Vit D3 1000 units daily. Her family history is negative for any psychologic problems. Her HAM-D score is 20.",
+   "trials": [
+    {
+     "nct_id": "NCT02045771",
+     "title": "A Pilot Study to Assess the Effectiveness of BehaviouRal ActiVation Group Program in Patients With dEpression: BRAVE",
+     "conditions": [
+      "Depression"
+     ],
+     "inclusion": [
+      "Clinical diagnosis of Major Depressive Disorder",
+      "Must be able to provide written informed consent",
+      "Must be able to attend program sessions"
+     ],
+     "exclusion": [
+      "Inability to understand written and spoken English",
+      "Primary diagnosis other than Depressive Disorder"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT03452384",
+     "title": "Acupuncture in Depression: From the Clinical Trial, Biomarkers to Molecular Biology",
+     "conditions": [
+      "Major Depressive Disorder"
+     ],
+     "inclusion": [
+      "Clinical diagnosis of major depressive disorder (MDD)",
+      "Over 18 on the 21-item Hamilton Rating Scale for Depression"
+     ],
+     "exclusion": [
+      "Schizophrenia",
+      "Ubstance dependence disorders"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01571453",
+     "title": "Study of Vortioxetine (Lu AA21004) in Major Depressive Disorder in Asian Countries",
+     "conditions": [
+      "Major Depressive Disorder"
+     ],
+     "inclusion": [
+      "The patient suffers from recurrent MDD as the primary diagnosis according to DSM-IVTR\u2122 criteria. The current Major Depressive Episode (MDE) should be confirmed using the Mini International Neuropsychiatric Interview (MINI)",
+      "The patient has a MADRS total score \u226526",
+      "The patient has a CGI-S score \u22654",
+      "The reported duration of the current MDE is \u22653 months.",
+      "Other inclusion criteria may apply."
+     ],
+     "exclusion": [
+      "The patient meets any of the"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT02176408",
+     "title": "Efficacy of Adjunctive Exercise for the Behavioral Treatment of Major Depression",
+     "conditions": [
+      "Major Depressive Disorder"
+     ],
+     "inclusion": [
+      "Males and females ages 18-65 with a principal DSM-5 diagnosis of MDD or Persistent Depressive Disorder with a current Major Depressive Episode (as determined by the Anxiety and Related Disorders Interview Schedule-5)",
+      "Sedentary (moderate-intensity exercise less than two days per week for at least 30 minutes each time for at least 3 months)",
+      "Able to provide informed consent for the study",
+      "Sufficient command of the English language"
+     ],
+     "exclusion": [
+      "Current or past psychotic disorders of any type, bipolar disorder (I, II, or NOS), schizophrenia or schizoaffective disorder, anorexia, bulimia, or alcohol or drug dependence",
+      "Currently suicidal or high suicide risk (as evaluated by the Columbia Suicide Severity Rating Scale and BDI suicide item)",
+      "Risk for exercise according to the Physical Activity Readiness Questionnaire (PAR-Q) in accordance with the guidelines set forth by the American College of Sports Medicine (ACSM) (i.e., existence of the conditions in the next bullet point)",
+      "Physical conditions (e.g.,heart conditions, diabetes, asthma or another lung disease, bone/joint problems, or seizure disorder) interfering with the ability to exercise safely",
+      "Individuals who have participated in cognitive behavioral therapy (CBT) directed towards the treatment of a mood disorder within three months of baseline, those simultaneously participating in another psychosocial treatment (other than supportive therapy) or those not currently stable (i.e., same dosage for at least 8 weeks) on psychotropic medications",
+      "Women who are currently pregnant, plan to be pregnant in the next year, or currently breastfeeding"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  },
+  {
+   "patient_id": "trec-202111",
+   "note": "A 75 yo M w/ metastatic papillary thyroid cancer s/p XRT 19 sessions who presented with 2 days of worsening dysphagia for solids, poor oral intake, weight loss 20 pounds over last several weeks and some lethargy.\nPapillary thyroid cancer dx w/ right neck mass\n--s/p neck mass resection; unable to perform thyroidectomy\n--high bleed risk, proximity to trachea and recurrent laryngeal nerve and large tumor size\n--s/p XRT to neck \n--s/p RAI ablation\n--Metastatic to lymph nodes and adrenal glands\n* s/p hernia repair\n* s/p tonsillectomy",
+   "trials": [
+    {
+     "nct_id": "NCT00094055",
+     "title": "Study of the Anti-angiogenesis Agent AG-013736 in Patients With Metastatic Thyroid Cancer",
+     "conditions": [
+      "Thyroid Neoplasms"
+     ],
+     "inclusion": [
+      "Histologically documented thyroid cancer with metastases.",
+      "Failure of radioactive iodine (131I) to control the disease or radioactive iodine (131I) is not an appropriate therapy (e.g. due to lack of iodine uptake by the tumor)"
+     ],
+     "exclusion": [
+      "Central lung lesions involving major blood vessels (arteries or veins).(Central lesions that maintain the structural integrity of vessels have the potential to bleed if the tumor lesion undergoes necrosis. MRI or CT angiography should be used in any case where there is any question as to whether blood vessels are involved.)",
+      "Patients with a history of hemoptysis"
+     ],
+     "criteria_dropped": 0,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01811212",
+     "title": "Cabozantinib-S-Malate in Treating Patients With Refractory Thyroid Cancer",
+     "conditions": [
+      "Poorly Differentiated Thyroid Gland Carcinoma",
+      "Recurrent Thyroid Gland Carcinoma",
+      "Stage I Thyroid Gland Follicular Carcinoma",
+      "Stage I Thyroid Gland Papillary Carcinoma",
+      "Stage II Thyroid Gland Follicular Carcinoma",
+      "Stage II Thyroid Gland Papillary Carcinoma",
+      "Stage III Thyroid Gland Follicular Carcinoma",
+      "Stage III Thyroid Gland Papillary Carcinoma",
+      "Stage IVA Thyroid Gland Follicular Carcinoma",
+      "Stage IVA Thyroid Gland Papillary Carcinoma",
+      "Stage IVB Thyroid Gland Follicular Carcinoma",
+      "Stage IVB Thyroid Gland Papillary Carcinoma",
+      "Stage IVC Thyroid Gland Follicular Carcinoma",
+      "Stage IVC Thyroid Gland Papillary Carcinoma",
+      "Tall Cell Variant Thyroid Gland Papillary Carcinoma",
+      "Thyroid Gland Oncocytic Follicular Carcinoma"
+     ],
+     "inclusion": [
+      "Patients must have histologically or cytologically confirmed papillary thyroid cancer, follicular thyroid cancer or hurthle cell thyroid cancer (cancer, follicular variant of papillary thyroid cancers or any of the above mixed histology will be allowed; these patients will be enrolled on Arm A of the trial); patients with the following aggressive histologies will be enrolled on Arm B of the trial; tall cell, insular or poorly differentiated thyroid cancer",
+      "Patients must have measurable disease, defined as at least one lesion that can be accurately measured in at least one dimension (longest diameter to be recorded for non-nodal lesions and short axis for nodal lesions) as >= 2.0 cm with conventional techniques or as >= 1.0 cm (or >= 1.5 cm in short axis for lymph node) with spiral computed tomography (CT) scan, magnetic resonance imaging (MRI), or calipers by clinical exam",
+      "Patients must have radioactive iodine (RAI)-refractory/resistant disease as defined by one or more of the following criteria:",
+      "One or more measurable lesions that do not demonstrate RAI uptake",
+      "One or more measurable lesions progressive by Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 within 12 months of prior RAI therapy",
+      "One or more measurable lesion present after cumulative RAI dose of >= 600 mCi",
+      "Patients must have progressed on up to 2 lines of prior vascular endothelial growth factor receptor (VEGFR)-targeted therapy (including but not limited to sorafenib, sunitinib, vandetanib, pazopanib, or lenvatinib) as defined by progressive disease per RECIST while receiving VEGFR-targeted therapy; Note: patients who progressed on kinase inhibitor that target VEGFR and MET will not be eligible",
+      "Prior external beam radiation, systemic cytotoxic chemotherapy or BRAF- or non-VEGFR-targeted therapies will be allowed, provided that >= 4 weeks has elapsed since receiving prior treatment and they have recovered to =< grade 1 treatment-related toxicities",
+      "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1",
+      "Absolute neutrophil count >= 1,500/mcL",
+      "Platelet count >= 100,000/mcL",
+      "Hemoglobin >= 9 g/dL",
+      "Thyroid stimulating hormone (TSH) < lower limit of normal (LLN) (patients not able to tolerate TSH suppression can be granted an exception)",
+      "Total bilirubin =< 1.5 x upper limit of normal (ULN) (patients [Pts] with Gilbert's syndrome are excluded from this requirement)",
+      "Serum glutamic oxaloacetic transaminase (SGOT) (aspartate aminotransferase [AST]) and serum glutamate pyruvate transaminase (SGPT) (alanine aminotransferase [ALT]) =< 3.0 x institutional upper limit of normal"
+     ],
+     "exclusion": [
+      "Prior treatment with cabozantinib or any tyrosine kinase inhibitor that targets MET or monoclonal antibody (mAb) targeting MET (such as onartuzumab [MetMAb])",
+      "The subject has received radionuclide treatment =< 6 weeks of the first dose of study treatment",
+      "The subject has received any other type of investigational agent =< 28 days before the first dose of study treatment",
+      "The subject has not recovered to baseline or Common Terminology Criteria for Adverse Events (CTCAE) =< grade 1 from toxicity due to all prior therapies except alopecia and other non-clinically significant adverse events (AEs)",
+      "The subject has active brain metastases or epidural disease; subjects with brain metastases previously treated with whole brain radiation or radiosurgery or subjects with epidural disease previously treated with radiation or surgery who are asymptomatic and do not require steroid treatment for at least 2 weeks before starting study treatment are eligible; baseline brain imaging with contrast-enhanced CT or MRI scans for subjects with known brain metastases is required to confirm eligibility; eligible patients with brain metastases can be taking anti-convulsant medications but only non-enzyme i\u2026",
+      "The subject requires concomitant treatment, in therapeutic doses, with anticoagulants such as warfarin or warfarin-related agents, heparin, thrombin or factor xabans (Xa) inhibitors, or antiplatelet agents (e.g., clopidogrel); low dose aspirin (=< 81 mg/day), low-dose warfarin (=< 1 mg/day), and prophylactic low molecular weight heparin (LMWH) are permitted",
+      "The subject requires chronic concomitant treatment of strong cytochrome P450, family 3, subfamily A, polypeptide 4 (CYP3A4) inducers (e.g., dexamethasone, phenytoin, carbamazepine, rifampin, rifabutin, rifapentin, phenobarbital, and St. John's Wort) or strong CYP3A4 inhibitors (ketoconazole, itraconazole, clarithromycin, indinavir, nefazodone, nelfinavir, ritonavir, voriconazole, and posaconazole); Note: because the lists of these agents are constantly changing, it is important to regularly consult a frequently-updated lists; medical reference texts such as the Physicians' Desk Reference may a\u2026",
+      "The subject has experienced any of the following:",
+      "Clinically-significant gastrointestinal bleeding =< 6 months before the first dose of study treatment",
+      "Hemoptysis of >= 0.5 teaspoon (2.5 mL) of red blood =< 3 months before the first dose of study treatment",
+      "Any other signs indicative of pulmonary hemorrhage =< 3 months before the first dose of study treatment",
+      "The subject has radiographic evidence of cavitating pulmonary lesion(s)",
+      "The subject has tumor that is invading or encasing any major blood vessels",
+      "The subject has evidence of tumor invading the gastrointestinal (GI) tract (esophagus, stomach, small or large bowel, rectum or anus), or any evidence of endotracheal or endobronchial tumor =< 28 days before the first dose of cabozantinib",
+      "The subject has uncontrolled, significant intercurrent or recent illness including, but not limited to, the following conditions:"
+     ],
+     "criteria_dropped": 52,
+     "gold": "eligible"
+    },
+    {
+     "nct_id": "NCT01311089",
+     "title": "A Comparative Study of Robotic Thyroidectomy Using Transaxillary Approach Versus Conventional Open Thyroidectomy",
+     "conditions": [
+      "Papillary Thyroid Carcinoma"
+     ],
+     "inclusion": [
+      "Patients with papillary thyroid carcinoma who underwent thyroidectomy",
+      "Age was over 20 years old"
+     ],
+     "exclusion": [
+      "Keloid",
+      "Previous neck or anterior chest operation history",
+      "The patients who underwent combined radical neck dissection",
+      "The patient with postoperative wound problem",
+      "The patient with underlying systemic disease which can make influences on the wound healing process",
+      "The patient who can not read and understand the questionnaire"
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    },
+    {
+     "nct_id": "NCT02814032",
+     "title": "Proteomics of Papillary Thyroid Carcinoma",
+     "conditions": [
+      "Papillary Thyroid Carcinoma"
+     ],
+     "inclusion": [
+      "Newly diagnosed papillary thyroid carcinoma.",
+      "Undergo thyroidectomy according to the China thyroid association guidelines forthe Management of thyroid nodule and thyroid cancer."
+     ],
+     "exclusion": [
+      "Current substance abuse/dependence.",
+      "Daily tobacco and alcohol use.",
+      "Whole neck irradiation or surgery.",
+      "Prior cancer diagnosis or chemotherapy treatment.",
+      "Active autoimmune disorder.",
+      "Uncontrolled allergic condition or asthma.",
+      "Chronic use of oral steroid medication.",
+      "Hormone therapy (estrogen, progestin compounds)."
+     ],
+     "criteria_dropped": 0,
+     "gold": "excluded"
+    }
+   ]
+  }
+ ]
+}

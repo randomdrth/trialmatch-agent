@@ -1,0 +1,13 @@
+{"protocolSection": {
+  "identificationModule": {"nctId": "NCT09999991", "briefTitle": "Weekly Oral Drug X in Adults With Type 2 Diabetes"},
+  "statusModule": {"overallStatus": "RECRUITING"},
+  "conditionsModule": {"conditions": ["Type 2 Diabetes"]},
+  "eligibilityModule": {
+    "eligibilityCriteria": "Inclusion Criteria:\n\n* Adults aged 40 to 75 years\n* Diagnosed with type 2 diabetes at least 6 months before screening\n* HbA1c between 7.0% and 10.5% at screening\n* Stable dose of metformin (at least 1500 mg/day) for 3 months\n\nExclusion Criteria:\n\n* Treatment with insulin within 90 days\n* Any of the following:\n  * eGFR below 45 mL/min/1.73m2\n  * history of pancreatitis\n* Pregnant or breastfeeding\n",
+    "healthyVolunteers": false, "sex": "ALL", "minimumAge": "40 Years", "maximumAge": "75 Years"},
+  "contactsLocationsModule": {
+    "centralContacts": [{"name": "Study Desk", "phone": "555-0100", "email": "study@example.org"}],
+    "locations": [
+      {"facility": "Clinic A", "city": "Boston", "state": "Massachusetts", "country": "United States"},
+      {"facility": "Clinic B", "city": "New York", "state": "New York", "country": "United States"}]}
+}}

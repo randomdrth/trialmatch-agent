@@ -1,0 +1,100 @@
+# Eval log
+
+One entry per eval run: what changed, the numbers, what we learned. Numbers come from
+`evals/results/eval-*.json` (run with `uv run python evals/run_eval.py`).
+
+Conditions: A full TREC note, B first 2 sentences, C B plus one follow-up round answered by a
+simulated patient that holds the full note. Correct = eligible pairs marked likely eligible or
+possible, excluded pairs marked ineligible.
+
+## Run 0: baseline (2026-12-07, 5 patients, 20 pairs)
+
+File: `eval-20261207-184327.json`. 262 s, 53k input / 140k output tokens.
+
+| Condition | Accuracy | Eligible right | Excluded right | Open rate | Downgraded |
+|---|---|---|---|---|---|
+| A full note | 0.75 | 7/10 | 8/10 | 0.378 | 2 |
+| B short note | 0.50 | 8/10 | 2/10 | 0.663 | 4 |
+| C short + follow-up | 0.55 | 7/10 | 4/10 | 0.622 | 3 |
+
+C asked 15 questions; the simulated patient could answer 3 from the record.
+
+What the live smoke run showed about the questions:
+- Matchers name the same missing fact differently per trial, and candidates were grouped by
+  exact text, so every question settled criteria in one trial only.
+- Questions said "you", bundled two facts, and once asked what the profile already said.
+
+Changes for run 1:
+- Question writer gets the profile and every open criterion, merges the same fact across trials,
+  asks in the third person, one fact per question, never something already stated.
+- Matcher: evidence is required and must be copied exactly; bundled criteria are split in reasoning;
+  the summary no longer states a verdict (it contradicted the code's verdict once).
+- Eval rows now record the failing criteria with evidence, and the questions and answers in C.
+
+## Run 1: question writer and matcher prompt fixes (2026-12-07, 5 patients, 20 pairs)
+
+File: `eval-20261207-185517.json`. 170 s, 65k input / 141k output tokens.
+
+| Condition | Accuracy | Eligible right | Excluded right | Open rate | Downgraded |
+|---|---|---|---|---|---|
+| A full note | 0.75 | 7/10 | 8/10 | 0.439 | 24 |
+| B short note | 0.55 | 9/10 | 2/10 | 0.667 | 5 |
+| C short + follow-up | 0.60 | 7/10 | 5/10 | 0.622 | 9 |
+
+C asked 15 questions; 5 answerable from the record (was 3). Live smoke: every round-1 question now
+settles criteria in 2 or 3 trials (was 1), and answering them flipped 2 trials to ineligible, both
+correctly (they require current GLP-1 therapy; the patient takes only metformin).
+
+What the failure reasons showed:
+- 21 of the 24 downgrades in A are one trial (trec-202133 / NCT00745901): the Matcher claimed
+  "not excluded" for many criteria with quotes that are not in the note. The evidence check
+  caught them and left the criteria open, which is the intended behavior.
+- Parser bug: some TREC trials have two cohorts, and the second cohort's "inclusion criteria"
+  sit inside the exclusion text. "Adult males and females" was read as an exclusion, so a 41-year-old
+  man was "excluded" in B and C. Fixed in `parse_trec`; re-parsed the same 60 pairs (`--reparse`), 1 changed.
+- Of the 3 eligible pairs marked ineligible in A, two look like gold-label leniency, not Matcher errors:
+  Cobb angle 45 degrees vs a 10-40 requirement (trec-202144 / NCT04846296), and a patient "on
+  anti-depressants for the past 6 months" vs "antidepressant-free" (trec-202170 / NCT01832805).
+  The third is a real Matcher error: a flu shot "in early October" read as within 30 days of a
+  future trial vaccination date the note does not give (trec-202133 / NCT01444001).
+
+## Run 2: full set, same code as run 1 plus the parser fix (2026-12-07, 15 patients, 60 pairs)
+
+File: `eval-20261207-191248.json`. 544 s, 194k input / 402k output tokens (C's re-checks not counted;
+fixed for run 3).
+
+| Condition | Accuracy | Eligible right | Excluded right | Excluded precision | Open rate |
+|---|---|---|---|---|---|
+| A full note | 0.850 | 23/30 | 28/30 | 0.80 | 0.471 |
+| B short note | 0.683 | 25/30 | 16/30 | 0.76 | 0.667 |
+| C short + follow-up | 0.733 | 22/30 | 22/30 | 0.73 | 0.609 |
+
+The follow-up round recovered 6 of the 12 excluded trials that the short note missed (16 -> 22 of 30,
+with 28 the full-note ceiling). Overall it closed 0.05 of the 0.167 gap between B and A.
+Pair by pair from B to C: 6 fixed, 3 broken, 38 stayed right, 13 stayed wrong.
+
+Why C did not close more of the gap:
+- The simulated patient could answer only 14 of 45 questions from the record; 7 of 15 patients got
+  no answerable question at all. TREC notes are short (median 121 words) and even the full note
+  leaves 47% of criteria open, so most missing facts are not in the record to recover. A real
+  coordinator with chart access could answer more; the simulation is a lower bound.
+- All 3 pairs that C broke were "eligible" in gold. In two, the answer revealed a fact that fails a
+  stated criterion (Cobb angle 45 vs 10-40; on antidepressants vs "antidepressant-free"): the Matcher
+  is right on the record and the TREC label is lenient. One was a Matcher error (below).
+
+A's 9 errors, read one by one:
+- Lenient gold labels (Matcher follows the text): Cobb angle; antidepressants; prior allogeneic
+  transplant vs "previously received an allogenic stem cell transplant"; systemic amyloidosis vs an
+  amyloidosis exclusion (two trials). 5 of 7 "eligible marked ineligible" are this kind.
+- Matcher errors: "acute disease" exclusion applied to the appendicitis an abdominal-pain study
+  enrolls for; "patients not in state of emergency" read strictly for an ED patient.
+- Excluded marked possible (2): criteria left open, no decisive evidence in the note.
+- One pair (trec-202133 / NCT00745901, 26 criteria) again drew 21 ungrounded "not excluded" quotes in B;
+  the evidence check left them open.
+
+Changes for run 3 (Matcher prompt): exclusions never apply to the condition the trial enrolls for;
+permissive lines ("may be enrolled", "are allowed") can never make a patient fail. Eval now counts
+the tokens of C's re-checks.
+
+Cost signal: the Matcher averages about 1.4k input and 3.0k output tokens per trial (output is mostly
+model reasoning). A live round-1 screening is about 11k input / 21k output tokens.

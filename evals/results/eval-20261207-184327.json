@@ -1,0 +1,707 @@
+{
+ "when": "2026-12-07T18:43:27",
+ "patients": 5,
+ "repeats": 1,
+ "seconds": 262,
+ "tokens": {
+  "by_agent": {
+   "Matcher": {
+    "input": 48126,
+    "output": 127984,
+    "requests": 40
+   },
+   "Question": {
+    "input": 4953,
+    "output": 12120,
+    "requests": 5
+   }
+  },
+  "input": 53079,
+  "output": 140104,
+  "requests": 45
+ },
+ "summary": {
+  "A": {
+   "pairs": 20,
+   "accuracy": 0.75,
+   "eligible_correct": "7/10",
+   "excluded_correct": "8/10",
+   "excluded_precision": 0.727,
+   "open_rate": 0.378,
+   "downgraded_by_evidence_check": 2,
+   "not_checked": 0
+  },
+  "B": {
+   "pairs": 20,
+   "accuracy": 0.5,
+   "eligible_correct": "8/10",
+   "excluded_correct": "2/10",
+   "excluded_precision": 0.5,
+   "open_rate": 0.663,
+   "downgraded_by_evidence_check": 4,
+   "not_checked": 0
+  },
+  "C": {
+   "pairs": 20,
+   "accuracy": 0.55,
+   "eligible_correct": "7/10",
+   "excluded_correct": "4/10",
+   "excluded_precision": 0.571,
+   "open_rate": 0.622,
+   "downgraded_by_evidence_check": 3,
+   "not_checked": 0,
+   "questions_asked": 15,
+   "questions_answered_from_record": 3
+  }
+ },
+ "rows": [
+  {
+   "A": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 15,
+     "open": 1,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 4,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 1,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 6,
+     "open": 1,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 5,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 25,
+     "open": 16,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 26,
+     "open": 8,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 17,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 3,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 13,
+     "open": 3,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 5,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 14,
+     "open": 4,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 13,
+     "downgraded": 0
+    }
+   ],
+   "B": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 15,
+     "open": 4,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 30,
+     "open": 20,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 6,
+     "open": 6,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 25,
+     "open": 13,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 26,
+     "open": 16,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 8,
+     "open": 6,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 20,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 4,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 4,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 12,
+     "open": 8,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 13,
+     "open": 13,
+     "downgraded": 1
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 5,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 14,
+     "open": 8,
+     "downgraded": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 14,
+     "downgraded": 0
+    }
+   ],
+   "C": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 15,
+     "open": 4,
+     "downgraded": 1,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 30,
+     "open": 20,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 1,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 25,
+     "open": 13,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 26,
+     "open": 16,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 2,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 20,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 4,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 12,
+     "open": 8,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 13,
+     "open": 13,
+     "downgraded": 1,
+     "questions": 3,
+     "answered": 1
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 5,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 14,
+     "open": 8,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 14,
+     "downgraded": 0,
+     "questions": 3,
+     "answered": 0
+    }
+   ]
+  }
+ ]
+}

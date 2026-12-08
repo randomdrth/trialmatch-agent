@@ -29,7 +29,8 @@ class Trial(BaseModel):
     max_age_years: float | None = None
     sex: Literal["ALL", "FEMALE", "MALE"] = "ALL"
     healthy_volunteers: bool | None = None
-    locations: list[str] = []          # "Facility, City, State" near the patient, max 3
+    locations: list[str] = []          # "Facility, City, State", nearest to the patient first, max 3
+    nearest_miles: float | None = None # distance to the nearest site, when the patient's location is known
     contact: str = ""                  # central contact name / phone / email
     source: Literal["live", "snapshot", "trec"] = "live"
 
@@ -48,6 +49,10 @@ class PatientProfile(BaseModel):
     age: int | None = Field(description="Age in years, or null if not stated.")
     sex: Literal["female", "male", "unknown"]
     location: str = Field(description="City and/or state as given, '' if none.")
+    latitude: float | None = Field(default=None, description="Approximate latitude of that city, e.g. 40.71 for "
+                                                             "New York City. null if no location.")
+    longitude: float | None = Field(default=None, description="Approximate longitude of that city, e.g. -74.01. "
+                                                              "null if no location.")
     conditions: list[str] = Field(description="Diagnoses, as stated.")
     medications: list[str] = Field(description="Current medications, as stated.")
     labs_and_vitals: list[str] = Field(description="Lab values and vitals with dates if given, "

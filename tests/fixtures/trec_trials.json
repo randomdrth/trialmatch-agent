@@ -1,0 +1,22 @@
+[
+ {
+  "NCTID": "NCT00944567",
+  "brief_title": "A Clinico-Pathologic Study of Primary Mediastinal B-Cell Lymphoma",
+  "diseases_list": [
+   "Primary Mediastinal B-Cell Lymphoma"
+  ],
+  "inclusion_criteria": "inclusion criteria: \n\n Primary mediastinal diffuse large B-cell lymphoma, CD20 positive. Patients must have histological confirmation of the diagnosis, and in addition have a dominant mass within the anterior mediastinum. \n\n No prior treatment of lymphoma. Patients may have received corticosteroids for up to 1 week for the relief of local compressive symptoms. \n\n Any stage of disease. \n\n Age at least 18 years. \n\n Fit to receive chemotherapy with curative intent. \n\n Able and willing to give informed consent, and to undergo staging including PET scanning \n\n Willingness to comply with an appropriate contraceptive method in women of childbearing potential or men. \n\n ",
+  "exclusion_criteria": ": \n\n Evidence of clinically significant cardiac disease, as defined by history of symptomatic ventricular arrhythmias, congestive heart failure or myocardial infarction within 12 months before study entry. Cardiac compromise due to local extension of lymphoma will not be an exclusion criterion in the absence of other cardiac disease. \n\n Impairment of bone marrow function (WBC <3.0x109/L, ANC <1.5x109/L, PLT <100x109/L), unless due to involvement by lymphoma. \n\n Major impairment of renal function (serum creatinine >2x upper normal) or liver function (ASAT/ALAT >2,5 upper normal, total bilirubin >2,5x upper normal), unless due to lymphoma involvement. \n\n Known HIV infection. Patients will not be tested routinely. \n\n Pregnant or lactating women. \n\n Any psychological, familial, sociological or geographical condition potentially hampering compliance with the study protocol and follow-up schedule; those conditions should be discussed with the patient before registration in the trial"
+ },
+ {
+  "NCTID": "NCT04624477",
+  "brief_title": "Active Surveillance and Surgery Outcomes in Low Risk Papillary Thyroid Cancer",
+  "diseases_list": [
+   "Papillary Thyroid Cancer",
+   "Papillary Thyroid Carcinoma",
+   "Papillary Microcarcinoma of the Thyroid"
+  ],
+  "inclusion_criteria": "inclusion criteria: \n\n Patients 18 years of age or older. \n\n Newly diagnosed previously surgically untreated papillary thyroid cancer (PTC) or suspicious for PTC on fine needle aspiration biopsy of the thyroid. PTC must be < 2 cm in maximal diameter on thyroid ultrasound. \n\n The absence of metastatic cervical lymphadenopathy or gross extrathyroidal extension of PTC, as confirmed on neck ultrasound imaging. \n\n The absence of other current absolute indication for thyroid or parathyroid surgery (e.g. severe hyperthyroidism that cannot be controlled medically, large goitre with severe compressive symptoms, or primary hyperthyroidism meeting surgical criteria). \n\n ",
+  "exclusion_criteria": ": \n\n Metastatic thyroid cancer (lymph nodes or distant). \n\n History of prior thyroid surgery for any indication. \n\n The primary PTC being on the trachea or immediately adjacent to the recurrent laryngeal nerve, and with progression would be deemed to be at high risk of growth into these critical structures. \n\n Clinical signs, imaging, or laryngoscopy findings suggestive of locally advanced thyroid cancer (i.e. vocal cord paralysis due to the thyroid cancer or any clinical or radiographic signs of extrathyroidal invasion into adjacent structures such as the strap muscles of the neck, trachea or esophagus). \n\n Known/suspected poorly differentiated or non-papillary thyroid cancer. \n\n Medically unfit for surgery due to severe co-morbidity. Severe comorbidity may include another active malignancy with limited life expectancy of < 1 year). \n\n Pregnancy at the time of study enrollment. \n\n Unable/unwilling to provide informed consent for the study or comply with study follow-up procedures due to current active physical limitations/medical co-morbidity, cognitive, or psychiatric impairment substance abuse, or other reasons."
+ }
+]

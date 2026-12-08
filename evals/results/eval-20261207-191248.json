@@ -1,0 +1,2859 @@
+{
+ "when": "2026-12-07T19:12:48",
+ "patients": 15,
+ "repeats": 1,
+ "seconds": 544,
+ "tokens": {
+  "by_agent": {
+   "Matcher": {
+    "input": 168294,
+    "output": 365417,
+    "requests": 120
+   },
+   "Question": {
+    "input": 25345,
+    "output": 36982,
+    "requests": 15
+   }
+  },
+  "input": 193639,
+  "output": 402399,
+  "requests": 135
+ },
+ "summary": {
+  "A": {
+   "pairs": 60,
+   "accuracy": 0.85,
+   "eligible_correct": "23/30",
+   "excluded_correct": "28/30",
+   "excluded_precision": 0.8,
+   "open_rate": 0.471,
+   "downgraded_by_evidence_check": 7,
+   "not_checked": 0
+  },
+  "B": {
+   "pairs": 60,
+   "accuracy": 0.683,
+   "eligible_correct": "25/30",
+   "excluded_correct": "16/30",
+   "excluded_precision": 0.762,
+   "open_rate": 0.667,
+   "downgraded_by_evidence_check": 27,
+   "not_checked": 0
+  },
+  "C": {
+   "pairs": 60,
+   "accuracy": 0.733,
+   "eligible_correct": "22/30",
+   "excluded_correct": "22/30",
+   "excluded_precision": 0.733,
+   "open_rate": 0.609,
+   "downgraded_by_evidence_check": 7,
+   "not_checked": 0,
+   "questions_asked": 45,
+   "questions_answered_from_record": 14
+  }
+ },
+ "rows": [
+  {
+   "A": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "likely eligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 0,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patient on treatment with octreotide LAR 20 mg administered every 28 days for at least 3 months prior to visit 1. | evidence: After his surgery he takes only vitamin D and multivitamins.",
+      "I2: Patient must have serum GH level \u2264 2.5 ng/mL and serum IGF-1 \u2264 1.3 ULN, 28 days after their last injection of octreotide LAR 20 mg at visit  | evidence: His lab study shows the IGF-1 level of 4.5 ULN",
+      "I3: Patients must have serum GH level > 2.5 ng/mL AND serum IGF-1 level > 1.3 ULN, 6 or 8 weeks after their last injection of octreotide LAR 20  | evidence: After his surgery he takes only vitamin D and multivitamins."
+     ]
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed or previously untreated acromegalic patients | evidence: underwent transsphenoidal surgery 4 months ago"
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 6,
+     "open": 0,
+     "downgraded": 0,
+     "fails": [
+      "I2: Cobb angle 10-40 degrees | evidence: scoliotic curve is measured as 45 degree",
+      "I3: Being treated with conservative treatment for spinal deformities | evidence: candidate for scoliosis surgery"
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I1: Spinal fusion for neuromuscular scoliosis. | evidence: He has no other medical condition.",
+      "E3: Non-neuromuscular causes of scoliosis | evidence: He has no other medical condition."
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "E2: patients who are planned for surgery | evidence: The patients is candidate for scoliosis surgery according to perioperative MEP monitoring"
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 25,
+     "open": 16,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 26,
+     "open": 9,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I3: Regular menstrual cycle | evidence: Her menstrual cycle is irregular.",
+      "E1: Irregular menstrual cycles | evidence: Her menstrual cycle is irregular."
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 17,
+     "downgraded": 2,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I1: antidepressant-free unipolar depression | evidence: She is on anti-depressants for the past 6 months"
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: Present with pain due to bilateral peripheral neuropathy (according to International Statistical Classification of Diseases and Related Heal | evidence: Her past medical history is unremarkable.",
+      "E1: Have already a diagnosis of Depression and are currently treated with an antidepressant medication for depression, when entering the study. | evidence: She is on anti-depressants for the past 6 months"
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 13,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "I1: pregnant or has delivered in the past year | evidence: She is menopausal"
+     ]
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 14,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I6: Infant's mother, before the 14th day of the child's life, has elected not to breastfeed | evidence: The baby is breastfed"
+     ]
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 12,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00431626",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 10,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT03632772",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 9,
+     "open": 8,
+     "downgraded": 3,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT02822924",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 26,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I2: Suffered from lower urinary tract symptoms with International Prostate Symptom Score (IPSS) \u226513, despite medical treatment with alpha-blocke | evidence: only using Vit D 1000 units daily"
+     ]
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00408954",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I3: Qmax 5 to 15 ml/sec with a voided volume of \u2265150 ml | evidence: 10 mL/sec of maximum flow rate when urine volume was 130 mL"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT01624220",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 12,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "E5: STAGE 2: Prior irradiation of the spine site and level to be treated | evidence: field radiation t10-l1"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03561207",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 12,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT00006355",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I2: Histologically proven, newly diagnosed, supratentorial, grade IV astrocytoma (glioblastoma multiforme) | evidence: anaplastic astrocytoma of the spine"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03843814",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 20,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "I3: Glioblastoma | evidence: anaplastic astrocytoma",
+      "I6: Anaplastic Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I7: Gliosarcoma | evidence: anaplastic astrocytoma",
+      "I8: Mixture of any of the above histologies Low Grade Histologies | evidence: anaplastic astrocytoma",
+      "I10: Grade II or low grade glioma | evidence: anaplastic astrocytoma",
+      "I11: Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I12: Mixtures of the above histologies | evidence: anaplastic astrocytoma"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01998971",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 14,
+     "open": 10,
+     "downgraded": 0,
+     "fails": [
+      "E2: Diagnosis of primary amyloidosis, monoclonal gammopathy of undetermined significance, smoldering multiple myeloma, Waldenstr\u00f6m's disease, or | evidence: systemic amyloidosis",
+      "E9: Clinically significant cardiac disease | evidence: systemic amyloidosis (involvement of lungs, tongue, bladder, heart)"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01985126",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 11,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "E3: Previously received an allogenic stem cell transplant or has received an autologous stem cell transplantation within 12 weeks | evidence: s/p allogeneic transplant",
+      "E7: Has plasma cell leukemia, Waldenstrom's macroglobulinemia, POEMS syndrome (polyneuropathy, organomegaly, endocrinopathy, monoclonal protein, | evidence: systemic amyloidosis"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00054158",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: Newly diagnosed stage I, II, or III multiple myeloma (MM) | evidence: recurrent disease",
+      "I3: No refractory or relapsed MM | evidence: recurrent disease",
+      "I27: No prior thalidomide | evidence: received thalidomide velcade and thalidomide"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00215943",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 22,
+     "open": 15,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients must have newly diagnosed MM confirmed by the presence of bone marrow plasmacytosis with > 10 percent plasma cells, sheets of plasm | evidence: recurrent disease",
+      "E5: Prior treatment for multiple myeloma | evidence: Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell t"
+     ]
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT01080690",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "E1: acute disease | evidence: distended appendix with thickened appendiceal wall"
+     ]
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT04387370",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 1,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03380793",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 15,
+     "open": 9,
+     "downgraded": 0,
+     "fails": [
+      "I5: pyrexia (axillary temperature \u2265 37.5 \u00b0C), a WBC > 10*109/L on routine blood examination | evidence: The temperature is within the normal limits"
+     ]
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03173222",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 4,
+     "open": 0,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients diagnosed with acute pancreatitis | evidence: distended appendix with thickened appendiceal wall",
+      "I2: The definition of acute pancreatitis is based on the fulfillment of 2 out of 3 of the following criteria: clinical (upper abdominal pain), l | evidence: localized to the right lower quadrant"
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01278212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 13,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT00103181",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 15,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01766297",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 16,
+     "downgraded": 0,
+     "fails": [
+      "I3: Must be > = 50 years of age. | evidence: 42 year-old",
+      "I8: Must be Stage 0, I, II (Tis, T1, or T2, N0, M0 per AJCC criteria 7th and/or 8th Ed.). If stage II, the tumor size must be < = 3.0 cm. A pati | evidence: 1 positive lymph node out of 12 sampled",
+      "I9: Must have ER positive disease with ER/PR report available. | evidence: ER/PR negative"
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT03841266",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: lymph nodes negative | evidence: 1 positive lymph node out of 12 sampled",
+      "I3: hormone receptor positive \uff08ER+/PR+,ER+/PR-,ER-/PR+\uff09 | evidence: ER/PR negative",
+      "I4: HER2 negative\uff08IHC 0 or +\uff0c FISH negative\uff09 | evidence: HER2-positive",
+      "I5: receive endocrine therapy only | evidence: no other medication"
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT01177436",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients operated for a prostate cancer or a benign prostatic hypertrophy | evidence: candidate for urethral catheterization and TURP",
+      "I2: Patients not in state of emergency | evidence: presenting to the Emergency Department with a history of acute urinary retention",
+      "E3: Patients in state of emergency | evidence: presenting to the Emergency Department with a history of acute urinary retention"
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03194737",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 22,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT00416325",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 25,
+     "open": 15,
+     "downgraded": 0,
+     "fails": [
+      "I3: PSA > 4.0 ng/mL for patients at any age | evidence: Prostate-specific antigen (PSA) level: 3.5 ng/mL",
+      "I4: PSA > 2.0 ng/mL for patients 35 to 49 years of age | evidence: 63-year-old man"
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03645785",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: Healthy adult subjects | evidence: history of acute urinary retention in the past 2 days"
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00540189",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00854815",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02752971",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I2: aged 18 and 65 | evidence: 17-year-old boy"
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02189668",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: Abdominal pain </= 48hours prior to receiving antibiotics | evidence: pain in the right lower quadrant of his abdomen that started four days ago",
+      "I4: US or CT confirmed early appendicitis plus: | evidence: CT scan showed evidence of acute perforated appendicitis",
+      "E2: Pain > 48 hours prior to first antibiotic dose | evidence: pain in the right lower quadrant of his abdomen that started four days ago",
+      "E6: Absence of appendicolith or any evidence on imaging studies concerning for evolving perforated appendicitis including abscess or phlegmon | evidence: CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis"
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT02786433",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 10,
+     "open": 6,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT04045080",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 14,
+     "open": 10,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00148512",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 9,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I1: Male or female patient with idiopathic Parkinson Disease (PD) diagnosed for at least 2 years. | evidence: recently diagnosed with Parkinson's disease.",
+      "I3: Modified Hoehn and Yahr stage of II to III at on time. | evidence: Hoehn-Yahr Stage I",
+      "I4: Treatment with Levodopa at an optimised dose, 4 to 8 times per day, this dose being stable for at least 4 weeks prior to screening visit. | evidence: He is offered Levodopa and Trihexyphenidyl."
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00199407",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 15,
+     "open": 10,
+     "downgraded": 0,
+     "fails": [
+      "I2: PD stages 2-4 in the OFF state for Modified Hoehn and Yahr Scale. | evidence: Hoehn-Yahr Stage I",
+      "I3: On levodopa/carbidopa for at least one year, stable dose in past 4 weeks. | evidence: recently diagnosed with Parkinson's disease",
+      "I4: Currently take at least three doses of levodopa/carbidopa per day. | evidence: He is offered Levodopa"
+     ]
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02045771",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT03452384",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 1,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT01571453",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I4: The reported duration of the current MDE is \u22653 months. | evidence: for the past 3 weeks"
+     ]
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02176408",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: Sedentary (moderate-intensity exercise less than two days per week for at least 30 minutes each time for at least 3 months) | evidence: She used to exercise every day for at least 30 min. But she doesn't have enough energy to do so for "
+     ]
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT00094055",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01811212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 29,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01311089",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients with papillary thyroid carcinoma who underwent thyroidectomy | evidence: unable to perform thyroidectomy",
+      "E2: Previous neck or anterior chest operation history | evidence: s/p neck mass resection"
+     ]
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT02814032",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed papillary thyroid carcinoma. | evidence: s/p XRT to neck",
+      "I2: Undergo thyroidectomy according to the China thyroid association guidelines forthe Management of thyroid nodule and thyroid cancer. | evidence: unable to perform thyroidectomy",
+      "E3: Whole neck irradiation or surgery. | evidence: s/p XRT to neck"
+     ]
+    }
+   ],
+   "B": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 10,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 13,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed or previously untreated acromegalic patients | evidence: underwent transsphenoidal surgery 4 months ago"
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I1: Spinal fusion for neuromuscular scoliosis. | evidence: no other medical condition",
+      "E3: Non-neuromuscular causes of scoliosis | evidence: no other medical condition"
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 25,
+     "open": 16,
+     "downgraded": 0,
+     "fails": [
+      "E9: Any vaccination in the 30 days preceding the first trial vaccination | evidence: flu shot in early October"
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 26,
+     "open": 22,
+     "downgraded": 21,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 8,
+     "open": 6,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 20,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 12,
+     "open": 9,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 13,
+     "open": 11,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 6,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 14,
+     "open": 10,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 14,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00431626",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 10,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT03632772",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 9,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT02822924",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 26,
+     "open": 11,
+     "downgraded": 0,
+     "fails": [
+      "I2: Suffered from lower urinary tract symptoms with International Prostate Symptom Score (IPSS) \u226513, despite medical treatment with alpha-blocke | evidence: only using Vit D 1000 units daily."
+     ]
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00408954",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I3: Qmax 5 to 15 ml/sec with a voided volume of \u2265150 ml | evidence: 10 mL/sec of maximum flow rate when urine volume was 130 mL"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT01624220",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 12,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "E5: STAGE 2: Prior irradiation of the spine site and level to be treated | evidence: unresectable anaplastic astrocytoma s/p radiation"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03561207",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 12,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT00006355",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I2: Histologically proven, newly diagnosed, supratentorial, grade IV astrocytoma (glioblastoma multiforme) | evidence: anaplastic astrocytoma of the spine"
+     ]
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03843814",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 20,
+     "open": 8,
+     "downgraded": 0,
+     "fails": [
+      "I3: Glioblastoma | evidence: anaplastic astrocytoma",
+      "I6: Anaplastic Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I7: Gliosarcoma | evidence: anaplastic astrocytoma",
+      "I8: Mixture of any of the above histologies Low Grade Histologies | evidence: anaplastic astrocytoma",
+      "I9: Astrocytoma | evidence: anaplastic astrocytoma",
+      "I10: Grade II or low grade glioma | evidence: anaplastic astrocytoma",
+      "I11: Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I12: Mixtures of the above histologies | evidence: anaplastic astrocytoma"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01998971",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 14,
+     "open": 11,
+     "downgraded": 0,
+     "fails": [
+      "E9: Clinically significant cardiac disease | evidence: systemic amyloidosis (involvement of lungs, tongue, bladder, heart)"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01985126",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 11,
+     "open": 10,
+     "downgraded": 2,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00054158",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "I2: Newly diagnosed stage I, II, or III multiple myeloma (MM) | evidence: recurrent disease",
+      "I3: No refractory or relapsed MM | evidence: recurrent disease"
+     ]
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00215943",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 22,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients must have newly diagnosed MM confirmed by the presence of bone marrow plasmacytosis with > 10 percent plasma cells, sheets of plasm | evidence: multiple myeloma, s/p allogeneic transplant with recurrent disease",
+      "E5: Prior treatment for multiple myeloma | evidence: s/p allogeneic transplant with recurrent disease",
+      "E12: Patients with comorbid conditions that would contraindicate the use of vincristine, doxorubicin, dexamethasone, thalidomide, or zoledronate. | evidence: hemodialysis for ESRD"
+     ]
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT01080690",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: acute right side abdominal pain | evidence: diffuse abdominal discomfort"
+     ]
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT04387370",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03380793",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 12,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03173222",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01278212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 26,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT00103181",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 26,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01766297",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 26,
+     "downgraded": 0,
+     "fails": [
+      "I3: Must be > = 50 years of age. | evidence: 42 year-old"
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT03841266",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT01177436",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I2: Patients not in state of emergency | evidence: presenting to the Emergency Department",
+      "E3: Patients in state of emergency | evidence: presenting to the Emergency Department"
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03194737",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 25,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT00416325",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 25,
+     "open": 20,
+     "downgraded": 0,
+     "fails": [
+      "I4: PSA > 2.0 ng/mL for patients 35 to 49 years of age | evidence: 63-year-old man"
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03645785",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: Healthy adult subjects | evidence: history of acute urinary retention in the past 2 days"
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00540189",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00854815",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02752971",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: aged 18 and 65 | evidence: 17-year-old boy"
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02189668",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 8,
+     "downgraded": 0,
+     "fails": [
+      "I2: Abdominal pain </= 48hours prior to receiving antibiotics | evidence: pain in the right lower quadrant of his abdomen that started four days ago",
+      "E2: Pain > 48 hours prior to first antibiotic dose | evidence: pain in the right lower quadrant of his abdomen that started four days ago"
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT02786433",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 10,
+     "open": 8,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT04045080",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 14,
+     "open": 12,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00148512",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 9,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "I1: Male or female patient with idiopathic Parkinson Disease (PD) diagnosed for at least 2 years. | evidence: recently diagnosed with Parkinson's disease"
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00199407",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 14,
+     "downgraded": 1,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02045771",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT03452384",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT01571453",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 6,
+     "open": 4,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02176408",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 9,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT00094055",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 2,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01811212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 28,
+     "downgraded": 0,
+     "fails": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01311089",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients with papillary thyroid carcinoma who underwent thyroidectomy | evidence: unable to perform thyroidectomy",
+      "E2: Previous neck or anterior chest operation history | evidence: s/p neck mass resection"
+     ]
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT02814032",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed papillary thyroid carcinoma. | evidence: s/p neck mass resection",
+      "I2: Undergo thyroidectomy according to the China thyroid association guidelines forthe Management of thyroid nodule and thyroid cancer. | evidence: unable to perform thyroidectomy",
+      "E3: Whole neck irradiation or surgery. | evidence: s/p XRT to neck"
+     ]
+    }
+   ],
+   "C": [
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT01809808",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 10,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)?",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days?",
+      "Is the patient currently receiving subcutaneous insulin therapy?"
+     ],
+     "answers": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)? -> The patient's most recent serum IGF-1 level is 4.5 ULN adjusted by sex and age, which is above the upper limit of normal.",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days? -> No, after his surgery he takes only vitamin D and multivitamins.",
+      "Is the patient currently receiving subcutaneous insulin therapy? -> No, after his surgery he takes only vitamin D and multivitamins."
+     ]
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00461240",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 9,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)?",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days?",
+      "Is the patient currently receiving subcutaneous insulin therapy?"
+     ],
+     "answers": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)? -> The patient's most recent serum IGF-1 level is 4.5 ULN adjusted by sex and age, which is above the upper limit of normal.",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days? -> No, after his surgery he takes only vitamin D and multivitamins.",
+      "Is the patient currently receiving subcutaneous insulin therapy? -> No, after his surgery he takes only vitamin D and multivitamins."
+     ]
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00517491",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patient on treatment with octreotide LAR 20 mg administered every 28 days for at least 3 months prior to visit 1. | evidence: after his surgery he takes only vitamin D and multivitamins.",
+      "I2: Patient must have serum GH level \u2264 2.5 ng/mL and serum IGF-1 \u2264 1.3 ULN, 28 days after their last injection of octreotide LAR 20 mg at visit  | evidence: The patient's most recent serum IGF-1 level is 4.5 ULN",
+      "I3: Patients must have serum GH level > 2.5 ng/mL AND serum IGF-1 level > 1.3 ULN, 6 or 8 weeks after their last injection of octreotide LAR 20  | evidence: after his surgery he takes only vitamin D and multivitamins."
+     ],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)?",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days?",
+      "Is the patient currently receiving subcutaneous insulin therapy?"
+     ],
+     "answers": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)? -> The patient's most recent serum IGF-1 level is 4.5 ULN adjusted by sex and age, which is above the upper limit of normal.",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days? -> No, after his surgery he takes only vitamin D and multivitamins.",
+      "Is the patient currently receiving subcutaneous insulin therapy? -> No, after his surgery he takes only vitamin D and multivitamins."
+     ]
+    },
+    {
+     "patient_id": "trec-202156",
+     "nct_id": "NCT00128232",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed or previously untreated acromegalic patients | evidence: underwent transsphenoidal surgery 4 months ago"
+     ],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)?",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days?",
+      "Is the patient currently receiving subcutaneous insulin therapy?"
+     ],
+     "answers": [
+      "What is the patient's most recent serum IGF-1 level (and is it above the upper limit of normal)? -> The patient's most recent serum IGF-1 level is 4.5 ULN adjusted by sex and age, which is above the upper limit of normal.",
+      "Is the patient currently receiving treatment with octreotide LAR 20 mg every 28 days? -> No, after his surgery he takes only vitamin D and multivitamins.",
+      "Is the patient currently receiving subcutaneous insulin therapy? -> No, after his surgery he takes only vitamin D and multivitamins."
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04846296",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 6,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [
+      "I2: Cobb angle 10-40 degrees | evidence: 45 degree"
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "What is the patient's most recent Cobb angle measurement?",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery?",
+      "Has the patient undergone conservative treatment for scoliosis, such as wearing a back brace (and for how long)?"
+     ],
+     "answers": [
+      "What is the patient's most recent Cobb angle measurement? -> The patient's scoliotic curve is measured as 45 degree.",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery? -> The patient is a candidate for scoliosis surgery according to perioperative MEP monitoring."
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04423146",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "What is the patient's most recent Cobb angle measurement?",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery?",
+      "Has the patient undergone conservative treatment for scoliosis, such as wearing a back brace (and for how long)?"
+     ],
+     "answers": [
+      "What is the patient's most recent Cobb angle measurement? -> The patient's scoliotic curve is measured as 45 degree.",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery? -> The patient is a candidate for scoliosis surgery according to perioperative MEP monitoring."
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT01645111",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 5,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I1: Spinal fusion for neuromuscular scoliosis. | evidence: no other medical condition",
+      "E3: Non-neuromuscular causes of scoliosis | evidence: no other medical condition"
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "What is the patient's most recent Cobb angle measurement?",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery?",
+      "Has the patient undergone conservative treatment for scoliosis, such as wearing a back brace (and for how long)?"
+     ],
+     "answers": [
+      "What is the patient's most recent Cobb angle measurement? -> The patient's scoliotic curve is measured as 45 degree.",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery? -> The patient is a candidate for scoliosis surgery according to perioperative MEP monitoring."
+     ]
+    },
+    {
+     "patient_id": "trec-202144",
+     "nct_id": "NCT04568759",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "E2: patients who are planned for surgery | evidence: The patient is a candidate for scoliosis surgery according to perioperative MEP monitoring."
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "What is the patient's most recent Cobb angle measurement?",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery?",
+      "Has the patient undergone conservative treatment for scoliosis, such as wearing a back brace (and for how long)?"
+     ],
+     "answers": [
+      "What is the patient's most recent Cobb angle measurement? -> The patient's scoliotic curve is measured as 45 degree.",
+      "Is the patient currently scheduled or recommended to undergo scoliosis surgery? -> The patient is a candidate for scoliosis surgery according to perioperative MEP monitoring."
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01444001",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 25,
+     "open": 16,
+     "downgraded": 0,
+     "fails": [
+      "E9: Any vaccination in the 30 days preceding the first trial vaccination | evidence: flu shot in early October"
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "Is the patient currently pregnant or breastfeeding?",
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)?",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)?"
+     ],
+     "answers": [
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)? -> The record states that her menstrual cycle is irregular.",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)? -> The record states she has no underlying disease and is not on any medications."
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT01416571",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 26,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I6: Female subjects of non-childbearing potential may be enrolled in the study. | evidence: her menstrual cycle is irregular"
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "Is the patient currently pregnant or breastfeeding?",
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)?",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)?"
+     ],
+     "answers": [
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)? -> The record states that her menstrual cycle is irregular.",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)? -> The record states she has no underlying disease and is not on any medications."
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT02539706",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [
+      "I3: Regular menstrual cycle | evidence: menstrual cycle is irregular",
+      "E1: Irregular menstrual cycles | evidence: menstrual cycle is irregular"
+     ],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "Is the patient currently pregnant or breastfeeding?",
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)?",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)?"
+     ],
+     "answers": [
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)? -> The record states that her menstrual cycle is irregular.",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)? -> The record states she has no underlying disease and is not on any medications."
+     ]
+    },
+    {
+     "patient_id": "trec-202133",
+     "nct_id": "NCT00745901",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 26,
+     "open": 18,
+     "downgraded": 1,
+     "fails": [],
+     "questions": 3,
+     "answered": 2,
+     "asked": [
+      "Is the patient currently pregnant or breastfeeding?",
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)?",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)?"
+     ],
+     "answers": [
+      "Is the patient pre-menopausal with regular menstrual cycles (typically occurring every 26 to 35 days)? -> The record states that her menstrual cycle is irregular.",
+      "Does the patient have a history of bleeding or coagulation disorders, or is she currently taking anticoagulants (such as warfarin or heparin)? -> The record states she has no underlying disease and is not on any medications."
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT03832283",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Is the patient currently taking any antidepressant medications?",
+      "Does the patient have active suicidal ideation, or a history of suicide attempts within the last 6 months?",
+      "Has the patient ever been diagnosed with bipolar disorder?"
+     ],
+     "answers": [
+      "Is the patient currently taking any antidepressant medications? -> Yes, the patient has been on anti-depressants for the past 6 months."
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01832805",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: antidepressant-free unipolar depression | evidence: the patient has been on anti-depressants for the past 6 months."
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Is the patient currently taking any antidepressant medications?",
+      "Does the patient have active suicidal ideation, or a history of suicide attempts within the last 6 months?",
+      "Has the patient ever been diagnosed with bipolar disorder?"
+     ],
+     "answers": [
+      "Is the patient currently taking any antidepressant medications? -> Yes, the patient has been on anti-depressants for the past 6 months."
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT00844194",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "E1: Have already a diagnosis of Depression and are currently treated with an antidepressant medication for depression, when entering the study. | evidence: the patient has been on anti-depressants for the past 6 months."
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Is the patient currently taking any antidepressant medications?",
+      "Does the patient have active suicidal ideation, or a history of suicide attempts within the last 6 months?",
+      "Has the patient ever been diagnosed with bipolar disorder?"
+     ],
+     "answers": [
+      "Is the patient currently taking any antidepressant medications? -> Yes, the patient has been on anti-depressants for the past 6 months."
+     ]
+    },
+    {
+     "patient_id": "trec-202170",
+     "nct_id": "NCT01550913",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 13,
+     "open": 11,
+     "downgraded": 3,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Is the patient currently taking any antidepressant medications?",
+      "Does the patient have active suicidal ideation, or a history of suicide attempts within the last 6 months?",
+      "Has the patient ever been diagnosed with bipolar disorder?"
+     ],
+     "answers": [
+      "Is the patient currently taking any antidepressant medications? -> Yes, the patient has been on anti-depressants for the past 6 months."
+     ]
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT02805296",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "What was the infant's birth weight?",
+      "Does the infant have hemolytic disease, maternal-fetal blood type incompatibility, or G6PD deficiency?",
+      "Does the patient live in the Alberta Capital Health region (Alberta, Canada)?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT00735319",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 7,
+     "open": 6,
+     "downgraded": 1,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "What was the infant's birth weight?",
+      "Does the infant have hemolytic disease, maternal-fetal blood type incompatibility, or G6PD deficiency?",
+      "Does the patient live in the Alberta Capital Health region (Alberta, Canada)?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT01886898",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 14,
+     "open": 10,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "What was the infant's birth weight?",
+      "Does the infant have hemolytic disease, maternal-fetal blood type incompatibility, or G6PD deficiency?",
+      "Does the patient live in the Alberta Capital Health region (Alberta, Canada)?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202139",
+     "nct_id": "NCT03876678",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 14,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "What was the infant's birth weight?",
+      "Does the infant have hemolytic disease, maternal-fetal blood type incompatibility, or G6PD deficiency?",
+      "Does the patient live in the Alberta Capital Health region (Alberta, Canada)?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00431626",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 10,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient currently scheduled to undergo a transurethral prostate procedure, such as a TURP, Laser TURP, or TUIP?",
+      "Does the patient have an active urinary tract infection (UTI), or a history of UTIs or bacterial prostatitis within the past year?",
+      "What are the patient's most recent serum creatinine and AST (aspartate aminotransferase) levels?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT03632772",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 9,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient currently scheduled to undergo a transurethral prostate procedure, such as a TURP, Laser TURP, or TUIP?",
+      "Does the patient have an active urinary tract infection (UTI), or a history of UTIs or bacterial prostatitis within the past year?",
+      "What are the patient's most recent serum creatinine and AST (aspartate aminotransferase) levels?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT02822924",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 26,
+     "open": 11,
+     "downgraded": 0,
+     "fails": [
+      "I2: Suffered from lower urinary tract symptoms with International Prostate Symptom Score (IPSS) \u226513, despite medical treatment with alpha-blocke | evidence: only using Vit D 1000 units daily."
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient currently scheduled to undergo a transurethral prostate procedure, such as a TURP, Laser TURP, or TUIP?",
+      "Does the patient have an active urinary tract infection (UTI), or a history of UTIs or bacterial prostatitis within the past year?",
+      "What are the patient's most recent serum creatinine and AST (aspartate aminotransferase) levels?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202124",
+     "nct_id": "NCT00408954",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I3: Qmax 5 to 15 ml/sec with a voided volume of \u2265150 ml | evidence: 10 mL/sec of maximum flow rate when urine volume was 130 mL"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient currently scheduled to undergo a transurethral prostate procedure, such as a TURP, Laser TURP, or TUIP?",
+      "Does the patient have an active urinary tract infection (UTI), or a history of UTIs or bacterial prostatitis within the past year?",
+      "What are the patient's most recent serum creatinine and AST (aspartate aminotransferase) levels?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT01624220",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 12,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "E5: STAGE 2: Prior irradiation of the spine site and level to be treated | evidence: unresectable anaplastic astrocytoma s/p radiation"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient planned to undergo an elective surgery or biopsy to obtain or remove tumor tissue?",
+      "What is the patient's current ECOG performance status?",
+      "Does the patient have known active brain metastases, and if so, are they considered stable after treatment?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03561207",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 12,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient planned to undergo an elective surgery or biopsy to obtain or remove tumor tissue?",
+      "What is the patient's current ECOG performance status?",
+      "Does the patient have known active brain metastases, and if so, are they considered stable after treatment?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT00006355",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I2: Histologically proven, newly diagnosed, supratentorial, grade IV astrocytoma (glioblastoma multiforme) | evidence: anaplastic astrocytoma of the spine"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient planned to undergo an elective surgery or biopsy to obtain or remove tumor tissue?",
+      "What is the patient's current ECOG performance status?",
+      "Does the patient have known active brain metastases, and if so, are they considered stable after treatment?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-20211",
+     "nct_id": "NCT03843814",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 20,
+     "open": 8,
+     "downgraded": 0,
+     "fails": [
+      "I3: Glioblastoma | evidence: anaplastic astrocytoma",
+      "I6: Anaplastic Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I7: Gliosarcoma | evidence: anaplastic astrocytoma",
+      "I8: Mixture of any of the above histologies Low Grade Histologies | evidence: anaplastic astrocytoma",
+      "I9: Astrocytoma | evidence: anaplastic astrocytoma",
+      "I10: Grade II or low grade glioma | evidence: anaplastic astrocytoma",
+      "I11: Oligodendroglioma | evidence: anaplastic astrocytoma",
+      "I12: Mixtures of the above histologies | evidence: anaplastic astrocytoma"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Is the patient planned to undergo an elective surgery or biopsy to obtain or remove tumor tissue?",
+      "What is the patient's current ECOG performance status?",
+      "Does the patient have known active brain metastases, and if so, are they considered stable after treatment?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01998971",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 14,
+     "open": 11,
+     "downgraded": 0,
+     "fails": [
+      "E9: Clinically significant cardiac disease | evidence: systemic amyloidosis (involvement of lungs, tongue, bladder, heart)"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient previously been treated with daratumumab or any other anti-CD38 monoclonal antibody therapy?",
+      "What is the patient's current ECOG performance status score?",
+      "Does the patient have a history of chronic obstructive pulmonary disease (COPD), persistent asthma, or asthma within the past 5 years?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT01985126",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 11,
+     "open": 10,
+     "downgraded": 2,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient previously been treated with daratumumab or any other anti-CD38 monoclonal antibody therapy?",
+      "What is the patient's current ECOG performance status score?",
+      "Does the patient have a history of chronic obstructive pulmonary disease (COPD), persistent asthma, or asthma within the past 5 years?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00054158",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "I2: Newly diagnosed stage I, II, or III multiple myeloma (MM) | evidence: recurrent disease",
+      "I3: No refractory or relapsed MM | evidence: recurrent disease"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient previously been treated with daratumumab or any other anti-CD38 monoclonal antibody therapy?",
+      "What is the patient's current ECOG performance status score?",
+      "Does the patient have a history of chronic obstructive pulmonary disease (COPD), persistent asthma, or asthma within the past 5 years?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202117",
+     "nct_id": "NCT00215943",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 22,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients must have newly diagnosed MM confirmed by the presence of bone marrow plasmacytosis with > 10 percent plasma cells, sheets of plasm | evidence: multiple myeloma, s/p allogeneic transplant with recurrent disease",
+      "E5: Prior treatment for multiple myeloma | evidence: s/p allogeneic transplant with recurrent disease",
+      "E12: Patients with comorbid conditions that would contraindicate the use of vincristine, doxorubicin, dexamethasone, thalidomide, or zoledronate. | evidence: hemodialysis for ESRD"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient previously been treated with daratumumab or any other anti-CD38 monoclonal antibody therapy?",
+      "What is the patient's current ECOG performance status score?",
+      "Does the patient have a history of chronic obstructive pulmonary disease (COPD), persistent asthma, or asthma within the past 5 years?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT01080690",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: acute right side abdominal pain | evidence: diffuse abdominal discomfort"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Does the patient have a diagnosed or suspected case of acute appendicitis?",
+      "Does the patient have a diagnosed or suspected case of acute pancreatitis?",
+      "Is the patient scheduled to undergo laparoscopic (minimally invasive) surgery?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT04387370",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 6,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Does the patient have a diagnosed or suspected case of acute appendicitis?",
+      "Does the patient have a diagnosed or suspected case of acute pancreatitis?",
+      "Is the patient scheduled to undergo laparoscopic (minimally invasive) surgery?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03380793",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 15,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Does the patient have a diagnosed or suspected case of acute appendicitis?",
+      "Does the patient have a diagnosed or suspected case of acute pancreatitis?",
+      "Is the patient scheduled to undergo laparoscopic (minimally invasive) surgery?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202122",
+     "nct_id": "NCT03173222",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Does the patient have a diagnosed or suspected case of acute appendicitis?",
+      "Does the patient have a diagnosed or suspected case of acute pancreatitis?",
+      "Is the patient scheduled to undergo laparoscopic (minimally invasive) surgery?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01278212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 23,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)?",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery?",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses?"
+     ],
+     "answers": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)? -> Yes, a core biopsy was performed and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery? -> Yes, a lumpectomy was performed on the patient.",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses? -> The tumor is HER2-positive and ER/PR negative."
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT00103181",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 21,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)?",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery?",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses?"
+     ],
+     "answers": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)? -> Yes, a core biopsy was performed and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery? -> Yes, a lumpectomy was performed on the patient.",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses? -> The tumor is HER2-positive and ER/PR negative."
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT01766297",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 30,
+     "open": 26,
+     "downgraded": 0,
+     "fails": [
+      "I3: Must be > = 50 years of age. | evidence: 42 year-old"
+     ],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)?",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery?",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses?"
+     ],
+     "answers": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)? -> Yes, a core biopsy was performed and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery? -> Yes, a lumpectomy was performed on the patient.",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses? -> The tumor is HER2-positive and ER/PR negative."
+     ]
+    },
+    {
+     "patient_id": "trec-202125",
+     "nct_id": "NCT03841266",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "I3: hormone receptor positive \uff08ER+/PR+,ER+/PR-,ER-/PR+\uff09 | evidence: ER/PR negative",
+      "I4: HER2 negative\uff08IHC 0 or +\uff0c FISH negative\uff09 | evidence: HER2-positive"
+     ],
+     "questions": 3,
+     "answered": 3,
+     "asked": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)?",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery?",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses?"
+     ],
+     "answers": [
+      "Has a biopsy been performed on the breast abnormality, and if so, what was the pathology result (e.g., DCIS, invasive carcinoma, or benign)? -> Yes, a core biopsy was performed and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.",
+      "Has the patient undergone surgical treatment for this abnormality, such as a lumpectomy or breast-conserving surgery? -> Yes, a lumpectomy was performed on the patient.",
+      "What are the tumor's estrogen receptor (ER), progesterone receptor (PR), and HER2 statuses? -> The tumor is HER2-positive and ER/PR negative."
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT01177436",
+     "gold": "eligible",
+     "status": "ineligible",
+     "correct": false,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I2: Patients not in state of emergency | evidence: presenting to the Emergency Department",
+      "E3: Patients in state of emergency | evidence: presenting to the Emergency Department"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Has the patient had at least one failed trial without catheter (TWOC) while taking an alpha-blocker?",
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known?",
+      "Has the patient ever had surgery on the pelvis or any prior surgical procedure for BPH?"
+     ],
+     "answers": [
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known? -> The patient's prostate volume on ultrasound is 63 mL."
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03194737",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 23,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Has the patient had at least one failed trial without catheter (TWOC) while taking an alpha-blocker?",
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known?",
+      "Has the patient ever had surgery on the pelvis or any prior surgical procedure for BPH?"
+     ],
+     "answers": [
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known? -> The patient's prostate volume on ultrasound is 63 mL."
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT00416325",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 25,
+     "open": 20,
+     "downgraded": 0,
+     "fails": [
+      "I4: PSA > 2.0 ng/mL for patients 35 to 49 years of age | evidence: 63-year-old man"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Has the patient had at least one failed trial without catheter (TWOC) while taking an alpha-blocker?",
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known?",
+      "Has the patient ever had surgery on the pelvis or any prior surgical procedure for BPH?"
+     ],
+     "answers": [
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known? -> The patient's prostate volume on ultrasound is 63 mL."
+     ]
+    },
+    {
+     "patient_id": "trec-202160",
+     "nct_id": "NCT03645785",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 4,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [
+      "I1: Healthy adult subjects | evidence: history of acute urinary retention in the past 2 days"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Has the patient had at least one failed trial without catheter (TWOC) while taking an alpha-blocker?",
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known?",
+      "Has the patient ever had surgery on the pelvis or any prior surgical procedure for BPH?"
+     ],
+     "answers": [
+      "What is the patient's prostate volume (in cc or mL) on ultrasound, if known? -> The patient's prostate volume on ultrasound is 63 mL."
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00540189",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 1,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)?",
+      "Does the patient have any condition or treatment causing immunocompromise?",
+      "Does the patient have any significant chronic comorbidities that would limit their ability to recover normally from an appendectomy?"
+     ],
+     "answers": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)? -> Yes, a CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis."
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT00854815",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)?",
+      "Does the patient have any condition or treatment causing immunocompromise?",
+      "Does the patient have any significant chronic comorbidities that would limit their ability to recover normally from an appendectomy?"
+     ],
+     "answers": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)? -> Yes, a CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis."
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02752971",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 5,
+     "downgraded": 0,
+     "fails": [
+      "I2: aged 18 and 65 | evidence: 17-year-old boy"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)?",
+      "Does the patient have any condition or treatment causing immunocompromise?",
+      "Does the patient have any significant chronic comorbidities that would limit their ability to recover normally from an appendectomy?"
+     ],
+     "answers": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)? -> Yes, a CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis."
+     ]
+    },
+    {
+     "patient_id": "trec-202158",
+     "nct_id": "NCT02189668",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 12,
+     "open": 8,
+     "downgraded": 0,
+     "fails": [
+      "I2: Abdominal pain </= 48hours prior to receiving antibiotics | evidence: pain in the right lower quadrant of his abdomen that started four days ago",
+      "E2: Pain > 48 hours prior to first antibiotic dose | evidence: pain in the right lower quadrant of his abdomen that started four days ago"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)?",
+      "Does the patient have any condition or treatment causing immunocompromise?",
+      "Does the patient have any significant chronic comorbidities that would limit their ability to recover normally from an appendectomy?"
+     ],
+     "answers": [
+      "Does the patient have a diagnosis or surgical/imaging findings of a perforated appendix (such as a hole in the appendix or an abdominal fecalith)? -> Yes, a CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis."
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT02786433",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "What is the patient's current Hoehn and Yahr stage?",
+      "What is the patient's most recent Mini-Mental State Examination (MMSE) score?",
+      "Has the patient ever undergone neurosurgery (such as deep brain stimulation) for Parkinson's disease?"
+     ],
+     "answers": [
+      "What is the patient's current Hoehn and Yahr stage? -> His disease is ranked as Hoehn-Yahr Stage I."
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT04045080",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 14,
+     "open": 11,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "What is the patient's current Hoehn and Yahr stage?",
+      "What is the patient's most recent Mini-Mental State Examination (MMSE) score?",
+      "Has the patient ever undergone neurosurgery (such as deep brain stimulation) for Parkinson's disease?"
+     ],
+     "answers": [
+      "What is the patient's current Hoehn and Yahr stage? -> His disease is ranked as Hoehn-Yahr Stage I."
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00148512",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 9,
+     "open": 6,
+     "downgraded": 0,
+     "fails": [
+      "I1: Male or female patient with idiopathic Parkinson Disease (PD) diagnosed for at least 2 years. | evidence: recently diagnosed with Parkinson's disease"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "What is the patient's current Hoehn and Yahr stage?",
+      "What is the patient's most recent Mini-Mental State Examination (MMSE) score?",
+      "Has the patient ever undergone neurosurgery (such as deep brain stimulation) for Parkinson's disease?"
+     ],
+     "answers": [
+      "What is the patient's current Hoehn and Yahr stage? -> His disease is ranked as Hoehn-Yahr Stage I."
+     ]
+    },
+    {
+     "patient_id": "trec-202175",
+     "nct_id": "NCT00199407",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 15,
+     "open": 12,
+     "downgraded": 0,
+     "fails": [
+      "I2: PD stages 2-4 in the OFF state for Modified Hoehn and Yahr Scale. | evidence: Hoehn-Yahr Stage I"
+     ],
+     "questions": 3,
+     "answered": 1,
+     "asked": [
+      "What is the patient's current Hoehn and Yahr stage?",
+      "What is the patient's most recent Mini-Mental State Examination (MMSE) score?",
+      "Has the patient ever undergone neurosurgery (such as deep brain stimulation) for Parkinson's disease?"
+     ],
+     "answers": [
+      "What is the patient's current Hoehn and Yahr stage? -> His disease is ranked as Hoehn-Yahr Stage I."
+     ]
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02045771",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 5,
+     "open": 3,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient been clinically diagnosed with Major Depressive Disorder (MDD) or Persistent Depressive Disorder?",
+      "Does the patient have a history of schizophrenia, bipolar disorder, psychosis, eating disorders, or substance/alcohol dependence?",
+      "Is the patient proficient in written and spoken English?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT03452384",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient been clinically diagnosed with Major Depressive Disorder (MDD) or Persistent Depressive Disorder?",
+      "Does the patient have a history of schizophrenia, bipolar disorder, psychosis, eating disorders, or substance/alcohol dependence?",
+      "Is the patient proficient in written and spoken English?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT01571453",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 6,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient been clinically diagnosed with Major Depressive Disorder (MDD) or Persistent Depressive Disorder?",
+      "Does the patient have a history of schizophrenia, bipolar disorder, psychosis, eating disorders, or substance/alcohol dependence?",
+      "Is the patient proficient in written and spoken English?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202134",
+     "nct_id": "NCT02176408",
+     "gold": "excluded",
+     "status": "possible",
+     "correct": false,
+     "criteria": 10,
+     "open": 9,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient been clinically diagnosed with Major Depressive Disorder (MDD) or Persistent Depressive Disorder?",
+      "Does the patient have a history of schizophrenia, bipolar disorder, psychosis, eating disorders, or substance/alcohol dependence?",
+      "Is the patient proficient in written and spoken English?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT00094055",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 4,
+     "open": 2,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient had any history of hemoptysis (coughing up blood)?",
+      "Is there radiographic or clinical evidence of tumor invasion or encasement of major blood vessels?",
+      "What is the patient's current ECOG performance status?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01811212",
+     "gold": "eligible",
+     "status": "possible",
+     "correct": true,
+     "criteria": 30,
+     "open": 28,
+     "downgraded": 0,
+     "fails": [],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient had any history of hemoptysis (coughing up blood)?",
+      "Is there radiographic or clinical evidence of tumor invasion or encasement of major blood vessels?",
+      "What is the patient's current ECOG performance status?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT01311089",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 8,
+     "open": 4,
+     "downgraded": 0,
+     "fails": [
+      "I1: Patients with papillary thyroid carcinoma who underwent thyroidectomy | evidence: unable to perform thyroidectomy",
+      "E2: Previous neck or anterior chest operation history | evidence: s/p neck mass resection"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient had any history of hemoptysis (coughing up blood)?",
+      "Is there radiographic or clinical evidence of tumor invasion or encasement of major blood vessels?",
+      "What is the patient's current ECOG performance status?"
+     ],
+     "answers": []
+    },
+    {
+     "patient_id": "trec-202111",
+     "nct_id": "NCT02814032",
+     "gold": "excluded",
+     "status": "ineligible",
+     "correct": true,
+     "criteria": 10,
+     "open": 7,
+     "downgraded": 0,
+     "fails": [
+      "I1: Newly diagnosed papillary thyroid carcinoma. | evidence: s/p neck mass resection",
+      "I2: Undergo thyroidectomy according to the China thyroid association guidelines forthe Management of thyroid nodule and thyroid cancer. | evidence: unable to perform thyroidectomy",
+      "E3: Whole neck irradiation or surgery. | evidence: s/p XRT to neck"
+     ],
+     "questions": 3,
+     "answered": 0,
+     "asked": [
+      "Has the patient had any history of hemoptysis (coughing up blood)?",
+      "Is there radiographic or clinical evidence of tumor invasion or encasement of major blood vessels?",
+      "What is the patient's current ECOG performance status?"
+     ],
+     "answers": []
+    }
+   ]
+  }
+ ]
+}
