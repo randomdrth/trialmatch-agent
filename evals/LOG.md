@@ -293,3 +293,13 @@ of diabetes": HbA1c 8.4%), and the Checker kept that fail. One quote was repaire
 
 This is the configuration that ships: dynamic effort v2 (stricter classifier), Checker with code-checked
 reasons, one quote-repair round, one retry for failed trials.
+
+## Live check on Cloud Run (2026-12-08)
+
+All three README grader tasks passed on the deployed app (diabetes screening 57 s; refine 24 s with 2 verdicts
+changed; advice request refused; identifiers removed, then a breast cancer screening in 46 s). ClinicalTrials.gov
+was reachable from Cloud Run, so the snapshot fallback was not needed.
+
+One Checker error surfaced: it overturned a fail on ">5 years after prior radiotherapy" as "timing cannot be
+checked", although the Matcher's quote gave the date ("radiation finished in March 2026"). Code now refuses a
+timing overturn when the quote itself contains a date (`aggregate.overturn_problem`, test added).

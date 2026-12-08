@@ -97,6 +97,8 @@ _STOP = {"with", "have", "has", "that", "this", "from", "which", "their", "patie
          "than", "more", "less", "must", "will", "been", "being", "any", "within", "following", "including"}
 _TIMING = re.compile(r"\b(?:within|prior|before|after|since|preceding|following|past|last|recent|recently|"
                      r"days?|weeks?|months?|years?|hours?)\b", re.I)
+_DATED = re.compile(r"\b(?:19|20)\d{2}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|"
+                    r"\b\d+\s*(?:days?|weeks?|months?|years?)\s+ago\b|\b(?:last|this)\s+(?:week|month|year)\b", re.I)
 _PERMISSIVE = re.compile(r"\b(?:may|allowed|permitted|can be|acceptable|is eligible|are eligible)\b", re.I)
 _PROCEDURE = re.compile(r"\b(?:consent|willing|willingness|able to|ability to|comply|compliance|procedures?|"
                         r"follow-up|visits?|sign|signed|agree)\b", re.I)
@@ -118,6 +120,8 @@ def overturn_problem(c: CriterionResult, reason: str, trial: Trial | None) -> st
     """Why code refuses the Checker's overturn, or None if the reason fits the criterion text."""
     if reason == "timing cannot be checked" and not _TIMING.search(c.text):
         return "the criterion has no time window"
+    if reason == "timing cannot be checked" and _DATED.search(c.evidence):
+        return "the quote gives a date, so the timing can be checked"
     if reason == "permissive line" and not _PERMISSIVE.search(c.text):
         return "the criterion does not permit anything"
     if reason == "consent or procedure" and not _PROCEDURE.search(c.text):

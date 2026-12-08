@@ -167,6 +167,7 @@ const MARK = {
   "not enough information": ["o", "?", "Open"], "not applicable": ["n", "–", "Doesn't apply"],
 };
 const $ = (id) => document.getElementById(id);
+const miles = (m) => { const n = Math.max(1, Math.round(m)); return `${n} mile${n === 1 ? "" : "s"}`; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 let screening = null, previous = null, busy = false;
 
@@ -224,6 +225,8 @@ function handle(ev) {
     if (s === "match" && st === "start") placeholders(ev.trials);
     if (s === "questions" && st === "start") setStatus("Writing follow-up questions");
     if (s === "refine" && st === "start") setStatus(`Re-checking ${ev.rechecking} trial${ev.rechecking === 1 ? "" : "s"} with your answers`);
+  } else if (ev.type === "redacted") {   // say it right away, not only when the screening ends
+    $("patient-notices").innerHTML = `<p class="notice">Removed before screening: ${esc(ev.removed.join(", "))}.</p>`;
   } else if (ev.type === "trial") {
     const box = document.querySelector(`[data-pending="${ev.nct_id}"] .verdict`);
     if (box) { const [cls, label] = STATUS[ev.status] || STATUS["not checked"]; box.className = "verdict " + cls; box.textContent = label; }
@@ -319,7 +322,7 @@ function card(r) {
       <i class="o" style="width:${100 * n.o / total}%"></i><i class="n" style="width:${100 * n.n / total}%"></i></div>
     <div class="barkey"><span>${n.m} met</span><span>${n.f} failed</span><span>${n.o} open</span><span>${n.n} don't apply</span></div>` : ""}
     <div class="meta">
-      ${t.locations.length ? `<p>${t.nearest_miles != null ? `Nearest site about ${Math.max(1, Math.round(t.nearest_miles))} miles away. ` : ""}Sites: ${t.locations.map(esc).join("; ")}</p>` : ""}
+      ${t.locations.length ? `<p>${t.nearest_miles != null ? `Nearest site about ${miles(t.nearest_miles)} away. ` : ""}Sites: ${t.locations.map(esc).join("; ")}</p>` : ""}
       ${t.contact ? `<p>Study contact: ${esc(t.contact)}</p>` : ""}
       ${t.criteria_dropped ? `<p>${t.criteria_dropped} more criteria on the trial page were not checked.</p>` : ""}
       ${r.effort ? `<p>${r.effort === "default" ? "Checked at the model's default reasoning effort" : `Checked at ${esc(r.effort)} reasoning effort`} (${esc(r.effort_reason)}).${r.repaired ? ` ${r.repaired} mark${r.repaired === 1 ? " was" : "s were"} kept after a quote repair.` : ""}${r.reviewed ? ` The Checker reviewed ${r.reviewed} failed criteri${r.reviewed === 1 ? "on" : "a"} and overturned ${r.overturned}.` : ""}</p>` : ""}
@@ -341,7 +344,7 @@ function shortlistText(s) {
     lines.push(`   Status: ${STATUS[r.status][1]}${r.open_count ? `, ${r.open_count} criteria still open` : ""}`);
     const open = r.criteria.filter((c) => c.label === "not enough information").map((c) => c.missing_info || c.text);
     if (open.length) lines.push(`   To confirm: ${[...new Set(open)].slice(0, 6).join("; ")}${open.length > 6 ? "; and more" : ""}`);
-    if (t.locations.length) lines.push(`   Sites: ${t.locations.join("; ")}${t.nearest_miles != null ? ` (nearest about ${Math.max(1, Math.round(t.nearest_miles))} miles)` : ""}`);
+    if (t.locations.length) lines.push(`   Sites: ${t.locations.join("; ")}${t.nearest_miles != null ? ` (nearest about ${miles(t.nearest_miles)})` : ""}`);
     if (t.contact) lines.push(`   Contact: ${t.contact}`);
     lines.push("");
   });
