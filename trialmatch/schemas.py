@@ -99,10 +99,16 @@ class QuestionSet(BaseModel):
     questions: list[FollowUpQuestion] = Field(description="At most 3, most impactful first.")
 
 
+OverturnReason = Literal["timing cannot be checked", "permissive line", "condition being studied",
+                         "consent or procedure", "polarity misread", "quote does not show it", ""]
+
+
 class CriterionReview(BaseModel):
     criterion_id: str = Field(description="The id of a failing criterion you were given.")
     keep: bool = Field(description="true if the quoted evidence clearly shows the patient fails this "
                                    "criterion; false to overturn.")
+    reason_type: OverturnReason = Field(default="", description="When keep is false, which of the allowed reasons applies. "
+                                                    "'' when keep is true.")
     new_label: Literal["not enough information", "not applicable", ""] = Field(
         description="When keep is false: 'not enough information' if the profile does not settle it, "
                     "'not applicable' if the criterion cannot apply. '' when keep is true.")

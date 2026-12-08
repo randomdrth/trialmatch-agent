@@ -231,3 +231,65 @@ output 19% (674k to 546k).
 
 Verdict: v2 keeps accuracy within noise and cuts a fifth of output tokens. It stays on. What v1 to v2
 taught: the cost lever is lowering effort where the task is simple, not raising it where the task is hard.
+
+## Changes for run 9 (2026-12-07)
+
+Four fixes, each aimed at an error type the runs above exposed:
+
+1. Retry failed trials. Runs 7 and 8 lost 10-11 trials per repeat to failed model calls under load. A trial
+   whose Matcher fails (an API error after the SDK's own retries, or no usable answer) is now retried once if
+   at least 25 s of the match budget is left. The eval now goes through the app's own `_match_all`, so it
+   measures the same retry path users get, and reports "not checked" for every repeat.
+2. Tighten the Checker. About half its overturns in run 5 moved pairs away from the gold label, and it
+   overturned all 8 fails of one long trial. Every overturn must now name one of six reasons, and code checks
+   the reason against the criterion text: "timing cannot be checked" needs a time window in the criterion,
+   "permissive line" needs permissive wording, "consent or procedure" needs consent or procedure wording,
+   "condition being studied" needs a word shared with the trial's conditions, and "quote does not show it" or
+   "polarity misread" is refused when the quote carries the criterion's own key terms. The prompt now says
+   most fails are correct.
+3. Repair missing quotes. The Matcher sometimes makes a correct decisive call with an empty or altered quote
+   (the type 2 diabetes exclusion was lost twice this way). Those labels now get one repair round: keep the
+   label with an exact quote, or downgrade it. The evidence check runs again on the answers, so a repair
+   cannot sneak in an invented quote.
+4. Stricter "simple trial" test for low effort. The v2 regex missed 587 numeric or time-bound criteria
+   ("150 µmol/l", "NYHA 3-4", "prior to visit 1"). It now also counts scales and lab names, ranges, timing
+   words and nested options. Low effort now covers 37% of eval trials (was 42%) and 14% of live trials
+   (was 17%). Per-trial time is recorded next to tokens.
+
+Projected live saving from dynamic effort: about 14% of live trials run at low effort. At run 7's per-call
+numbers (2,156 vs 944 output tokens on low trials, about 4,400 on the rest), live Matcher output falls by
+roughly 4-5%, not the 17-19% measured on TREC, because live trials have much longer criteria lists.
+
+## Run 9: the four fixes, final configuration (2026-12-07, A only, 60 pairs, 1 repeat)
+
+File: `eval-20261207-233042.json`. 245 s, 132k input / 223k output tokens. Single run to conserve credits,
+so read it against the noise floor above (identical code varies by up to about 0.03-0.07).
+
+| Metric | Run 9 | Run 7 (same policy, before fixes), mean of checked pairs |
+|---|---|---|
+| Accuracy | 0.883 | 0.840 |
+| Eligible right | 25/30 | |
+| Excluded right | 28/30 | |
+| Not checked | 0 | 11 of 60 in its third repeat |
+
+- Quote repair saved 8 decisive labels across 5 trials. 4 of those 5 pairs ended correct.
+- Checker: reviewed 54 fails and overturned none; code refused 1 attempted overturn. After tightening it
+  acts as a confirmation step on full notes. Its overturning role showed up on short notes in run 5 and
+  was not re-measured here.
+- Dynamic effort: low-effort trials averaged 896 output tokens and 25 s; model-default trials 4,212 tokens
+  and 38 s (times include waiting on the shared concurrency cap).
+
+The 7 errors, read one by one:
+- 4 are the lenient-label pairs seen in every run (Cobb angle 45 vs 10-40; on antidepressants vs
+  "antidepressant-free"; systemic amyloidosis vs an amyloidosis exclusion; prior allogeneic transplant vs
+  "previously received an allogenic stem cell transplant"). The Matcher follows the criterion text.
+- 1 Matcher error: "candidate for ... TURP" read as failing "operated for prostate cancer or BPH"
+  (trec-202160 / NCT01177436).
+- 2 excluded trials left "possible": no decisive evidence in the note.
+
+Live smoke run after the fixes (same synthetic diabetes profile): 37 s for round 1, 11 model calls. The
+trial that excludes anyone with type 2 diabetes is now ruled out with a quote ("laboratory value suggestive
+of diabetes": HbA1c 8.4%), and the Checker kept that fail. One quote was repaired.
+
+This is the configuration that ships: dynamic effort v2 (stricter classifier), Checker with code-checked
+reasons, one quote-repair round, one retry for failed trials.

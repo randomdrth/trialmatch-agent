@@ -293,6 +293,7 @@ function card(r) {
     else if (c.evidence) note = `${word}: <q>${esc(c.evidence)}</q>`;
     else note = word;
     if (c.note && c.note.startsWith("Checker overturned")) note += `<br>${esc(c.note.replace("Checker overturned", "The Checker overturned"))}`;
+    else if (c.note && c.note.startsWith("Checker overturn refused")) note += `<br>The Checker questioned this mark, but code kept it: ${esc(c.note.replace(/^Checker overturn refused by code \(/, "").replace(/\)\.$/, ""))}.`;
     else if (c.note) note += `<br>Marked open by the evidence check (${esc(c.note)}).`;
     return `<tr class="${fresh ? "fresh" : ""}"><td class="mark"><span class="box ${k}" title="${esc(word)}">${glyph}</span></td>
       <td class="cid">${esc(c.criterion_id)}</td><td>${esc(c.text)}<div class="cnote">${note}</div></td></tr>`;
@@ -316,7 +317,7 @@ function card(r) {
       ${t.locations.length ? `<p>${t.nearest_miles != null ? `Nearest site about ${Math.max(1, Math.round(t.nearest_miles))} miles away. ` : ""}Sites: ${t.locations.map(esc).join("; ")}</p>` : ""}
       ${t.contact ? `<p>Study contact: ${esc(t.contact)}</p>` : ""}
       ${t.criteria_dropped ? `<p>${t.criteria_dropped} more criteria on the trial page were not checked.</p>` : ""}
-      ${r.effort ? `<p>${r.effort === "default" ? "Checked at the model's default reasoning effort" : `Checked at ${esc(r.effort)} reasoning effort`} (${esc(r.effort_reason)}).${r.reviewed ? ` The Checker reviewed ${r.reviewed} failed criteri${r.reviewed === 1 ? "on" : "a"} and overturned ${r.overturned}.` : ""}</p>` : ""}
+      ${r.effort ? `<p>${r.effort === "default" ? "Checked at the model's default reasoning effort" : `Checked at ${esc(r.effort)} reasoning effort`} (${esc(r.effort_reason)}).${r.repaired ? ` ${r.repaired} mark${r.repaired === 1 ? " was" : "s were"} kept after a quote repair.` : ""}${r.reviewed ? ` The Checker reviewed ${r.reviewed} failed criteri${r.reviewed === 1 ? "on" : "a"} and overturned ${r.overturned}.` : ""}</p>` : ""}
     </div>
     ${r.criteria.length ? `<details class="criteria" ${change ? "open" : ""}><summary>Show all ${r.criteria.length} criteria</summary><table>${rows}</table></details>` : ""}
   </article>`;

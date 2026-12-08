@@ -50,6 +50,9 @@ class TrialResult(BaseModel):
     tokens: dict = {}         # this trial's Matcher usage: input, output, reasoning
     reviewed: int = 0         # failed criteria the Checker reviewed
     overturned: int = 0       # ... and overturned
+    rejected: int = 0         # overturns code refused (reason did not fit the criterion)
+    repaired: int = 0         # decisive labels saved by the one quote-repair round
+    seconds: float = 0.0      # Matcher time for this trial (incl. repair and review)
 
 
 def check_assessment(trial: Trial, assessment: TrialAssessment | None, profile_text: str) -> list[CriterionResult]:
@@ -89,27 +92,77 @@ def failed(criteria: list[CriterionResult]) -> list[CriterionResult]:
     return [c for c in criteria if c.label in NEGATIVE]
 
 
-def apply_review(criteria: list[CriterionResult], review: Review | None) -> tuple[int, int]:
-    """Let the Checker overturn failed criteria, and nothing else: it can turn a fail into
-    "not enough information" or "not applicable", never create a fail or a pass.
-    Returns (reviewed, overturned)."""
+_STOP = {"with", "have", "has", "that", "this", "from", "which", "their", "patients", "patient", "subjects",
+         "subject", "participants", "history", "diagnosis", "known", "current", "currently", "prior", "other",
+         "than", "more", "less", "must", "will", "been", "being", "any", "within", "following", "including"}
+_TIMING = re.compile(r"\b(?:within|prior|before|after|since|preceding|following|past|last|recent|recently|"
+                     r"days?|weeks?|months?|years?|hours?)\b", re.I)
+_PERMISSIVE = re.compile(r"\b(?:may|allowed|permitted|can be|acceptable|is eligible|are eligible)\b", re.I)
+_PROCEDURE = re.compile(r"\b(?:consent|willing|willingness|able to|ability to|comply|compliance|procedures?|"
+                        r"follow-up|visits?|sign|signed|agree)\b", re.I)
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in _STOP}
+
+
+def quote_restates(criterion: str, quote: str) -> bool:
+    """True when the quote carries the criterion's own key terms: a fail like 'Have type 2 diabetes'
+    with the quote 'type 2 diabetes' is not something "the quote does not show"."""
+    crit, q = _words(criterion), _words(quote)
+    hits = crit & q
+    return len(hits) >= 2 and len(hits) / max(len(crit), 1) >= 0.5 or (len(crit) == 1 and crit <= q)
+
+
+def overturn_problem(c: CriterionResult, reason: str, trial: Trial | None) -> str | None:
+    """Why code refuses the Checker's overturn, or None if the reason fits the criterion text."""
+    if reason == "timing cannot be checked" and not _TIMING.search(c.text):
+        return "the criterion has no time window"
+    if reason == "permissive line" and not _PERMISSIVE.search(c.text):
+        return "the criterion does not permit anything"
+    if reason == "consent or procedure" and not _PROCEDURE.search(c.text):
+        return "the criterion is not about consent or study procedures"
+    if reason == "condition being studied":
+        studied = _words(" ".join((trial.conditions if trial else [])) + " " + (trial.title if trial else ""))
+        if not (_words(c.text) & studied):
+            return "the criterion shares nothing with the studied condition"
+    if reason in ("quote does not show it", "polarity misread") and quote_restates(c.text, c.evidence):
+        return "the quote states the criterion's own fact"
+    if reason not in ("timing cannot be checked", "permissive line", "condition being studied",
+                      "consent or procedure", "polarity misread", "quote does not show it"):
+        return "no allowed reason was given"
+    return None
+
+
+def apply_review(criteria: list[CriterionResult], review: Review | None,
+                 trial: Trial | None = None) -> tuple[int, int, int]:
+    """Let the Checker overturn failed criteria, and nothing else: a fail can become "not enough
+    information" or "not applicable"; it can never create a fail or a pass. Each overturn must name an
+    allowed reason that fits the criterion's text, or code keeps the fail.
+    Returns (reviewed, overturned, rejected)."""
     if review is None:
-        return 0, 0
+        return 0, 0, 0
     fails = {c.criterion_id: c for c in failed(criteria)}
-    reviewed = overturned = 0
+    reviewed = overturned = rejected = 0
     for r in review.reviews:
         c = fails.get(r.criterion_id.strip().upper())
         if c is None:
             continue
         reviewed += 1
-        if not r.keep:
-            new = r.new_label if r.new_label in (UNKNOWN, "not applicable") else UNKNOWN
-            c.note = f"Checker overturned '{c.label}': {r.reason}".strip()
-            c.label = new
-            if new == UNKNOWN and not c.missing_info:
-                c.missing_info = c.text[:120]
-            overturned += 1
-    return reviewed, overturned
+        if r.keep:
+            continue
+        problem = overturn_problem(c, r.reason_type, trial)
+        if problem:
+            c.note = f"Checker overturn refused by code ({r.reason_type or 'no reason'}: {problem})."
+            rejected += 1
+            continue
+        new = r.new_label if r.new_label in (UNKNOWN, "not applicable") else UNKNOWN
+        c.note = f"Checker overturned '{c.label}' ({r.reason_type}): {r.reason}".strip()
+        c.label = new
+        if new == UNKNOWN and not c.missing_info:
+            c.missing_info = c.text[:120]
+        overturned += 1
+    return reviewed, overturned, rejected
 
 
 def trial_result(trial: Trial, assessment: TrialAssessment | None, profile_text: str,
@@ -118,10 +171,11 @@ def trial_result(trial: Trial, assessment: TrialAssessment | None, profile_text:
         return TrialResult(trial=trial, status="not checked",
                            summary="This trial could not be checked in time.")
     criteria = criteria if criteria is not None else check_assessment(trial, assessment, profile_text)
-    reviewed, overturned = apply_review(criteria, review)
+    reviewed, overturned, rejected = apply_review(criteria, review, trial)
     status, open_count, reasons = verdict(criteria)
     return TrialResult(trial=trial, status=status, summary=assessment.summary, criteria=criteria,
-                       open_count=open_count, reasons=reasons, reviewed=reviewed, overturned=overturned)
+                       open_count=open_count, reasons=reasons, reviewed=reviewed, overturned=overturned,
+                       rejected=rejected)
 
 
 def rank(results: list[TrialResult]) -> list[TrialResult]:

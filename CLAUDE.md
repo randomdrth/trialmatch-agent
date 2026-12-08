@@ -23,7 +23,7 @@ Agentic AI class final project. Solo: Dhruth (UNI sk5694). Due Wed 12/9 11:59pm 
 | Guardrails | `trialmatch/guardrails.py` (PHI redaction, SDK input guardrail, evidence check) |
 | Parallel fan-out | `trialmatch/pipeline.py` (one Matcher per trial) |
 | Offline eval suite | `evals/` (TREC 2021 subset from TrialGPT) |
-| Generator/Critic | Checker agent: `trialmatch/agents.py`, `pipeline._review`, `aggregate.apply_review` (can only overturn fails) |
+| Generator/Critic | Checker agent: `trialmatch/agents.py`, `pipeline._review`, `aggregate.apply_review` + `overturn_problem` (can only overturn fails, with a reason code verifies) |
 | Dynamic reasoning effort | `trialmatch/effort.py` (per-trial Matcher effort), `agents.with_effort` |
 | pass@1 / pass^k | `evals/run_eval.py --repeats` |
 | Stretch: hill-climbing write-up | `evals/LOG.md` |
@@ -83,6 +83,7 @@ uv run python evals/run_eval.py --patients 15   # Dhruth: offline eval vs TREC l
 ## Experiment switches
 
 `TRIALMATCH_EFFORT` = dynamic (default) | default | low | medium | high. `TRIALMATCH_CHECKER` = on (default) | off.
+`TRIALMATCH_REPAIR` = on (default) | off (the one quote-repair round for ungrounded decisive labels).
 Eval reports record both under `config`.
 
 ## Cut order if behind

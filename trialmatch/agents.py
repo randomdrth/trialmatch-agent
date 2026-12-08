@@ -73,8 +73,18 @@ class ConcurrencyLimitedModel(Model):
 
 
 def litellm_model(role: str) -> Model:
-    # api_key is unused: Vertex authenticates with gcloud credentials / the Cloud Run service account.
-    return ConcurrencyLimitedModel(LitellmModel(model=model_name(role), api_key="unused"))
+    """Vertex (vertex_ai/...) authenticates with gcloud credentials or the Cloud Run service account, so
+    no key. Google AI Studio (gemini/...) uses GEMINI_API_KEY: a fallback when Vertex billing is off."""
+    name = model_name(role)
+    key = os.environ.get("GEMINI_API_KEY") if name.startswith("gemini/") else None
+    return ConcurrencyLimitedModel(LitellmModel(model=name, api_key=key or "unused"))
+
+
+def _extra_args() -> dict:
+    args = {"num_retries": 0, "timeout": MODEL_CALL_TIMEOUT_S}   # retries are the SDK's job
+    if model_name("matcher").startswith("vertex_ai/"):
+        args["vertex_location"] = os.environ.get("VERTEX_LOCATION", "global")  # Gemini 3.5: global only
+    return args
 
 
 def with_effort(settings: ModelSettings, effort: str | None) -> ModelSettings:
@@ -86,8 +96,7 @@ def _settings(role: str | None = None) -> ModelSettings:
     return with_effort(ModelSettings(
         tool_choice="required",
         retry=retry_settings(),
-        extra_args={"vertex_location": os.environ.get("VERTEX_LOCATION", "global"), "num_retries": 0,
-                    "timeout": MODEL_CALL_TIMEOUT_S},
+        extra_args=_extra_args(),
     ), fixed_effort(role) if role else None)
 
 

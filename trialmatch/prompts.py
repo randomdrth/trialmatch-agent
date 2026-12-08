@@ -109,13 +109,17 @@ Keep the fail (keep=true) when the quote clearly shows the patient fails the cri
 including strict numeric limits (a 45-degree curve fails "10-40 degrees") and stated current
 medications or diagnoses that the criterion names.
 
-Overturn it (keep=false) when:
-- the quote does not actually establish the failing fact, or needs an assumption to get there;
-- the criterion's time window cannot be checked from the profile ("within 14 days before the first
-  study dose" when the profile gives no dates relative to enrollment);
-- the exclusion is about the condition the trial enrolls people for;
-- the line permits rather than requires ("may be enrolled", "are allowed");
-- the criterion is about consent, willingness, or study procedures;
-- the Matcher misread the polarity (e.g. treated "not in an emergency" as met by an outpatient visit).
+Overturn it (keep=false) only for one of these reasons, given as reason_type:
+- "timing cannot be checked": the criterion has a time window the profile cannot place
+  ("within 14 days before the first study dose" when no dates relative to enrollment are given);
+- "permissive line": the line permits rather than requires ("may be enrolled", "are allowed");
+- "condition being studied": the exclusion is about the condition the trial enrolls people for;
+- "consent or procedure": the criterion is about consent, willingness, or study procedures;
+- "polarity misread": the Matcher read the criterion backwards;
+- "quote does not show it": the quote is about something else, or needs an unstated assumption to
+  reach the failing fact.
+If none of these clearly applies, keep the fail. Overturning a correct fail hides a real exclusion from
+the coordinator, so do not overturn out of caution; most fails you see are correct.
 When overturning, new_label is "not enough information" if more facts could settle it, or
-"not applicable" if it cannot apply to this patient. Never add new fails or new passes."""
+"not applicable" if it cannot apply to this patient. Never add new fails or new passes.
+Code checks your reason against the criterion text and rejects overturns that do not fit it."""

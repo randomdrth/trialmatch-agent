@@ -37,6 +37,10 @@ QUESTIONS_MAX_S = 25
 QUESTIONS_RESERVE_S = 20
 CHECKER_MAX_S = 30
 CHECKER_ON = os.environ.get("TRIALMATCH_CHECKER", "on").lower() != "off"
+REPAIR_ON = os.environ.get("TRIALMATCH_REPAIR", "on").lower() != "off"
+REPAIR_MAX_S = 30
+MAX_REPAIR_CRITERIA = 12
+RETRY_MIN_S = 25           # retry failed trials only if this much of the match budget is left
 MAX_TRIALS = int(os.environ.get("TRIALMATCH_MAX_TRIALS", 6))
 MAX_PROFILE_CHARS = 4_000
 MAX_ANSWER_CHARS = 300
@@ -112,6 +116,18 @@ def matcher_input(profile_text: str, trial: Trial) -> str:
             f"Label every id above ({len(lines)} in total), then call submit_assessment with nct_id {trial.nct_id}.")
 
 
+def repair_input(profile_text: str, trial: Trial, ungrounded) -> str:
+    lines = [f"{c.criterion_id} ({c.kind}): {c.text}\n   your label: '{c.label}', your quote: \"{c.evidence}\""
+             for c in ungrounded]
+    return (f"Patient profile:\n\"\"\"\n{profile_text}\n\"\"\"\n\n"
+            f"Trial {trial.nct_id}: {trial.title}\n\n"
+            "Quote repair. You gave these criteria a decisive label, but the quote was empty or is not in the "
+            "profile word for word, so code could not accept it:\n" + "\n".join(lines) + "\n\n"
+            "For each id: keep the label and give one short span copied exactly from the profile that settles it, "
+            "or, if no such span exists, change the label to \"not enough information\" with missing_info. "
+            f"Call submit_assessment with nct_id {trial.nct_id} and only these ids.")
+
+
 def checker_input(profile_text: str, trial: Trial, fails) -> str:
     lines = [f"{c.criterion_id} ({c.kind}, labeled '{c.label}'): {c.text}\n   quote: \"{c.evidence}\""
              for c in fails]
@@ -153,48 +169,123 @@ async def _review(team, trial: Trial, profile_text: str, fails, rec: Recorder) -
         return None
 
 
+async def _repair(agent, trial: Trial, profile_text: str, assessment: TrialAssessment, criteria,
+                  rec: Recorder) -> tuple[TrialAssessment, int]:
+    """One retry for decisive labels whose quote the evidence check rejected: the Matcher may keep the
+    label with an exact quote, or downgrade it. The evidence check then runs again on the answers."""
+    ungrounded = [c for c in criteria if "not backed by a quote" in c.note][:MAX_REPAIR_CRITERIA]
+    if not ungrounded:
+        return assessment, 0
+    original = {v.criterion_id.strip().upper(): v for v in assessment.verdicts}
+    for c in ungrounded:   # show the Matcher its own label, which the check had replaced
+        c.label = original[c.criterion_id].label
+    try:
+        r = await asyncio.wait_for(Runner.run(agent, repair_input(profile_text, trial, ungrounded),
+                                              max_turns=AGENT_TURNS, hooks=rec), timeout=REPAIR_MAX_S)
+        fixed = _parse(TrialAssessment, r.final_output)
+    except Exception as e:  # noqa: BLE001 -- a failed repair keeps the downgrades
+        rec.note(agent.name, f"Quote repair did not finish ({type(e).__name__}).")
+        fixed = None
+    if fixed is None:
+        return assessment, 0
+    wanted = {c.criterion_id for c in ungrounded}
+    merged = dict(original)
+    merged.update({v.criterion_id.strip().upper(): v for v in fixed.verdicts
+                   if v.criterion_id.strip().upper() in wanted})
+    repaired_assessment = assessment.model_copy(update={"verdicts": list(merged.values())})
+    after = {c.criterion_id: c for c in aggregate.check_assessment(trial, repaired_assessment, profile_text)}
+    saved = sum(after[i].label in aggregate.DECISIVE for i in wanted if i in after)
+    return repaired_assessment, saved
+
+
+async def _review(team, trial: Trial, profile_text: str, fails, rec: Recorder) -> Review | None:
+    """Generator/critic: the Checker re-reads every failed criterion before it can rule the patient out."""
+    agent = team["checker"].clone(name=f"Checker {trial.nct_id}")
+    try:
+        r = await asyncio.wait_for(Runner.run(agent, checker_input(profile_text, trial, fails),
+                                              max_turns=AGENT_TURNS, hooks=rec), timeout=CHECKER_MAX_S)
+        return _parse(Review, r.final_output)
+    except Exception as e:  # noqa: BLE001 -- a failed review keeps the Matcher's labels
+        rec.note(agent.name, f"Review did not finish ({type(e).__name__}); kept the Matcher's labels.")
+        return None
+
+
+def _add_usage(total: dict, result) -> None:
+    u = result.context_wrapper.usage
+    details = getattr(u, "output_tokens_details", None)
+    total["input"] = total.get("input", 0) + (u.input_tokens or 0)
+    total["output"] = total.get("output", 0) + (u.output_tokens or 0)
+    total["reasoning"] = total.get("reasoning", 0) + (getattr(details, "reasoning_tokens", 0) or 0)
+
+
 async def _match_one(team, trial: Trial, profile_text: str, rec: Recorder) -> TrialResult:
+    """Matcher -> evidence check -> quote repair (once) -> Checker on fails -> verdict.
+    Raises if the Matcher call itself fails, so _match_all can retry the trial."""
+    t0 = time.monotonic()
     effort, why = effort_for(trial)
     matcher = team["matcher"]
     agent = matcher.clone(name=f"Matcher {trial.nct_id}", model_settings=with_effort(matcher.model_settings, effort))
+    tokens: dict = {}
     result = await Runner.run(agent, matcher_input(profile_text, trial), max_turns=AGENT_TURNS, hooks=rec)
+    _add_usage(tokens, result)
     assessment = _parse(TrialAssessment, result.final_output)
     if assessment is None:
-        rec.note(agent.name, "Ended without a usable assessment.")
-        tr = aggregate.trial_result(trial, None, profile_text)
-    else:
+        raise ValueError("the Matcher ended without a usable assessment")
+    criteria = aggregate.check_assessment(trial, assessment, profile_text)
+    repaired = 0
+    if REPAIR_ON:
+        assessment, repaired = await _repair(agent, trial, profile_text, assessment, criteria, rec)
         criteria = aggregate.check_assessment(trial, assessment, profile_text)
-        fails = aggregate.failed(criteria)
-        review = await _review(team, trial, profile_text, fails, rec) if fails and CHECKER_ON else None
-        tr = aggregate.trial_result(trial, assessment, profile_text, review=review, criteria=criteria)
-    tr.effort, tr.effort_reason = effort or "default", why
-    u = result.context_wrapper.usage
-    details = getattr(u, "output_tokens_details", None)
-    tr.tokens = {"input": u.input_tokens, "output": u.output_tokens,
-                 "reasoning": getattr(details, "reasoning_tokens", 0) or 0}
+    fails = aggregate.failed(criteria)
+    review = await _review(team, trial, profile_text, fails, rec) if fails and CHECKER_ON else None
+    tr = aggregate.trial_result(trial, assessment, profile_text, review=review, criteria=criteria)
+    tr.effort, tr.effort_reason, tr.repaired = effort or "default", why, repaired
+    tr.tokens, tr.seconds = tokens, round(time.monotonic() - t0, 1)
     rec.emit({"type": "trial", "nct_id": trial.nct_id, "title": trial.title, "status": tr.status,
               "open": tr.open_count, "effort": tr.effort, "overturned": tr.overturned})
     return tr
 
 
-async def _match_all(team, trials: list[Trial], profile_text: str, rec: Recorder, budget_s: float) -> list[TrialResult]:
-    """Every trial in parallel (the model wrapper caps concurrent calls). Keeps what finishes in time."""
-    rec.stage("match", "start", count=len(trials), trials=[{"nct_id": t.nct_id, "title": t.title} for t in trials])
+async def _attempt(team, trials: list[Trial], profile_text: str, rec: Recorder, budget_s: float) -> dict:
+    """{nct_id: TrialResult | Exception | None (out of time)} for one parallel pass."""
     tasks = {asyncio.create_task(_match_one(team, t, profile_text, rec)): t for t in trials}
     done, pending = await asyncio.wait(tasks, timeout=max(budget_s, 1))
-    results, errors = [], []
+    out: dict = {}
     for task, trial in tasks.items():
         if task in pending:
             task.cancel()
-            rec.note(f"Matcher {trial.nct_id}", f"Ran out of time ({budget_s:.0f}s budget).")
-            results.append(aggregate.trial_result(trial, None, profile_text))
-        elif task.exception():
-            e = task.exception()
-            errors.append(e)
-            rec.note(f"Matcher {trial.nct_id}", f"Failed: {type(e).__name__}: {str(e)[:200]}")
-            results.append(aggregate.trial_result(trial, None, profile_text))
+            out[trial.nct_id] = None
         else:
-            results.append(task.result())
+            out[trial.nct_id] = task.exception() or task.result()
+    return out
+
+
+async def _match_all(team, trials: list[Trial], profile_text: str, rec: Recorder, budget_s: float) -> list[TrialResult]:
+    """Every trial in parallel (the model wrapper caps concurrent calls). A trial whose Matcher failed
+    (an API error after the SDK's own retries, or no usable answer) is retried once if time allows; a
+    trial still unchecked is shown as "not checked" rather than failing the whole request."""
+    t0 = time.monotonic()
+    rec.stage("match", "start", count=len(trials), trials=[{"nct_id": t.nct_id, "title": t.title} for t in trials])
+    out = await _attempt(team, trials, profile_text, rec, budget_s)
+    failed = [t for t in trials if isinstance(out[t.nct_id], Exception)]
+    left = budget_s - (time.monotonic() - t0)
+    if failed and left >= RETRY_MIN_S:
+        for t in failed:
+            e = out[t.nct_id]
+            rec.note(f"Matcher {t.nct_id}", f"Failed ({type(e).__name__}: {str(e)[:120]}); retrying once.")
+        out.update(await _attempt(team, failed, profile_text, rec, left))
+    results, errors = [], []
+    for t in trials:
+        r = out[t.nct_id]
+        if isinstance(r, TrialResult):
+            results.append(r)
+            continue
+        if r is None:
+            rec.note(f"Matcher {t.nct_id}", f"Ran out of time ({budget_s:.0f}s budget).")
+        else:
+            errors.append(r)
+            rec.note(f"Matcher {t.nct_id}", f"Failed: {type(r).__name__}: {str(r)[:200]}")
+        results.append(aggregate.trial_result(t, None, profile_text))
     if errors and len(errors) == len(trials):
         raise errors[0]   # every Matcher failed the same way (e.g. auth): surface it
     rec.stage("match", "done", statuses={r.trial.nct_id: r.status for r in results})

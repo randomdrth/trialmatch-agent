@@ -68,7 +68,8 @@ def checker_keeps_all(turn, inp):
     ids = re.findall(r"^(\w\d+) \(", input_text(inp).replace("\\n", "\n"), re.M)
     nct = re.search(r"Trial (NCT\d+)", input_text(inp)).group(1)
     return [("submit_review", {"review": {"nct_id": nct, "reviews": [
-        {"criterion_id": i, "keep": True, "new_label": "", "reason": "quote shows it"} for i in ids]}})]
+        {"criterion_id": i, "keep": True, "reason_type": "", "new_label": "", "reason": "quote shows it"}
+        for i in ids]}})]
 
 
 SCRIPTS = {"intake": intake_script, "matcher": matcher_script, "questions": questions_script,
@@ -211,7 +212,7 @@ def test_checker_overturns_a_fail(team, monkeypatch):
     def overturn(turn, inp):
         return [("submit_review", {"review": {"nct_id": "NCT09999992", "reviews": [
             {"criterion_id": "I1", "keep": False, "new_label": "not enough information",
-             "reason": "type 2 is stated, but the quote does not rule out a type 1 diagnosis"}]}})]
+             "reason_type": "timing cannot be checked", "reason": "duration of diabetes is not given"}]}})]
     team["checker"] = team["checker"].clone(model=FakeModel("checker", overturn))
     monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
     r = run(match(PROFILE, team=team)).results[0]
@@ -220,11 +221,29 @@ def test_checker_overturns_a_fail(team, monkeypatch):
     assert i1.label == "not enough information" and i1.note.startswith("Checker overturned 'not included'")
 
 
+def test_code_refuses_overturns_that_do_not_fit(team, monkeypatch):
+    def overturn(turn, inp):
+        return [("submit_review", {"review": {"nct_id": "NCT09999992", "reviews": [
+            {"criterion_id": "I1", "keep": False, "new_label": "not enough information",
+             "reason_type": "quote does not show it", "reason": "too cautious"}]}})]
+    def fail_on_type(turn, inp):     # quote names the criterion's own terms: "type ... diabetes"
+        return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "", "verdicts": [
+            v("I1", "not included", "type 2 diabetes"), v("E1", "not applicable")]}})]
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", fail_on_type))
+    team["checker"] = team["checker"].clone(model=FakeModel("checker", overturn))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
+    r = run(match(PROFILE, team=team)).results[0]
+    assert r.status == "ineligible" and (r.reviewed, r.overturned, r.rejected) == (1, 0, 1)
+    assert "states the criterion's own fact" in r.criteria[0].note
+
+
 def test_checker_cannot_touch_criteria_that_did_not_fail(team, monkeypatch):
     def meddle(turn, inp):
         return [("submit_review", {"review": {"nct_id": "NCT09999991", "reviews": [
-            {"criterion_id": "I1", "keep": False, "new_label": "not applicable", "reason": "x"},
-            {"criterion_id": "E2", "keep": False, "new_label": "", "reason": "x"}]}})]
+            {"criterion_id": "I1", "keep": False, "new_label": "not applicable", "reason_type": "polarity misread",
+             "reason": "x"},
+            {"criterion_id": "E2", "keep": False, "new_label": "", "reason_type": "quote does not show it",
+             "reason": "HbA1c says nothing about kidneys"}]}})]
     def kidney_fail(turn, inp):
         return [("submit_assessment", {"assessment": {"nct_id": "NCT09999991", "summary": "", "verdicts": [
             v("I1", "included", "58-year-old man"), v("E2", "excluded", "HbA1c 8.1%")]}})]
@@ -266,3 +285,82 @@ def test_effort_default_sends_nothing(monkeypatch):
     s = run(match(PROFILE, team=team))
     assert set(models["matcher"].efforts) == {None} and models["intake"].efforts == [None]
     assert {r.effort for r in s.results} == {"default"}
+
+
+def test_quote_repair_saves_a_correct_label(team, monkeypatch):
+    def matcher(turn, inp):
+        text = input_text(inp)
+        if "Quote repair" in text:      # second chance: same label, exact quote
+            return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "",
+                     "verdicts": [v("I1", "not included", "type 2 diabetes")]}})]
+        return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "",
+                 "verdicts": [v("I1", "not included", ""), v("E1", "not applicable")]}})]
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", matcher))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
+    r = run(match(PROFILE, team=team)).results[0]
+    assert r.status == "ineligible" and r.repaired == 1
+    assert r.criteria[0].label == "not included" and r.criteria[0].note == ""
+
+
+def test_quote_repair_can_only_downgrade_or_quote(team, monkeypatch):
+    def matcher(turn, inp):
+        if "Quote repair" in input_text(inp):   # invents another quote: still rejected by the evidence check
+            return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "",
+                     "verdicts": [v("I1", "not included", "has type 1 diabetes since 2010")]}})]
+        return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "",
+                 "verdicts": [v("I1", "not included", ""), v("E1", "not applicable")]}})]
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", matcher))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
+    r = run(match(PROFILE, team=team)).results[0]
+    assert r.status == "possible" and r.repaired == 0
+    assert r.criteria[0].label == "not enough information" and "not backed" in r.criteria[0].note
+
+
+def test_repair_off(team, monkeypatch):
+    monkeypatch.setattr(pipeline, "REPAIR_ON", False)
+    def matcher(turn, inp):
+        return [("submit_assessment", {"assessment": {"nct_id": "NCT09999992", "summary": "",
+                 "verdicts": [v("I1", "not included", "")]}})]
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", matcher))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_B))
+    run(match(PROFILE, team=team))
+    assert team["matcher"].model.calls == 1
+
+
+def test_failed_trial_is_retried_once(team, monkeypatch):
+    calls = {"n": 0}
+    def flaky(turn, inp):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise ConnectionError("Vertex 503 after retries")
+        return matcher_script(turn, inp)
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", flaky))
+    monkeypatch.setattr(ctgov, "search", _only(TRIAL_A))
+    s = run(match(PROFILE, team=team))
+    assert s.results[0].status == "possible"
+    assert any("retrying once" in n for n in s.notes)
+
+
+def test_trial_still_failing_after_retry_is_not_checked(team, monkeypatch):
+    def half_broken(turn, inp):
+        if "NCT09999992" in input_text(inp):
+            raise ConnectionError("Vertex 503 after retries")
+        return matcher_script(turn, inp)
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", half_broken))
+    s = run(match(PROFILE, team=team))
+    status = {r.trial.nct_id: r.status for r in s.results}
+    assert status == {"NCT09999991": "possible", "NCT09999992": "not checked"}
+    assert sum("retrying once" in n for n in s.notes) == 1
+
+
+def test_every_trial_failing_surfaces_the_error(team, monkeypatch):
+    def down(turn, inp):
+        raise PermissionError("Vertex AI permission denied")
+    team["matcher"] = team["matcher"].clone(model=FakeModel("matcher", down))
+    with pytest.raises(PermissionError):
+        run(match(PROFILE, team=team))
+
+
+def test_trial_records_time_and_tokens(team):
+    s = run(match(PROFILE, team=team))
+    assert all(r.seconds >= 0 and r.tokens.get("output") == 20 for r in s.results)

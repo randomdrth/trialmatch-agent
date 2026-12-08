@@ -54,10 +54,11 @@ def show(s, label: str) -> None:
         labels = {}
         for c in r.criteria:
             labels[c.label] = labels.get(c.label, 0) + 1
-        downgraded = sum(bool(c.note) for c in r.criteria)
+        downgraded = sum(bool(c.note) and not c.note.startswith("Checker") for c in r.criteria)
         print(f"- {r.status:16} {r.trial.nct_id} {r.trial.title[:60]}")
         print(f"    {len(r.criteria)} criteria {labels}; downgraded by code: {downgraded}; effort {r.effort}"
-              f" ({r.effort_reason}); checker overturned {r.overturned}/{r.reviewed}")
+              f" ({r.effort_reason}); checker overturned {r.overturned}/{r.reviewed}, refused by code {r.rejected};"
+              f" quotes repaired {r.repaired}; {r.seconds} s, {r.tokens.get('output', 0)} output tokens")
         for reason in r.reasons[:2]:
             print(f"    ineligible because {reason}")
     for c in s.changes:

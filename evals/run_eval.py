@@ -38,6 +38,7 @@ from trialmatch.schemas import Trial  # noqa: E402
 DATA = Path(__file__).parent / "data" / "trec2021_subset.json"
 RESULTS = Path(__file__).parent / "results"
 PATIENT_CONCURRENCY = 3
+MATCH_BUDGET_S = 300   # per patient and condition; the app's whole request deadline is 150 s
 POSITIVE = {"likely eligible", "possible"}
 
 
@@ -64,7 +65,7 @@ def pair_rows(p: dict, results, extra: dict | None = None) -> list[dict]:
                      "correct": correct(t["gold"], r.status), "criteria": len(r.criteria), "open": r.open_count,
                      "downgraded": sum(bool(c.note) and not c.note.startswith("Checker") for c in r.criteria),
                      "effort": r.effort, "reviewed": r.reviewed, "overturned": r.overturned,
-                     "tokens": r.tokens,
+                     "rejected": r.rejected, "repaired": r.repaired, "tokens": r.tokens, "seconds": r.seconds,
                      # why it was marked ineligible: the failing criteria with the quoted evidence
                      "fails": [f"{c.criterion_id}: {c.text[:140]} | evidence: {c.evidence[:100]}"
                                for c in r.criteria if c.label in aggregate.NEGATIVE],
@@ -77,11 +78,14 @@ async def run_patient(p: dict, conditions: list[str], team, patient_agent, rec: 
     out: dict[str, list[dict]] = {}
 
     async def matched(text: str):
-        return await asyncio.gather(*(pipeline._match_one(team, t, text, rec) for t in trials),
-                                    return_exceptions=True)
+        """The app's own path (parallel Matchers, quote repair, Checker, one retry of failed trials)."""
+        try:
+            return await pipeline._match_all(team, trials, text, rec, budget_s=MATCH_BUDGET_S)
+        except Exception:  # noqa: BLE001 -- every Matcher failed: count all as not checked
+            return [aggregate.trial_result(t, None, text) for t in trials]
 
-    def settle(text, raw):
-        return [r if not isinstance(r, Exception) else aggregate.trial_result(t, None, text) for t, r in zip(trials, raw)]
+    def settle(text, results):
+        return results
 
     if "A" in conditions:
         out["A"] = pair_rows(p, settle(p["note"], await matched(p["note"])))
@@ -120,10 +124,13 @@ def summarize(rows: list[dict]) -> dict:
          "downgraded_by_evidence_check": sum(r["downgraded"] for r in rows),
          "not_checked": sum(r["status"] == "not checked" for r in rows),
          "checker_overturned": f"{sum(r.get('overturned', 0) for r in rows)}/{sum(r.get('reviewed', 0) for r in rows)}",
+         "checker_rejected_by_code": sum(r.get("rejected", 0) for r in rows),
+         "quotes_repaired": sum(r.get("repaired", 0) for r in rows),
          "effort": dict(sorted(__import__("collections").Counter(r.get("effort", "") for r in rows).items())),
          # mean Matcher tokens per trial by effort level: what dynamic effort saves (or doesn't)
          "matcher_tokens_by_effort": {
-             e: {k: round(sum(r["tokens"].get(k, 0) for r in rs) / len(rs)) for k in ("input", "output", "reasoning")}
+             e: {**{k: round(sum(r["tokens"].get(k, 0) for r in rs) / len(rs)) for k in ("input", "output", "reasoning")},
+                 "seconds": round(sum(r.get("seconds", 0) for r in rs) / len(rs), 1)}
              for e in sorted({r.get("effort", "") for r in rows})
              if (rs := [r for r in rows if r.get("effort", "") == e and r.get("tokens")])}}
     if rows and "questions" in rows[0]:
