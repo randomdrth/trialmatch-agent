@@ -1,0 +1,1730 @@
+{
+ "profile": "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.",
+ "round1": {
+  "round": 1,
+  "message": "",
+  "disclaimer": "Screening aid only. Eligibility is decided by each trial's study team.",
+  "profile_text": "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.",
+  "removed": [],
+  "profile": {
+   "age": 62,
+   "sex": "female",
+   "location": "New York, NY",
+   "latitude": 40.71,
+   "longitude": -74.01,
+   "conditions": [
+    "type 2 diabetes",
+    "hypertension"
+   ],
+   "medications": [
+    "metformin 1000 mg twice daily",
+    "lisinopril"
+   ],
+   "labs_and_vitals": [
+    "HbA1c 8.4% (October 2026)",
+    "BMI 33"
+   ],
+   "other_facts": [
+    "Diagnosed with type 2 diabetes 8 years ago",
+    "No history of heart attack or stroke",
+    "Blood pressure controlled on lisinopril"
+   ],
+   "search_terms": [
+    "type 2 diabetes"
+   ]
+  },
+  "search_note": "",
+  "filtered_out": [
+   "NCT07216391: Maximum age is 34",
+   "NCT06525259: Maximum age is 15",
+   "NCT07282613: Maximum age is 18",
+   "NCT06329544: Maximum age is 45",
+   "NCT07668336: Maximum age is 17"
+  ],
+  "results": [
+   {
+    "trial": {
+     "nct_id": "NCT07106879",
+     "title": "Non-interventional Pre-screening Protocol Aims to Evaluate Participants for Potential Trial Eligibility in Future Clinical Trials/Studies Focusing on Metabolic and Psychiatric Health.",
+     "url": "https://clinicaltrials.gov/study/NCT07106879",
+     "conditions": [
+      "Cardiovascular Diseases",
+      "Metabolic Syndrome",
+      "Obesity",
+      "Prediabetes",
+      "Mental Health Disorders",
+      "Endocrine Dysfunction",
+      "Type 2 Diabetes Mellitus (T2DM)",
+      "Chronic Kidney Disease (CKD)"
+     ],
+     "inclusion": [
+      "Any participant of age 18 years and over",
+      "Who are willing to provide informed consent and participate in the pre-screening study and comply with study procedures."
+     ],
+     "exclusion": [
+      "Pregnant or breastfeeding individuals",
+      "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "Individuals having known history of drug/alcohol misuse",
+      "Individuals having medical conditions that, in the investigator's opinion, could compromise the integrity of the screening process or pose significant risks to the participant's health."
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": true,
+     "locations": [
+      "Clindove Research LLC, Brooklyn, New York"
+     ],
+     "nearest_miles": 5.2,
+     "contact": "Nelly Cohen, MD \u00b7 516-518-3239 \u00b7 study@clindoveresearch.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient is a 62-year-old woman with type 2 diabetes who meets the age criterion, but status regarding cognitive impairment, drug/alcohol misuse, other study participation, and psychiatric conditions is unknown.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Any participant of age 18 years and over",
+      "label": "included",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Who are willing to provide informed consent and participate in the pre-screening study and comply with study procedures.",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Pregnant or breastfeeding individuals",
+      "label": "not excluded",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Individuals having known history of drug/alcohol misuse",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having known history of drug/alcohol misuse",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Individuals having medical conditions that, in the investigator's opinion, could compromise the integrity of the screening process or pose significant risks to the participant's health.",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     }
+    ],
+    "open_count": 4,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07776509",
+     "title": "A Study to Evaluate Effect of AZD6234 as an Adjunct to Incretin-based Therapies in Adult Participants With Obesity or Overweight With Weight-related Comorbidity With or Without Type 2 Diabetes Mellitus",
+     "url": "https://clinicaltrials.gov/study/NCT07776509",
+     "conditions": [
+      "Obesity or Overweight",
+      "Weight-Related Comorbidity",
+      "With/Without Diabetes Mellitus, Type 2"
+     ],
+     "inclusion": [
+      "Males \\& females (inclusive of all gender identities) age \u226518 years",
+      "BMI \u2265 30 kg/m2 OR BMI \u2265 27 kg/m2 with at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea, cardiovascular disease, heart failure, chronic kidney disease, metabolic dysfunction associated steatotic liver disease, osteoarthritis of the knee, or stress urinary incontinence",
+      "For participants with T2DM only:; Diagnosed with T2DM \u2265 90 days prior to Screening; HbA1c value at Screening of \u22656.0% (42 mmol/mol) and \u22649.0% (75 mmol/mol) managed with diet and exercise alone or with a stable dose of any oral glycaemic-lowering agent and/or incretin-based medication",
+      "Receiving a stable dose of incretin- based medications at a dose level that is sufficient for chronic weight management for at least 3 months prior to Screening and Randomisation.",
+      "Stable body weight (\u2264 3% body weight change) for at least 3 months prior to Randomisation",
+      "History of at least one self-reported unsuccessful attempt to lose body weight in their lifetime"
+     ],
+     "exclusion": [
+      "Obesity primarily caused by other endocrine disorders",
+      "Type 1 diabetes mellitus",
+      "Significant hepatobiliary disease and/or any of the following results at Screening:; ALT \u2265 3.0 \u00d7 ULN; AST \u2265 3.0 \u00d7 ULN; TBL > 1.5 \u00d7 ULN (except for cases of known Gilbert's Syndrome)",
+      "Use of insulin therapy for T2DM within 3 months prior to screening"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "Research Site, Somerset, New Jersey",
+      "Research Site, Beltsville, Maryland",
+      "Research Site, Oxon Hill, Maryland"
+     ],
+     "nearest_miles": 29.1,
+     "contact": "AstraZeneca Clinical Study Information Center \u00b7 1-877-240-9479 \u00b7 information.center@astrazeneca.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient meets the age, BMI, and type 2 diabetes criteria, but information is missing regarding her use of incretin-based therapies, body weight stability, and liver function.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Males \\& females (inclusive of all gender identities) age \u226518 years",
+      "label": "included",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "BMI \u2265 30 kg/m2 OR BMI \u2265 27 kg/m2 with at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea, cardiovascular disease, heart failure, chronic kidney disease, metabolic dysfunction associated steatotic liver disease, osteoarthritis of the knee, or stress urinary incontinence",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "For participants with T2DM only:; Diagnosed with T2DM \u2265 90 days prior to Screening; HbA1c value at Screening of \u22656.0% (42 mmol/mol) and \u22649.0% (75 mmol/mol) managed with diet and exercise alone or with a stable dose of any oral glycaemic-lowering agent and/or incretin-based medication",
+      "label": "included",
+      "evidence": "type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I4",
+      "kind": "inclusion",
+      "text": "Receiving a stable dose of incretin- based medications at a dose level that is sufficient for chronic weight management for at least 3 months prior to Screening and Randomisation.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "current use of incretin-based medications",
+      "note": ""
+     },
+     {
+      "criterion_id": "I5",
+      "kind": "inclusion",
+      "text": "Stable body weight (\u2264 3% body weight change) for at least 3 months prior to Randomisation",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "stability of body weight over the last 3 months",
+      "note": ""
+     },
+     {
+      "criterion_id": "I6",
+      "kind": "inclusion",
+      "text": "History of at least one self-reported unsuccessful attempt to lose body weight in their lifetime",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of weight loss attempts",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Obesity primarily caused by other endocrine disorders",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of other endocrine disorders",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Type 1 diabetes mellitus",
+      "label": "not excluded",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Significant hepatobiliary disease and/or any of the following results at Screening:; ALT \u2265 3.0 \u00d7 ULN; AST \u2265 3.0 \u00d7 ULN; TBL > 1.5 \u00d7 ULN (except for cases of known Gilbert's Syndrome)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "liver function test results",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Use of insulin therapy for T2DM within 3 months prior to screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "recent use of insulin",
+      "note": ""
+     }
+    ],
+    "open_count": 6,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07890376",
+     "title": "A Study to Investigate the Effect of LY4086940 Versus Placebo in Participants With Obesity or Overweight and Without Type 2 Diabetes",
+     "url": "https://clinicaltrials.gov/study/NCT07890376",
+     "conditions": [
+      "Obesity",
+      "Overweight"
+     ],
+     "inclusion": [
+      "Meet inclusion criteria under Master Protocol CWMM (NCT06143956)"
+     ],
+     "exclusion": [
+      "In addition to exclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational diabetes",
+      "Have a laboratory value suggestive of diabetes",
+      "Have any of the following cardiovascular conditions within 6 months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "Have a known personal or family history (first-degree relative) of multiple endocrine neoplasia type 2A or 2B, thyroid C-cell hyperplasia, or medullary thyroid carcinoma.",
+      "Within 6 months prior to screening, have taken medications (prescribed or over the counter) or alternative remedies (including herbal or nutritional supplements) that promote weight loss"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 75.0,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "Stamford Therapeutics Consortium, Stamford, Connecticut",
+      "Lucida Clinical Trials, New Bedford, Massachusetts",
+      "Knownwell, Needham, Massachusetts"
+     ],
+     "nearest_miles": 34.2,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient has type 2 diabetes and an elevated HbA1c of 8.4% which are exclusionary for this trial, while her status under the master protocol is unknown.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Meet inclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "eligibility under Master Protocol CWMM",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "In addition to exclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "exclusion status under Master Protocol CWMM",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational diabetes",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational dia",
+      "note": "'excluded' was not backed by a quote from the profile"
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have a laboratory value suggestive of diabetes",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Have a laboratory value suggestive of diabetes",
+      "note": "'excluded' was not backed by a quote from the profile"
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have any of the following cardiovascular conditions within 6 months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of unstable angina or congestive heart failure hospitalization within 6 months",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have a known personal or family history (first-degree relative) of multiple endocrine neoplasia type 2A or 2B, thyroid C-cell hyperplasia, or medullary thyroid carcinoma.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "personal or family history of multiple endocrine neoplasia or thyroid cancer",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Within 6 months prior to screening, have taken medications (prescribed or over the counter) or alternative remedies (including herbal or nutritional supplements) that promote weight loss",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "recent use of weight loss medications",
+      "note": ""
+     }
+    ],
+    "open_count": 7,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07654374",
+     "title": "A Study of Aleniglipron in Adults With Obesity or Overweight and Type 2 Diabetes Mellitus (ACCOMPLISH-2)",
+     "url": "https://clinicaltrials.gov/study/NCT07654374",
+     "conditions": [
+      "Obesity",
+      "Overweight",
+      "Chronic Weight Management",
+      "Type2 Diabetes Mellitus"
+     ],
+     "inclusion": [
+      "Signed Informed Consent",
+      "Have a BMI \u226527.0 kg/m2 at Screening",
+      "Have a diagnosis of T2DM according to the WHO classification or other locally applicable standards, with HbA1c \u22656.5% (\u226553 mmol/mol) to \u226410% (86 mmol/mol) at Screening"
+     ],
+     "exclusion": [
+      "Have type 1 diabetes, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2DM.",
+      "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within 180 days prior to Screening.",
+      "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
+      "Self-reported change in body weight >5 kg (11 pounds) within 3 months before Screening.",
+      "Have prior or planned surgical or non-surgical treatment for obesity."
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 79.0,
+     "sex": "ALL",
+     "healthy_volunteers": true,
+     "locations": [
+      "ACCOMPLISH-2 Research Site, Brooklyn, New York",
+      "ACCOMPLISH-2 Research Site, The Bronx, New York",
+      "ACCOMPLISH-2 Research Site, Waterbury, Connecticut"
+     ],
+     "nearest_miles": 5.2,
+     "contact": "Medical Director \u00b7 1-650-457-1959 \u00b7 GSBRClinicalTrials@structuretx.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient meets the BMI and HbA1c criteria for overweight and type 2 diabetes, but information is missing regarding ketoacidosis, hypoglycemia, and obesity treatments.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Signed Informed Consent",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Have a BMI \u226527.0 kg/m2 at Screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "BMI at screening",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a diagnosis of T2DM according to the WHO classification or other locally applicable standards, with HbA1c \u22656.5% (\u226553 mmol/mol) to \u226410% (86 mmol/mol) at Screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "HbA1c at screening",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2DM.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of ketoacidosis or hyperosmolar state/coma",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within 180 days prior to Screening.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of hypoglycemia within the past 180 days",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "treatment for diabetic retinopathy or macular edema",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Self-reported change in body weight >5 kg (11 pounds) within 3 months before Screening.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "recent weight change",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have prior or planned surgical or non-surgical treatment for obesity.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of obesity treatments",
+      "note": ""
+     }
+    ],
+    "open_count": 7,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07392190",
+     "title": "A Study of Eloralintide (LY3841136) in Participants With Persistent Obesity Who Are Treated With a Weekly Incretin",
+     "url": "https://clinicaltrials.gov/study/NCT07392190",
+     "conditions": [
+      "Overweight",
+      "Obesity"
+     ],
+     "inclusion": [
+      "Are on stable incretin therapy at screening",
+      "With persistent obesity or overweight defined as:; \u226530 kg/m2 OR; \u226527 kg/m2 with at least one existing obesity related complication at screening:; hypertension; dyslipidemia; obstructive sleep apnea; cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure), or; type 2 diabetes",
+      "Have a stable body weight (<5% body weight change) at screening"
+     ],
+     "exclusion": [
+      "Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)",
+      "Have a prior or planned endoscopic procedure and/or device-based therapy for obesity (prior device-based therapy acceptable if device removal was more than 6 months prior to screening)",
+      "Have type 1 diabetes",
+      "Have taken any of the following antihyperglycemic medications within 90 days before screening:; dipeptidyl peptidase-4 (DPP-4) inhibitors; amylin analogs; insulin",
+      "Have had within 90 days prior to screening:; heart attack; stroke; coronary artery revascularization; unstable angina, or; hospitalization due to congestive heart failure",
+      "Have a history or diagnosis of New York Heart Association Functional Classification Class IV congestive heart failure"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "NYU Langone Health, New York, New York",
+      "Weill Cornell Medical College, New York, New York",
+      "IMA Clinical Research Manhattan, New York, New York"
+     ],
+     "nearest_miles": 0.4,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient has a BMI of 33 and type 2 diabetes, but information is missing regarding her weekly incretin use, weight stability, and history of weight-loss surgeries or certain cardiovascular conditions.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Are on stable incretin therapy at screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "current weekly incretin therapy use",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "With persistent obesity or overweight defined as:; \u226530 kg/m2 OR; \u226527 kg/m2 with at least one existing obesity related complication at screening:; hypertension; dyslipidemia; obstructive sleep apnea; cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure), or; type 2 diabetes",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a stable body weight (<5% body weight change) at screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "stability of body weight",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of surgical treatment for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have a prior or planned endoscopic procedure and/or device-based therapy for obesity (prior device-based therapy acceptable if device removal was more than 6 months prior to screening)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of endoscopic procedure or device-based therapy for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes",
+      "label": "not excluded",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have taken any of the following antihyperglycemic medications within 90 days before screening:; dipeptidyl peptidase-4 (DPP-4) inhibitors; amylin analogs; insulin",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "use of DPP-4 inhibitors, amylin analogs, or insulin within 90 days",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have had within 90 days prior to screening:; heart attack; stroke; coronary artery revascularization; unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of coronary artery revascularization, unstable angina, or hospitalization for congestive heart failure within 90 days",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Have a history or diagnosis of New York Heart Association Functional Classification Class IV congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of NYHA Class IV congestive heart failure",
+      "note": ""
+     }
+    ],
+    "open_count": 7,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT06897475",
+     "title": "A Study of LY3457263 Compared With Placebo in Participants With Type 2 Diabetes on a Stable Dose of Semaglutide or Tirzepatide",
+     "url": "https://clinicaltrials.gov/study/NCT06897475",
+     "conditions": [
+      "Type 2 Diabetes"
+     ],
+     "inclusion": [
+      "Have type 2 diabetes",
+      "Have HbA1c \u22657.5% to \u226410.5% at screening",
+      "Have a body mass index (BMI) of \u226527 kilograms per square meter (kg/m2) at screening",
+      "Have had a stable body weight for the three months prior to screening",
+      "On stable treatment dose of one of the following incretins for at least three months prior to screening:; Injectable semaglutide (1 and 2 milligram (mg)); Injectable tirzepatide (5, 7.5, 10, 12.5 and 15 mg)"
+     ],
+     "exclusion": [
+      "Have type 1 diabetes, latent autoimmune diabetes, or history of ketoacidosis or hyperosmolar coma",
+      "Have a prior or planned surgical treatment for obesity",
+      "Have any of the following cardiovascular conditions within three months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "Have used insulin to control blood glucose within the past year (short-term use allowed)",
+      "Current use of prohibited oral antihyperglycemic medication (OAM) (including but not limited to, Dipeptidyl Peptidase IV Inhibitors (DPP-4i) and meglitinides) may be randomized if the prohibited OAM treatment was discontinued at least 3 months prior to screening; If participant has been on stable doses (for at least three months) of up to three permitted OAMs (limited to metformin, sodium-glucose cotransporter-2 (SGLT2) inhibitors, alpha-glucosidase inhibitors, sulfonylurea, and/or thiazolidinediones (TZD), they are permitted to participate in the study",
+      "Have taken any medications or alternative remedies for weight loss within three months prior to screening"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 75.0,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "NYC Research INC, Long Island City, New York",
+      "Richmond University Medical Center, Staten Island, New York",
+      "Clinical Research of Philadelphia, Pennington, New Jersey"
+     ],
+     "nearest_miles": 4.0,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 1-317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "ineligible",
+    "summary": "The patient has type 2 diabetes, a BMI of 33, and an HbA1c of 8.4%, but is not on the required treatment of semaglutide or tirzepatide, and details are missing regarding weight stability, insulin use, and prior bariatric surgery.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Have type 2 diabetes",
+      "label": "included",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Have HbA1c \u22657.5% to \u226410.5% at screening",
+      "label": "included",
+      "evidence": "HbA1c 8.4%",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a body mass index (BMI) of \u226527 kilograms per square meter (kg/m2) at screening",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I4",
+      "kind": "inclusion",
+      "text": "Have had a stable body weight for the three months prior to screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "stable body weight for the last three months",
+      "note": ""
+     },
+     {
+      "criterion_id": "I5",
+      "kind": "inclusion",
+      "text": "On stable treatment dose of one of the following incretins for at least three months prior to screening:; Injectable semaglutide (1 and 2 milligram (mg)); Injectable tirzepatide (5, 7.5, 10, 12.5 and 15 mg)",
+      "label": "not included",
+      "evidence": "Takes metformin 1000 mg twice daily.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes, latent autoimmune diabetes, or history of ketoacidosis or hyperosmolar coma",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of ketoacidosis or hyperosmolar coma",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have a prior or planned surgical treatment for obesity",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "prior or planned surgical treatment for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have any of the following cardiovascular conditions within three months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not excluded",
+      "evidence": "No history of heart attack or stroke.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have used insulin to control blood glucose within the past year (short-term use allowed)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "insulin use within the past year",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Current use of prohibited oral antihyperglycemic medication (OAM) (including but not limited to, Dipeptidyl Peptidase IV Inhibitors (DPP-4i) and meglitinides) may be randomized if the prohibited OAM treatment was discontinued at least 3 months prior to screening; If participant has been on stable doses (for at least three months) of up to three permitted OAMs (limited to metformin, sodium-glucose cotransporter-2 (SGLT2) inhibitors, alpha-glucosidase inhibitors, sulfonylurea, and/or thiazolidinediones (TZD), they are permitted to participate in the study",
+      "label": "not excluded",
+      "evidence": "Takes metformin 1000 mg twice daily.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Have taken any medications or alternative remedies for weight loss within three months prior to screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "medications or alternative remedies for weight loss",
+      "note": ""
+     }
+    ],
+    "open_count": 5,
+    "reasons": [
+     "I5: On stable treatment dose of one of the following incretins for at least three months prior"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "question": "Has the patient's body weight changed by more than 3% (or more than 11 pounds / 5 kg) in the past 3 months?",
+    "why": "Decides 3 open criteria across 3 trials",
+    "criterion_refs": [
+     "NCT07776509:I5",
+     "NCT07654374:E4",
+     "NCT07392190:I3"
+    ]
+   },
+   {
+    "question": "Is the patient currently taking any incretin-based medications (such as GLP-1 or GIP receptor agonists like Ozempic, Wegovy, Mounjaro, or Zepbound)?",
+    "why": "Decides 3 open criteria across 3 trials",
+    "criterion_refs": [
+     "NCT07776509:I4",
+     "NCT07392190:I1",
+     "NCT07890376:E6"
+    ]
+   },
+   {
+    "question": "Has the patient ever had, or are they planning to have, any surgical or endoscopic weight-loss procedures (such as gastric bypass or sleeve gastrectomy)?",
+    "why": "Decides 3 open criteria across 2 trials",
+    "criterion_refs": [
+     "NCT07654374:E5",
+     "NCT07392190:E1",
+     "NCT07392190:E2"
+    ]
+   }
+  ],
+  "asked": [],
+  "answers": [],
+  "changes": [],
+  "notes": [],
+  "meta": {
+   "seconds": 38.4,
+   "tokens": {
+    "by_agent": {
+     "Intake": {
+      "input": 700,
+      "output": 693,
+      "requests": 1
+     },
+     "Matcher": {
+      "input": 8127,
+      "output": 15571,
+      "requests": 6
+     },
+     "Question": {
+      "input": 2283,
+      "output": 4923,
+      "requests": 1
+     }
+    },
+    "input": 11110,
+    "output": 21187,
+    "requests": 8
+   },
+   "statuses": {
+    "NCT07106879": "possible",
+    "NCT07776509": "possible",
+    "NCT07890376": "possible",
+    "NCT07654374": "possible",
+    "NCT07392190": "possible",
+    "NCT06897475": "ineligible"
+   }
+  }
+ },
+ "round2": {
+  "round": 2,
+  "message": "",
+  "disclaimer": "Screening aid only. Eligibility is decided by each trial's study team.",
+  "profile_text": "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.\n\nFollow-up answers:\nQ: Has the patient's body weight changed by more than 3% (or more than 11 pounds / 5 kg) in the past 3 months?\nA: Weight has been stable for the past year.\nQ: Is the patient currently taking any incretin-based medications (such as GLP-1 or GIP receptor agonists like Ozempic, Wegovy, Mounjaro, or Zepbound)?\nA: Only metformin and lisinopril; never on GLP-1 drugs like Ozempic.\nQ: Has the patient ever had, or are they planning to have, any surgical or endoscopic weight-loss procedures (such as gastric bypass or sleeve gastrectomy)?\nA: Weight has been stable for the past year.",
+  "removed": [],
+  "profile": {
+   "age": 62,
+   "sex": "female",
+   "location": "New York, NY",
+   "latitude": 40.71,
+   "longitude": -74.01,
+   "conditions": [
+    "type 2 diabetes",
+    "hypertension"
+   ],
+   "medications": [
+    "metformin 1000 mg twice daily",
+    "lisinopril"
+   ],
+   "labs_and_vitals": [
+    "HbA1c 8.4% (October 2026)",
+    "BMI 33"
+   ],
+   "other_facts": [
+    "Diagnosed with type 2 diabetes 8 years ago",
+    "No history of heart attack or stroke",
+    "Blood pressure controlled on lisinopril"
+   ],
+   "search_terms": [
+    "type 2 diabetes"
+   ]
+  },
+  "search_note": "",
+  "filtered_out": [
+   "NCT07216391: Maximum age is 34",
+   "NCT06525259: Maximum age is 15",
+   "NCT07282613: Maximum age is 18",
+   "NCT06329544: Maximum age is 45",
+   "NCT07668336: Maximum age is 17"
+  ],
+  "results": [
+   {
+    "trial": {
+     "nct_id": "NCT07106879",
+     "title": "Non-interventional Pre-screening Protocol Aims to Evaluate Participants for Potential Trial Eligibility in Future Clinical Trials/Studies Focusing on Metabolic and Psychiatric Health.",
+     "url": "https://clinicaltrials.gov/study/NCT07106879",
+     "conditions": [
+      "Cardiovascular Diseases",
+      "Metabolic Syndrome",
+      "Obesity",
+      "Prediabetes",
+      "Mental Health Disorders",
+      "Endocrine Dysfunction",
+      "Type 2 Diabetes Mellitus (T2DM)",
+      "Chronic Kidney Disease (CKD)"
+     ],
+     "inclusion": [
+      "Any participant of age 18 years and over",
+      "Who are willing to provide informed consent and participate in the pre-screening study and comply with study procedures."
+     ],
+     "exclusion": [
+      "Pregnant or breastfeeding individuals",
+      "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "Individuals having known history of drug/alcohol misuse",
+      "Individuals having medical conditions that, in the investigator's opinion, could compromise the integrity of the screening process or pose significant risks to the participant's health."
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": true,
+     "locations": [
+      "Clindove Research LLC, Brooklyn, New York"
+     ],
+     "nearest_miles": 5.2,
+     "contact": "Nelly Cohen, MD \u00b7 516-518-3239 \u00b7 study@clindoveresearch.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient is a 62-year-old woman with type 2 diabetes who meets the age criterion, but status regarding cognitive impairment, drug/alcohol misuse, other study participation, and psychiatric conditions is unknown.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Any participant of age 18 years and over",
+      "label": "included",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Who are willing to provide informed consent and participate in the pre-screening study and comply with study procedures.",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Pregnant or breastfeeding individuals",
+      "label": "not excluded",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having severe cognitive impairment or inability to provide informed consent",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having acute psychiatric emergencies requiring immediate intervention/hospitalization",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals who are currently participating in another research study that conflicts with pre-screening data collection",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Individuals having known history of drug/alcohol misuse",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Individuals having known history of drug/alcohol misuse",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Individuals having medical conditions that, in the investigator's opinion, could compromise the integrity of the screening process or pose significant risks to the participant's health.",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     }
+    ],
+    "open_count": 4,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07654374",
+     "title": "A Study of Aleniglipron in Adults With Obesity or Overweight and Type 2 Diabetes Mellitus (ACCOMPLISH-2)",
+     "url": "https://clinicaltrials.gov/study/NCT07654374",
+     "conditions": [
+      "Obesity",
+      "Overweight",
+      "Chronic Weight Management",
+      "Type2 Diabetes Mellitus"
+     ],
+     "inclusion": [
+      "Signed Informed Consent",
+      "Have a BMI \u226527.0 kg/m2 at Screening",
+      "Have a diagnosis of T2DM according to the WHO classification or other locally applicable standards, with HbA1c \u22656.5% (\u226553 mmol/mol) to \u226410% (86 mmol/mol) at Screening"
+     ],
+     "exclusion": [
+      "Have type 1 diabetes, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2DM.",
+      "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within 180 days prior to Screening.",
+      "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
+      "Self-reported change in body weight >5 kg (11 pounds) within 3 months before Screening.",
+      "Have prior or planned surgical or non-surgical treatment for obesity."
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 79.0,
+     "sex": "ALL",
+     "healthy_volunteers": true,
+     "locations": [
+      "ACCOMPLISH-2 Research Site, Brooklyn, New York",
+      "ACCOMPLISH-2 Research Site, The Bronx, New York",
+      "ACCOMPLISH-2 Research Site, Waterbury, Connecticut"
+     ],
+     "nearest_miles": 5.2,
+     "contact": "Medical Director \u00b7 1-650-457-1959 \u00b7 GSBRClinicalTrials@structuretx.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient is a 62-year-old woman with type 2 diabetes and obesity who meets the BMI and HbA1c criteria, but is missing details regarding history of diabetic ketoacidosis, hypoglycemia, diabetic retinopathy treatments, and bariatric procedures.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Signed Informed Consent",
+      "label": "not applicable",
+      "evidence": "",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Have a BMI \u226527.0 kg/m2 at Screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "most recent BMI",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a diagnosis of T2DM according to the WHO classification or other locally applicable standards, with HbA1c \u22656.5% (\u226553 mmol/mol) to \u226410% (86 mmol/mol) at Screening",
+      "label": "included",
+      "evidence": "type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2DM.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of ketoacidosis or hyperosmolar state/coma",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within 180 days prior to Screening.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of severe hypoglycemia or hypoglycemia unawareness",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "current or planned treatment for diabetic retinopathy or macular edema",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Self-reported change in body weight >5 kg (11 pounds) within 3 months before Screening.",
+      "label": "not excluded",
+      "evidence": "Weight has been stable for the past year.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have prior or planned surgical or non-surgical treatment for obesity.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of or plans for surgical or non-surgical obesity treatment",
+      "note": ""
+     }
+    ],
+    "open_count": 5,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07890376",
+     "title": "A Study to Investigate the Effect of LY4086940 Versus Placebo in Participants With Obesity or Overweight and Without Type 2 Diabetes",
+     "url": "https://clinicaltrials.gov/study/NCT07890376",
+     "conditions": [
+      "Obesity",
+      "Overweight"
+     ],
+     "inclusion": [
+      "Meet inclusion criteria under Master Protocol CWMM (NCT06143956)"
+     ],
+     "exclusion": [
+      "In addition to exclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational diabetes",
+      "Have a laboratory value suggestive of diabetes",
+      "Have any of the following cardiovascular conditions within 6 months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "Have a known personal or family history (first-degree relative) of multiple endocrine neoplasia type 2A or 2B, thyroid C-cell hyperplasia, or medullary thyroid carcinoma.",
+      "Within 6 months prior to screening, have taken medications (prescribed or over the counter) or alternative remedies (including herbal or nutritional supplements) that promote weight loss"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 75.0,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "Stamford Therapeutics Consortium, Stamford, Connecticut",
+      "Lucida Clinical Trials, New Bedford, Massachusetts",
+      "Knownwell, Needham, Massachusetts"
+     ],
+     "nearest_miles": 34.2,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "possible",
+    "summary": "The patient is excluded due to her history of type 2 diabetes and an HbA1c of 8.4%, while her eligibility under the Master Protocol CWMM remains unknown.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Meet inclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "eligibility status under Master Protocol CWMM (NCT06143956)",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "In addition to exclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "compliance with exclusion criteria under Master Protocol CWMM (NCT06143956)",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational diabetes",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Have any prior diagnosis of type 2 diabetes, type 1 diabetes, or rare forms of diabetes mellitus, except gestational dia",
+      "note": "'excluded' was not backed by a quote from the profile"
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have a laboratory value suggestive of diabetes",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Have a laboratory value suggestive of diabetes",
+      "note": "'excluded' was not backed by a quote from the profile"
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have any of the following cardiovascular conditions within 6 months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of unstable angina or hospitalization due to congestive heart failure",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have a known personal or family history (first-degree relative) of multiple endocrine neoplasia type 2A or 2B, thyroid C-cell hyperplasia, or medullary thyroid carcinoma.",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "personal or family history of medullary thyroid carcinoma or multiple endocrine neoplasia",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Within 6 months prior to screening, have taken medications (prescribed or over the counter) or alternative remedies (including herbal or nutritional supplements) that promote weight loss",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "Within 6 months prior to screening, have taken medications (prescribed or over the counter) or alternative remedies (inc",
+      "note": "'not excluded' was not backed by a quote from the profile"
+     }
+    ],
+    "open_count": 7,
+    "reasons": []
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07776509",
+     "title": "A Study to Evaluate Effect of AZD6234 as an Adjunct to Incretin-based Therapies in Adult Participants With Obesity or Overweight With Weight-related Comorbidity With or Without Type 2 Diabetes Mellitus",
+     "url": "https://clinicaltrials.gov/study/NCT07776509",
+     "conditions": [
+      "Obesity or Overweight",
+      "Weight-Related Comorbidity",
+      "With/Without Diabetes Mellitus, Type 2"
+     ],
+     "inclusion": [
+      "Males \\& females (inclusive of all gender identities) age \u226518 years",
+      "BMI \u2265 30 kg/m2 OR BMI \u2265 27 kg/m2 with at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea, cardiovascular disease, heart failure, chronic kidney disease, metabolic dysfunction associated steatotic liver disease, osteoarthritis of the knee, or stress urinary incontinence",
+      "For participants with T2DM only:; Diagnosed with T2DM \u2265 90 days prior to Screening; HbA1c value at Screening of \u22656.0% (42 mmol/mol) and \u22649.0% (75 mmol/mol) managed with diet and exercise alone or with a stable dose of any oral glycaemic-lowering agent and/or incretin-based medication",
+      "Receiving a stable dose of incretin- based medications at a dose level that is sufficient for chronic weight management for at least 3 months prior to Screening and Randomisation.",
+      "Stable body weight (\u2264 3% body weight change) for at least 3 months prior to Randomisation",
+      "History of at least one self-reported unsuccessful attempt to lose body weight in their lifetime"
+     ],
+     "exclusion": [
+      "Obesity primarily caused by other endocrine disorders",
+      "Type 1 diabetes mellitus",
+      "Significant hepatobiliary disease and/or any of the following results at Screening:; ALT \u2265 3.0 \u00d7 ULN; AST \u2265 3.0 \u00d7 ULN; TBL > 1.5 \u00d7 ULN (except for cases of known Gilbert's Syndrome)",
+      "Use of insulin therapy for T2DM within 3 months prior to screening"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "Research Site, Somerset, New Jersey",
+      "Research Site, Beltsville, Maryland",
+      "Research Site, Oxon Hill, Maryland"
+     ],
+     "nearest_miles": 29.1,
+     "contact": "AstraZeneca Clinical Study Information Center \u00b7 1-877-240-9479 \u00b7 information.center@astrazeneca.com",
+     "source": "live"
+    },
+    "status": "ineligible",
+    "summary": "The patient meets several inclusion criteria, including age, BMI, T2DM diagnosis duration and HbA1c, but does not meet the requirement of taking incretin-based medications.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Males \\& females (inclusive of all gender identities) age \u226518 years",
+      "label": "included",
+      "evidence": "62-year-old woman",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "BMI \u2265 30 kg/m2 OR BMI \u2265 27 kg/m2 with at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea, cardiovascular disease, heart failure, chronic kidney disease, metabolic dysfunction associated steatotic liver disease, osteoarthritis of the knee, or stress urinary incontinence",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "For participants with T2DM only:; Diagnosed with T2DM \u2265 90 days prior to Screening; HbA1c value at Screening of \u22656.0% (42 mmol/mol) and \u22649.0% (75 mmol/mol) managed with diet and exercise alone or with a stable dose of any oral glycaemic-lowering agent and/or incretin-based medication",
+      "label": "included",
+      "evidence": "type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I4",
+      "kind": "inclusion",
+      "text": "Receiving a stable dose of incretin- based medications at a dose level that is sufficient for chronic weight management for at least 3 months prior to Screening and Randomisation.",
+      "label": "not included",
+      "evidence": "Only metformin and lisinopril; never on GLP-1 drugs like Ozempic.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I5",
+      "kind": "inclusion",
+      "text": "Stable body weight (\u2264 3% body weight change) for at least 3 months prior to Randomisation",
+      "label": "included",
+      "evidence": "Weight has been stable for the past year.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I6",
+      "kind": "inclusion",
+      "text": "History of at least one self-reported unsuccessful attempt to lose body weight in their lifetime",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of unsuccessful weight loss attempts",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Obesity primarily caused by other endocrine disorders",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "cause of obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Type 1 diabetes mellitus",
+      "label": "not excluded",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Significant hepatobiliary disease and/or any of the following results at Screening:; ALT \u2265 3.0 \u00d7 ULN; AST \u2265 3.0 \u00d7 ULN; TBL > 1.5 \u00d7 ULN (except for cases of known Gilbert's Syndrome)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "liver function test results (ALT, AST, TBL)",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Use of insulin therapy for T2DM within 3 months prior to screening",
+      "label": "not excluded",
+      "evidence": "Only metformin and lisinopril",
+      "missing_info": "",
+      "note": ""
+     }
+    ],
+    "open_count": 3,
+    "reasons": [
+     "I4: Receiving a stable dose of incretin- based medications at a dose level that is sufficient "
+    ]
+   },
+   {
+    "trial": {
+     "nct_id": "NCT07392190",
+     "title": "A Study of Eloralintide (LY3841136) in Participants With Persistent Obesity Who Are Treated With a Weekly Incretin",
+     "url": "https://clinicaltrials.gov/study/NCT07392190",
+     "conditions": [
+      "Overweight",
+      "Obesity"
+     ],
+     "inclusion": [
+      "Are on stable incretin therapy at screening",
+      "With persistent obesity or overweight defined as:; \u226530 kg/m2 OR; \u226527 kg/m2 with at least one existing obesity related complication at screening:; hypertension; dyslipidemia; obstructive sleep apnea; cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure), or; type 2 diabetes",
+      "Have a stable body weight (<5% body weight change) at screening"
+     ],
+     "exclusion": [
+      "Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)",
+      "Have a prior or planned endoscopic procedure and/or device-based therapy for obesity (prior device-based therapy acceptable if device removal was more than 6 months prior to screening)",
+      "Have type 1 diabetes",
+      "Have taken any of the following antihyperglycemic medications within 90 days before screening:; dipeptidyl peptidase-4 (DPP-4) inhibitors; amylin analogs; insulin",
+      "Have had within 90 days prior to screening:; heart attack; stroke; coronary artery revascularization; unstable angina, or; hospitalization due to congestive heart failure",
+      "Have a history or diagnosis of New York Heart Association Functional Classification Class IV congestive heart failure"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": null,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "NYU Langone Health, New York, New York",
+      "Weill Cornell Medical College, New York, New York",
+      "IMA Clinical Research Manhattan, New York, New York"
+     ],
+     "nearest_miles": 0.4,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "ineligible",
+    "summary": "The patient meets obesity and weight stability criteria, but she does not meet the inclusion criterion of being on stable incretin therapy since she only takes metformin.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Are on stable incretin therapy at screening",
+      "label": "not included",
+      "evidence": "Only metformin and lisinopril",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "With persistent obesity or overweight defined as:; \u226530 kg/m2 OR; \u226527 kg/m2 with at least one existing obesity related complication at screening:; hypertension; dyslipidemia; obstructive sleep apnea; cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure), or; type 2 diabetes",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a stable body weight (<5% body weight change) at screening",
+      "label": "included",
+      "evidence": "Weight has been stable for the past year.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have a prior or planned surgical treatment for obesity (liposuction, cryolipolysis, or abdominoplasty allowed if performed >1 year before screening)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "prior or planned surgical treatment for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have a prior or planned endoscopic procedure and/or device-based therapy for obesity (prior device-based therapy acceptable if device removal was more than 6 months prior to screening)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "prior or planned endoscopic procedure or device-based therapy for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes",
+      "label": "not excluded",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have taken any of the following antihyperglycemic medications within 90 days before screening:; dipeptidyl peptidase-4 (DPP-4) inhibitors; amylin analogs; insulin",
+      "label": "not excluded",
+      "evidence": "Only metformin and lisinopril",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Have had within 90 days prior to screening:; heart attack; stroke; coronary artery revascularization; unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "recent history of coronary artery revascularization, unstable angina, or heart failure hospitalization",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Have a history or diagnosis of New York Heart Association Functional Classification Class IV congestive heart failure",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of NYHA Class IV congestive heart failure",
+      "note": ""
+     }
+    ],
+    "open_count": 4,
+    "reasons": [
+     "I1: Are on stable incretin therapy at screening"
+    ]
+   },
+   {
+    "trial": {
+     "nct_id": "NCT06897475",
+     "title": "A Study of LY3457263 Compared With Placebo in Participants With Type 2 Diabetes on a Stable Dose of Semaglutide or Tirzepatide",
+     "url": "https://clinicaltrials.gov/study/NCT06897475",
+     "conditions": [
+      "Type 2 Diabetes"
+     ],
+     "inclusion": [
+      "Have type 2 diabetes",
+      "Have HbA1c \u22657.5% to \u226410.5% at screening",
+      "Have a body mass index (BMI) of \u226527 kilograms per square meter (kg/m2) at screening",
+      "Have had a stable body weight for the three months prior to screening",
+      "On stable treatment dose of one of the following incretins for at least three months prior to screening:; Injectable semaglutide (1 and 2 milligram (mg)); Injectable tirzepatide (5, 7.5, 10, 12.5 and 15 mg)"
+     ],
+     "exclusion": [
+      "Have type 1 diabetes, latent autoimmune diabetes, or history of ketoacidosis or hyperosmolar coma",
+      "Have a prior or planned surgical treatment for obesity",
+      "Have any of the following cardiovascular conditions within three months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "Have used insulin to control blood glucose within the past year (short-term use allowed)",
+      "Current use of prohibited oral antihyperglycemic medication (OAM) (including but not limited to, Dipeptidyl Peptidase IV Inhibitors (DPP-4i) and meglitinides) may be randomized if the prohibited OAM treatment was discontinued at least 3 months prior to screening; If participant has been on stable doses (for at least three months) of up to three permitted OAMs (limited to metformin, sodium-glucose cotransporter-2 (SGLT2) inhibitors, alpha-glucosidase inhibitors, sulfonylurea, and/or thiazolidinediones (TZD), they are permitted to participate in the study",
+      "Have taken any medications or alternative remedies for weight loss within three months prior to screening"
+     ],
+     "criteria_dropped": 0,
+     "min_age_years": 18.0,
+     "max_age_years": 75.0,
+     "sex": "ALL",
+     "healthy_volunteers": false,
+     "locations": [
+      "NYC Research INC, Long Island City, New York",
+      "Richmond University Medical Center, Staten Island, New York",
+      "Clinical Research of Philadelphia, Pennington, New Jersey"
+     ],
+     "nearest_miles": 4.0,
+     "contact": "Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or \u00b7 1-317-615-4559 \u00b7 LillyTrials@Lilly.com",
+     "source": "live"
+    },
+    "status": "ineligible",
+    "summary": "The patient has type 2 diabetes, a BMI of 33, and an HbA1c of 8.4%, but is not on the required treatment of semaglutide or tirzepatide, and details are missing regarding weight stability, insulin use, and prior bariatric surgery.",
+    "criteria": [
+     {
+      "criterion_id": "I1",
+      "kind": "inclusion",
+      "text": "Have type 2 diabetes",
+      "label": "included",
+      "evidence": "type 2 diabetes",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I2",
+      "kind": "inclusion",
+      "text": "Have HbA1c \u22657.5% to \u226410.5% at screening",
+      "label": "included",
+      "evidence": "HbA1c 8.4%",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I3",
+      "kind": "inclusion",
+      "text": "Have a body mass index (BMI) of \u226527 kilograms per square meter (kg/m2) at screening",
+      "label": "included",
+      "evidence": "BMI 33",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "I4",
+      "kind": "inclusion",
+      "text": "Have had a stable body weight for the three months prior to screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "stable body weight for the last three months",
+      "note": ""
+     },
+     {
+      "criterion_id": "I5",
+      "kind": "inclusion",
+      "text": "On stable treatment dose of one of the following incretins for at least three months prior to screening:; Injectable semaglutide (1 and 2 milligram (mg)); Injectable tirzepatide (5, 7.5, 10, 12.5 and 15 mg)",
+      "label": "not included",
+      "evidence": "Takes metformin 1000 mg twice daily.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E1",
+      "kind": "exclusion",
+      "text": "Have type 1 diabetes, latent autoimmune diabetes, or history of ketoacidosis or hyperosmolar coma",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "history of ketoacidosis or hyperosmolar coma",
+      "note": ""
+     },
+     {
+      "criterion_id": "E2",
+      "kind": "exclusion",
+      "text": "Have a prior or planned surgical treatment for obesity",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "prior or planned surgical treatment for obesity",
+      "note": ""
+     },
+     {
+      "criterion_id": "E3",
+      "kind": "exclusion",
+      "text": "Have any of the following cardiovascular conditions within three months prior to screening:; acute myocardial infarction; cerebrovascular accident (stroke); unstable angina, or; hospitalization due to congestive heart failure",
+      "label": "not excluded",
+      "evidence": "No history of heart attack or stroke.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E4",
+      "kind": "exclusion",
+      "text": "Have used insulin to control blood glucose within the past year (short-term use allowed)",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "insulin use within the past year",
+      "note": ""
+     },
+     {
+      "criterion_id": "E5",
+      "kind": "exclusion",
+      "text": "Current use of prohibited oral antihyperglycemic medication (OAM) (including but not limited to, Dipeptidyl Peptidase IV Inhibitors (DPP-4i) and meglitinides) may be randomized if the prohibited OAM treatment was discontinued at least 3 months prior to screening; If participant has been on stable doses (for at least three months) of up to three permitted OAMs (limited to metformin, sodium-glucose cotransporter-2 (SGLT2) inhibitors, alpha-glucosidase inhibitors, sulfonylurea, and/or thiazolidinediones (TZD), they are permitted to participate in the study",
+      "label": "not excluded",
+      "evidence": "Takes metformin 1000 mg twice daily.",
+      "missing_info": "",
+      "note": ""
+     },
+     {
+      "criterion_id": "E6",
+      "kind": "exclusion",
+      "text": "Have taken any medications or alternative remedies for weight loss within three months prior to screening",
+      "label": "not enough information",
+      "evidence": "",
+      "missing_info": "medications or alternative remedies for weight loss",
+      "note": ""
+     }
+    ],
+    "open_count": 5,
+    "reasons": [
+     "I5: On stable treatment dose of one of the following incretins for at least three months prior"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "question": "Has the patient had any episodes of severe hypoglycemia or hypoglycemia unawareness within the past 180 days?",
+    "why": "Decides 1 open criterion across 1 trial",
+    "criterion_refs": [
+     "NCT07654374:E2"
+    ]
+   },
+   {
+    "question": "Is the patient currently receiving or planning to receive treatment for diabetic retinopathy or macular edema?",
+    "why": "Decides 1 open criterion across 1 trial",
+    "criterion_refs": [
+     "NCT07654374:E3"
+    ]
+   },
+   {
+    "question": "Does the patient have a known personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia type 2 (MEN 2)?",
+    "why": "Decides 1 open criterion across 1 trial",
+    "criterion_refs": [
+     "NCT07890376:E5"
+    ]
+   }
+  ],
+  "asked": [
+   "Has the patient's body weight changed by more than 3% (or more than 11 pounds / 5 kg) in the past 3 months?",
+   "Is the patient currently taking any incretin-based medications (such as GLP-1 or GIP receptor agonists like Ozempic, Wegovy, Mounjaro, or Zepbound)?",
+   "Has the patient ever had, or are they planning to have, any surgical or endoscopic weight-loss procedures (such as gastric bypass or sleeve gastrectomy)?"
+  ],
+  "answers": [
+   {
+    "question": "Has the patient's body weight changed by more than 3% (or more than 11 pounds / 5 kg) in the past 3 months?",
+    "answer": "Weight has been stable for the past year."
+   },
+   {
+    "question": "Is the patient currently taking any incretin-based medications (such as GLP-1 or GIP receptor agonists like Ozempic, Wegovy, Mounjaro, or Zepbound)?",
+    "answer": "Only metformin and lisinopril; never on GLP-1 drugs like Ozempic."
+   },
+   {
+    "question": "Has the patient ever had, or are they planning to have, any surgical or endoscopic weight-loss procedures (such as gastric bypass or sleeve gastrectomy)?",
+    "answer": "Weight has been stable for the past year."
+   }
+  ],
+  "changes": [
+   {
+    "nct_id": "NCT07776509",
+    "title": "A Study to Evaluate Effect of AZD6234 as an Adjunct to Incretin-based Therapies in Adult Participants With Obesity or Overweight With Weight-related Comorbidity With or Without Type 2 Diabetes Mellitus",
+    "before": "possible",
+    "after": "ineligible"
+   },
+   {
+    "nct_id": "NCT07392190",
+    "title": "A Study of Eloralintide (LY3841136) in Participants With Persistent Obesity Who Are Treated With a Weekly Incretin",
+    "before": "possible",
+    "after": "ineligible"
+   }
+  ],
+  "notes": [],
+  "meta": {
+   "seconds": 24.1,
+   "tokens": {
+    "by_agent": {
+     "Matcher": {
+      "input": 6067,
+      "output": 10631,
+      "requests": 4
+     },
+     "Question": {
+      "input": 1783,
+      "output": 2700,
+      "requests": 1
+     }
+    },
+    "input": 7850,
+    "output": 13331,
+    "requests": 5
+   },
+   "statuses": {
+    "NCT07106879": "possible",
+    "NCT07654374": "possible",
+    "NCT07890376": "possible",
+    "NCT07776509": "ineligible",
+    "NCT07392190": "ineligible",
+    "NCT06897475": "ineligible"
+   }
+  }
+ }
+}

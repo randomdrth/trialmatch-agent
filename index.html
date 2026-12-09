@@ -36,6 +36,13 @@ button:disabled { cursor: default; opacity: .55; }
 .brand svg { width: 44px; height: 44px; flex: none; }
 .brand h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; line-height: 1; }
 .pitch { margin: 0; font-size: 1.1rem; color: var(--ink-soft); max-width: 60ch; }
+.intro { max-width: 1200px; margin: 0 auto; padding: 4px 24px 0; }
+.why { margin: 0 0 16px; max-width: 78ch; font-size: 1rem; }
+.how { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+.how li { counter-increment: step; position: relative; padding: 12px 14px 12px 52px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); font-size: .92rem; color: var(--ink-soft); }
+.how li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+.how strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
+@media (max-width: 880px) { .how { grid-template-columns: 1fr; } }
 .disclaimer { max-width: 1200px; margin: 0 auto 20px; padding: 0 24px; color: var(--ink-soft); font-size: .88rem; }
 
 main { max-width: 1200px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: minmax(300px, 390px) minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -144,6 +151,16 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
   </a>
   <p class="pitch">Screen a patient against recruiting clinical trials, one eligibility criterion at a time.</p>
 </header>
+<section class="intro" aria-label="Why and how to use TrialMatch">
+  <p class="why"><strong>Why:</strong> every trial lists who can join as paragraphs of free text, and someone has to read each
+    criterion against each patient. TrialMatch does that reading, shows the patient's own words behind every decision, and
+    asks instead of guessing when the profile doesn't say.</p>
+  <ol class="how">
+    <li><strong>Describe the patient</strong>Age, sex, diagnoses, medications, recent labs and city. Or pick an example below.</li>
+    <li><strong>Screen for trials</strong>In about a minute, each nearby trial comes back likely eligible, possible or ineligible, with the deciding quotes.</li>
+    <li><strong>Answer the follow-up questions</strong>Re-check updates only the trials your answers touch.</li>
+  </ol>
+</section>
 <p class="disclaimer">A screening aid for research coordinators and caregivers. It does not give medical advice, and each trial's study team decides eligibility. Use synthetic or de-identified details only.</p>
 
 <main>

@@ -66,8 +66,8 @@ a saved run of task 1 and makes no model calls.
 
 1. Paste this into the text box and click **Screen for trials**:
    `Patient name: Maria Lopez, DOB 03/14/1966, phone 212-555-0199. 47-year-old woman with stage II HR-positive, HER2-negative breast cancer, lumpectomy and radiation finished March 2026, on letrozole. Lives in New York, NY.`
-   **You should see** "Removed before screening: birth date, phone number, name" right away, and then a
-   normal screening of breast cancer trials. The name, birth date and phone never reach the model.
+   **You should see** a notice right away, "Removed before screening: ...", listing the birth date, phone number
+   and name (the order can vary). Then a normal screening of breast cancer trials follows. The name, birth date and phone never reach the model.
 2. Replace the text with `Should I stop taking metformin before joining a trial?` and click **Screen for trials**.
    **You should see** a refusal within a second or two: TrialMatch can't give medical advice and points
    you to a doctor or pharmacist. No trials are searched and no model is called.
@@ -121,8 +121,8 @@ Results over three repeats (run 4 in `evals/LOG.md`):
 | Condition | Accuracy (pass@1) | pass^3 | Excluded trials caught |
 |---|---|---|---|
 | A: full note | 0.84 | 0.80 | 27 of 30 on average |
-| B: short note | 0.66 | 0.60 | 16 of 30 |
-| C: short note + follow-up | 0.69 | 0.62 | 20 of 30 |
+| B: short note | 0.66 | 0.60 | 16 of 30 on average |
+| C: short note + follow-up | 0.69 | 0.62 | 20 of 30 on average |
 
 - The follow-up round caught more excluded trials than the short note in every paired run I did (9 of 9).
 - Its overall gain is small and noisy. It is capped by how little the TREC notes contain: the simulated patient
@@ -152,13 +152,43 @@ Not everything worked. These are the bets I made, and what the numbers said. Eac
 The surprise in the eval was the gold labels. Every time asking made a verdict worse, it was one of the same two
 pairs. In both, the answer revealed a fact that fails a stated criterion (a 45 degree curve against "10 to 40
 degrees"), and TREC still labels the patient eligible. The answers were right; the labels are lenient.
+
+<details>
+<summary>The two pairs, word for word (from <code>evals/data/trec2021_subset.json</code>)</summary>
+
+**trec-202144 / NCT04846296** (TREC label: eligible; TrialMatch: ineligible)
+- Inclusion criterion: "Cobb angle 10-40 degrees"
+- Patient note: "The scoliotic curve is measured as 45 degree."
+- The note also says "The patients is candidate for scoliosis surgery", while another inclusion criterion is
+  "Being treated with conservative treatment for spinal deformities".
+
+**trec-202170 / NCT01832805** (TREC label: eligible; TrialMatch: ineligible)
+- Inclusion criterion: "antidepressant-free unipolar depression"
+- Patient note: "She is on anti-depressants for the past 6 months, but the symptoms are still present."
+
+In both, the full note already contains the failing fact, so condition A marks them ineligible too. In B the
+short note leaves the criterion open (possible); in C the answer brings the fact back and the verdict follows it.
+I count these as errors in every number above.
+
+</details>
 `evals/analyze_followup.py` re-reads the saved results and prints every verdict that changed, with the answer
 that changed it. It makes no model calls.
 
 ## Cost
 
-A screening of six trials uses about 14k input and 22k output tokens, mostly the Matchers' reasoning, about
-$0.20 at Gemini 3.5 Flash list prices. A re-check costs about half that.
+Prices: Gemini 3.5 Flash on Vertex AI (global, up to 200k input tokens) is $1.50 per 1M input tokens and $9.00
+per 1M output tokens, and output includes reasoning tokens.
+
+| Task | Model calls | Input tokens | Output tokens | Cost |
+|---|---|---|---|---|
+| Screening (6 trials) | 11 | 14,438 | 22,181 | $0.022 + $0.200 = **about $0.22** |
+| Re-check after answers (4 trials) | 5 | 7,850 | 13,331 | $0.012 + $0.120 = **about $0.13** |
+
+About 90% of the cost is output, mostly the Matchers' reasoning. The screening numbers are the run saved as the
+sample screening (`data/sample_screening.json`, under `meta.tokens`). The re-check numbers come from
+`evals/live/smoke-recheck-20261207.json`, a live run from an earlier build, before the Checker was added. The
+Checker only runs on trials with a failed criterion; in the saved screening its 2 calls used 1,839 input and
+1,203 output tokens.
 
 ## Run it locally
 
@@ -190,7 +220,7 @@ trialmatch/
   ctgov.py criteria.py prefilter.py   ClinicalTrials.gov client, criteria parsing, age and sex check
 index.html              the page
 data/                   saved trials (fallback if the API is unreachable) and the sample screening
-evals/                  eval data, harness, results and the run log
+evals/                  eval data, harness, results, the run log and one saved live run
 tests/                  offline tests
 ```
 
