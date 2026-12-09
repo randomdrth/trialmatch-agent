@@ -21,6 +21,10 @@ I wanted a tool that does that reading and is honest about what it doesn't know.
 criterion as met or failed without quoting the patient's record, say "open" when the record is silent instead
 of guessing, and turn the open criteria into the two or three questions worth asking next.
 
+I built it for caregivers first: someone helping a family member with an illness look for a trial that could mean
+a new treatment and closer care, usually without a research team to ask. Research coordinators, who screen
+patients for trials as their job, can use it the same way.
+
 TrialMatch is a screening aid. It never gives medical advice, and each trial's study team decides who
 enrolls.
 
