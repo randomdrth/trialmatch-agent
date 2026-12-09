@@ -228,5 +228,5 @@ tests/                  offline tests
 
 - The eval uses synthetic notes and a simulated patient, not real coordinators or real records.
 - Trials with more than 30 criteria are checked on the first 30. The card says how many were skipped.
-- Verdicts are a starting point for a coordinator, not a decision. Every criterion links back to its quote so
+- Verdicts are a starting point for a caregiver or coordinator, not a decision. Every criterion links back to its quote so
   a person can check it.

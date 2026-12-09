@@ -92,6 +92,7 @@ textarea { width: 100%; min-height: 170px; resize: vertical; font: inherit; colo
 .sieve-label { font-size: .92rem; color: var(--ink-soft); }
 .sieve-label b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .sieve-status { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--rule); color: var(--ink-soft); font-size: .92rem; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.elapsed { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .sieve-status .copy { margin-left: auto; background: var(--sheet); color: var(--teal); border: 1px solid var(--teal); border-radius: 6px; padding: 4px 12px; font-weight: 700; font-size: .88rem; }
 .copied { color: var(--met); font-size: .88rem; }
 @media (max-width: 560px) { .sieve-row { grid-template-columns: 1fr; gap: 2px; } .sieve-label { text-align: center; } }
@@ -161,7 +162,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
     <li><strong>Answer the follow-up questions</strong>Re-check updates only the trials your answers touch.</li>
   </ol>
 </section>
-<p class="disclaimer">A screening aid for research coordinators and caregivers. It does not give medical advice, and each trial's study team decides eligibility. Use synthetic or de-identified details only.</p>
+<p class="disclaimer">A screening aid for caregivers and research coordinators. It does not give medical advice, and each trial's study team decides eligibility. Use synthetic or de-identified details only.</p>
 
 <main>
   <section class="sheet patient" aria-labelledby="patient-h">
@@ -173,7 +174,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
       <div class="examples" aria-label="Example patients">
         <button type="button" data-example="diabetes">Type 2 diabetes, NYC</button>
         <button type="button" data-example="breast">Breast cancer, NYC</button>
-        <button type="button" data-example="heart">Heart failure, Los Angeles</button>
+        <button type="button" data-example="heart">Heart failure, Brooklyn</button>
       </div>
       <div class="actions">
         <button class="primary" id="match-btn" type="submit">Screen for trials</button>
@@ -197,7 +198,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
 const EXAMPLES = {
   diabetes: "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.",
   breast: "47-year-old woman with stage II hormone receptor-positive, HER2-negative breast cancer. Lumpectomy and radiation finished in March 2026, now on letrozole. Postmenopausal. ECOG 0. No other major illnesses. Lives in New York, NY.",
-  heart: "71-year-old man with heart failure with reduced ejection fraction, EF 30% on echo in September 2026, NYHA class II. On sacubitril/valsartan, carvedilol and spironolactone. Also has type 2 diabetes on metformin. Lives in Los Angeles, CA.",
+  heart: "71-year-old man with heart failure with reduced ejection fraction, EF 30% on echo in September 2026, NYHA class II. On sacubitril/valsartan, carvedilol and spironolactone. Also has type 2 diabetes on metformin. Lives in Brooklyn, NY.",
 };
 const STATUS = {
   "likely eligible": ["v-likely", "Likely eligible", "met"], "possible": ["v-possible", "Possible", "open"],
@@ -212,7 +213,11 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const miles = (m) => { const n = Math.max(1, Math.round(m)); return `${n} mile${n === 1 ? "" : "s"}`; };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-let screening = null, previous = null, busy = false;
+let screening = null, previous = null, busy = false, runStart = 0, timer = null;
+const elapsedText = () => {
+  const t = Math.floor((Date.now() - runStart) / 1000);
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} elapsed, most runs take about a minute`;
+};
 
 /* ---------- Sieve: the logo, live ----------
    Four rows narrowing like the pipeline: trials found, set aside for age or sex, checked
@@ -245,6 +250,7 @@ function renderSieve() {
       <div class="sieve-row${active("questions")}"><div class="dots">${row4}</div>
         <div class="sieve-label">${s.stage === "done" ? `<b>${s.shortlist}</b> still in play` : "Shortlist"}</div></div>
       <div class="sieve-status"><span id="status-text" role="status">${esc(s.status)}</span>
+        ${s.stage !== "done" && runStart ? `<span class="elapsed" id="elapsed">${elapsedText()}</span>` : ""}
         ${s.stage === "done" && s.shortlist ? `<button type="button" class="copy" id="copy-btn">Copy shortlist</button><span class="copied" id="copied" role="status"></span>` : ""}</div>
     </div>`;
   if (s.stage === "done" && s.shortlist) $("copy-btn").addEventListener("click", copyShortlist);
@@ -303,27 +309,44 @@ function setBusy(on) {
   document.querySelectorAll("#questions button").forEach((b) => (b.disabled = on));
 }
 
+const STALL_MS = 45000;      // the server sends a keepalive every few seconds, so silence this long means the connection died
+const MAX_RUN_MS = 200000;   // the server stops a screening at 150 s; this is the page's own backstop
+
 async function run(url, body) {
   setBusy(true);
+  runStart = Date.now();
+  if (sieve.stage !== "idle") renderSieve();
+  const controller = new AbortController();
+  let lastData = Date.now(), finished = false, why = "";
+  timer = setInterval(() => {
+    const el = $("elapsed"); if (el) el.textContent = elapsedText();
+    if (Date.now() - lastData > STALL_MS) { why = "The connection to the server went quiet."; controller.abort(); }
+    else if (Date.now() - runStart > MAX_RUN_MS) { why = "The screening took too long."; controller.abort(); }
+  }, 1000);
+  const handleOnce = (ev) => { if (ev.type === "done" || ev.type === "error") finished = true; handle(ev); };
   try {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: controller.signal });
     if (!res.ok || !res.body) throw new Error(`The server answered ${res.status}.`);
     const reader = res.body.getReader(), decoder = new TextDecoder();
     let buffer = "";
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
+      lastData = Date.now();
       buffer += decoder.decode(value, { stream: true });
       let i;
       while ((i = buffer.indexOf("\n\n")) >= 0) {
         const chunk = buffer.slice(0, i); buffer = buffer.slice(i + 2);
         const line = chunk.split("\n").find((l) => l.startsWith("data: "));
-        if (line) handle(JSON.parse(line.slice(6)));
+        if (line) handleOnce(JSON.parse(line.slice(6)));
       }
     }
+    if (!finished) showError("The connection to the server closed before the screening finished.");
   } catch (err) {
-    showError(err.message);
+    showError(err.name === "AbortError" ? why : err.message);
   } finally {
+    clearInterval(timer); timer = null; runStart = 0;
+    const el = $("elapsed"); if (el) el.remove();
     setBusy(false);
   }
 }
