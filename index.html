@@ -35,9 +35,9 @@ button:disabled { cursor: default; opacity: .55; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .brand svg { width: 44px; height: 44px; flex: none; }
 .brand h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; line-height: 1; }
-.pitch { margin: 0; font-size: 1.1rem; color: var(--ink-soft); max-width: 60ch; }
+.pitch { margin: 0; font-size: 1.1rem; color: var(--ink-soft); }
 .intro { max-width: 1200px; margin: 0 auto; padding: 4px 24px 0; }
-.why { margin: 0 0 16px; max-width: 78ch; font-size: 1rem; }
+.why { margin: 0 0 16px; font-size: 1rem; text-wrap: pretty; }
 .how { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
 .how li { counter-increment: step; position: relative; padding: 12px 14px 12px 52px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); font-size: .92rem; color: var(--ink-soft); }
 .how li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
@@ -152,9 +152,9 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
   <p class="pitch">Screen a patient against recruiting clinical trials, one eligibility criterion at a time.</p>
 </header>
 <section class="intro" aria-label="Why and how to use TrialMatch">
-  <p class="why"><strong>Why:</strong> every trial lists who can join as paragraphs of free text, and someone has to read each
-    criterion against each patient. TrialMatch does that reading, shows the patient's own words behind every decision, and
-    asks instead of guessing when the profile doesn't say.</p>
+  <p class="why"><strong>Why I built this:</strong> every trial lists who can join as paragraphs of free text, and someone has
+    to read each criterion against each patient before anyone gets referred. I built TrialMatch to do that reading. It shows the
+    patient's own words behind every decision, and when the profile doesn't say enough, it asks instead of guessing.</p>
   <ol class="how">
     <li><strong>Describe the patient</strong>Age, sex, diagnoses, medications, recent labs and city. Or pick an example below.</li>
     <li><strong>Screen for trials</strong>In about a minute, each nearby trial comes back likely eligible, possible or ineligible, with the deciding quotes.</li>
@@ -173,7 +173,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
       <div class="examples" aria-label="Example patients">
         <button type="button" data-example="diabetes">Type 2 diabetes, NYC</button>
         <button type="button" data-example="breast">Breast cancer, NYC</button>
-        <button type="button" data-example="heart">Heart failure, Brooklyn</button>
+        <button type="button" data-example="heart">Heart failure, Los Angeles</button>
       </div>
       <div class="actions">
         <button class="primary" id="match-btn" type="submit">Screen for trials</button>
@@ -197,7 +197,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; font-size: .85
 const EXAMPLES = {
   diabetes: "62-year-old woman with type 2 diabetes diagnosed 8 years ago. Takes metformin 1000 mg twice daily. Most recent HbA1c 8.4% in October 2026. BMI 33. Blood pressure controlled on lisinopril. No history of heart attack or stroke. Lives in New York, NY.",
   breast: "47-year-old woman with stage II hormone receptor-positive, HER2-negative breast cancer. Lumpectomy and radiation finished in March 2026, now on letrozole. Postmenopausal. ECOG 0. No other major illnesses. Lives in New York, NY.",
-  heart: "71-year-old man with heart failure with reduced ejection fraction, EF 30% on echo in September 2026, NYHA class II. On sacubitril/valsartan, carvedilol and spironolactone. Also has type 2 diabetes on metformin. Lives in Brooklyn, NY.",
+  heart: "71-year-old man with heart failure with reduced ejection fraction, EF 30% on echo in September 2026, NYHA class II. On sacubitril/valsartan, carvedilol and spironolactone. Also has type 2 diabetes on metformin. Lives in Los Angeles, CA.",
 };
 const STATUS = {
   "likely eligible": ["v-likely", "Likely eligible", "met"], "possible": ["v-possible", "Possible", "open"],
@@ -456,7 +456,7 @@ function showEmpty() {
   $("results").innerHTML = `
     <div class="sheet empty">
       <h2>How a screening works</h2>
-      <p>TrialMatch searches recruiting trials within 50 miles, sets aside the ones the patient is too young, too old or the wrong sex for, then checks up to six trials in parallel. Every inclusion and exclusion criterion is marked met, failed or open, with the words from the profile that decide it. Then it asks the two or three questions that would settle the most open criteria.</p>
+      <p>TrialMatch searches recruiting trials within 50 miles, sets aside the ones the patient is too young, too old or the wrong sex for, then checks up to six trials in parallel. The dots below fill in live as it works.</p>
       <div class="sieve" aria-hidden="true" style="padding:8px 0 4px">
         <div class="sieve-row"><div class="dots">${dots(12, "on")}</div><div class="sieve-label">Recruiting trials found</div></div>
         <div class="sieve-row"><div class="dots">${dots(6, "on", 8)}</div><div class="sieve-label">Age and sex check</div></div>
