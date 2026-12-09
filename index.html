@@ -530,7 +530,7 @@ function renderQuestions() {
   $("questions").innerHTML = `
     <form class="questions" id="q-form">
       <h3>Questions that would settle open criteria</h3>
-      <p class="hint">Answer any you know. Only the trials they affect are re-checked.</p>
+      <p class="hint">Answer any you know, in a few words: "No", "Yes, since 2024" or "HbA1c 7.9% in November" all work. Only the trials they affect are re-checked.</p>
       ${s.questions.map((q, i) => `
         <div class="q"><label for="q${i}">${esc(q.question)}</label>
         <p class="why">${esc(q.why)}</p>
