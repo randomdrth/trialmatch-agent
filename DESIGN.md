@@ -16,13 +16,13 @@ The Matcher agent runs once per trial, with up to six running in parallel. If th
 
 All four agents use Gemini 3.5 Flash via Vertex AI. None communicate with one another; the code invokes them in order and applies rules to reach conclusions. Having the same labels always give the same verdict ensures that it is testable, even if the model’s answer may differ. Any failed criterion makes a trial “ineligible.” If nothing failed, an open one makes it “possible,” or otherwise it’s “likely eligible.”
 
-Of course, this depends entirely on the accuracy of the information derived from the patient's description. So each conclusion must be supported by a relevant quote. This allows the user to review all the criteria and the supporting evidence, so they can highlight relevant ones to the doctor.
+This depends on the accuracy of the information derived from the patient's description. So each conclusion must be supported by a relevant quote. This allows the user to review all the criteria and the supporting evidence, so they can highlight relevant ones to the doctor.
 
 The Checker can only reverse a "Fail", because failing to include a potentially suitable trial may deny the patient a chance at treatment, whereas including an unsuitable one as "Possible" can easily be corrected by the doctor or an investigator.
 
 ## Evaluation
 
-My users require two things: reasonably good matches, and information that may be useful when taking a case to a physician. Since I had to assess how well the system matched patients to trials, I chose to use the TREC 2021 data, available via the TrialGPT repository. These are "real" clinical trials, and synthetic patients with eligibility labeled by domain experts. So I selected 15 patients and 60 combinations of patient-trial (to keep repeated runs affordable), half of which the experts thought eligible.
+My users require two things: reasonably good matches, and information that may be useful when taking a case to a physician. I chose to use the TREC 2021 data, available via the TrialGPT repository. These are "real" clinical trials, and synthetic patients with eligibility labeled by domain experts. So I selected 15 patients and 60 combinations of patient-trial (to keep repeated runs affordable), half of which the experts thought eligible.
 
 Code then compares the result returned by TrialMatch with the expert opinion. For an eligible patient, only "possible" or "likely eligible" is considered correct because we want to avoid excluding a suitable trial. For an ineligible patient, only "ineligible" will count as a correct answer.
 
@@ -34,10 +34,22 @@ Since most caregivers will not provide all this information in one go, I also as
 | First two sentences only | 0.66 | 16 of 30 |
 | Short note + one round of questions | 0.69 | 20 of 30 |
 
-A "patient" with the full note answered the questions when the note had the answer. More ineligible trials were identified when questions were asked, in every run. However, given that the notes only provided sufficient information to answer ~25% of the questions, the improvement was limited. Obviously there are several caveats here: synthetic notes, a "patient" simulating responses, and only 60 examples.
+A "patient" with the full note answered the questions when the note had the answer. More ineligible trials were identified when questions were asked, in every run. However, given that the notes only provided sufficient information to answer ~25% of the questions, the improvement was limited. The caveats were synthetic notes and only 60 examples.
 
 ## Token Cost
 
+Running through 6 trials required 14,438 input and 22,181 output tokens over 11 model calls. With current prices of $1.50 and $9.00 per million tokens respectively, and since reasoning counts towards output tokens, the total is around $0.22. Running again after receiving responses to questions is around $0.13. Output tokens account for about 90% of this, mostly from the Matchers’ reasoning. By running at low reasoning effort on very simple trials, output tokens fell by 56%. However, most trials will have significantly more criteria, so I expect an overall reduction of only about 4% when live.
+
 ## Metrics
 
+Assuming there are many caregivers, I would want to measure agreement with the study team about which studies belong on the shortlist. I would also measure the percentage of questions answered (the eval only reached about 25%) and the percentage of cases where the answer altered the original result.
+
+For performance and reliability, I would track:
+- time to complete a run
+- number of "not checked" results
+- number of failures (crashes)
+- cost per screen.
+
 ## Risks
+
+I placed a lot of faith in the questions being asked. Their benefit depends on what the "patient" knows, and the notes only covered about 25%. My first version of dynamic reasoning effort did not work as expected. Increasing the level of reasoning applied to more difficult trials resulted in decreased accuracy, and no reduction in tokens. So currently I only apply lower levels of reasoning to easier trials. Initially the Checker would reverse some correctly failed criteria, so I added checks on the reason given. Since then it has reversed zero out of 54 fails, so seems more likely to act as a check than improve accuracy. Finally,one heart failure search exceeded the default 512 MiB allocated to Cloud Run, and the page hung. I have increased this to 1 GiB and added a message to the user if it occurs.
