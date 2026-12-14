@@ -41,7 +41,8 @@ class RefineRequest(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(HERE / "index.html")
+    # no-cache: a returning visitor always gets the current page, not one cached before a deploy
+    return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/sample")

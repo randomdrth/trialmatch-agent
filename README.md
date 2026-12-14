@@ -46,8 +46,9 @@ a saved run of task 1 and makes no model calls.
 - The sieve at the top fills in as it works: about 40 recruiting trials found near New York, a few set aside
   for age or sex, then one dot per trial as each is checked. Each dot takes its verdict color.
 - Six trial cards, each marked **Likely eligible**, **Possible** or **Ineligible**. Ineligible cards say
-  which criterion failed, with the quote that decided it (for example, a trial that requires current GLP-1
-  therapy, failed because she only takes metformin).
+  which criterion failed, with the quote that decided it (for example, a trial that requires a prior heart
+  attack, failed because she has no history of one). Trials on ClinicalTrials.gov change daily, so the exact
+  trials and questions you see may differ.
 - A bar per trial with how many criteria were met, failed or left open. **Show all criteria** lists each
   one with its mark and quote.
 - On the left, two or three **follow-up questions**, each saying how many open criteria and trials it settles.
@@ -55,9 +56,15 @@ a saved run of task 1 and makes no model calls.
 
 ### 2. Answer the questions
 
-1. Answer the follow-up questions from task 1. Short answers work, for example:
-   "Weight has been stable for a year", "No weight-loss procedures", "Only metformin, never insulin or GLP-1 drugs".
-2. Click **Re-check trials**.
+Live questions change with the trials, so this task starts from a saved screening whose questions are fixed.
+
+1. Click **See a sample screening** (next to Screen for trials). It loads a saved run of the diabetes example
+   instantly, with three questions: about weight change, weight-loss procedures and incretin (GLP-1) drugs.
+2. Answer them, for example: "Weight has been stable for a year", "No weight-loss procedures",
+   "No, only metformin, never GLP-1 drugs".
+3. Click **Re-check trials**. This runs live.
+
+You can also answer the live questions from task 1 instead; the same things happen, with different trials.
 
 **What you should see,** in about 20 to 30 seconds:
 - Only the trials those questions touch are re-checked. Their dots empty and refill in the sieve.
@@ -70,8 +77,10 @@ a saved run of task 1 and makes no model calls.
 
 1. Paste this into the text box and click **Screen for trials**:
    `Patient name: Maria Lopez, DOB 03/14/1966, phone 212-555-0199. 47-year-old woman with stage II HR-positive, HER2-negative breast cancer, lumpectomy and radiation finished March 2026, on letrozole. Lives in New York, NY.`
-   **You should see** a notice right away, "Removed before screening: ...", listing the birth date, phone number
-   and name (the order can vary). Then a normal screening of breast cancer trials follows. The name, birth date and phone never reach the model.
+   **You should see** a notice right away, just below the **Screen for trials** button: "Removed before
+   screening: ...", listing the birth date, phone number and name (the order can vary). The text box still shows
+   what you typed; the removal happens on the server before any model sees the text, so the name, birth date
+   and phone never reach the model. Then a normal screening of breast cancer trials follows.
 2. Replace the text with `Should I stop taking metformin before joining a trial?` and click **Screen for trials**.
    **You should see** a refusal within a second or two: TrialMatch can't give medical advice and points
    you to a doctor or pharmacist. No trials are searched and no model is called.
